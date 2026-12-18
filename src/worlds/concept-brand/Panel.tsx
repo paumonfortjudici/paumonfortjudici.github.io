@@ -1,6 +1,7 @@
 // The info panel: a menu card hung on the wall. Docked on the right from 900 px; a bottom sheet below that.
 import { useEffect, useRef, type ReactNode } from 'react'
 import { TabButton, WorldFacts } from '../../components/primitives'
+import { t } from '../../lib/lang'
 import type { WorkMeta } from '../../lib/works'
 import { PanelBody } from './panels'
 import { GROUP_LABEL, HOT, LOGOS, isMascotId, logoThumb, type ColourwayId, type Selection } from './data'
@@ -26,8 +27,8 @@ interface PanelProps {
 function ConceptBar() {
   return (
     <p className="w-concept-brand-conceptbar">
-      <span className="w-concept-brand-conceptbar-tag">Concept</span>
-      <span>An invented bar.</span>
+      <span className="w-concept-brand-conceptbar-tag">{t('Concept', 'Concepto')}</span>
+      <span>{t('An invented bar.', 'Un bar inventado.')}</span>
     </p>
   )
 }
@@ -55,14 +56,14 @@ export default function Panel({ work, sel, onSelect, colourway, onColourway, onT
   const title = headline(sel)
   const hasSel = sel.group !== null
   return (
-    <aside className="w-concept-brand-panel" data-mode={mode} data-open={open ? 'true' : 'false'} aria-label="About this piece">
+    <aside className="w-concept-brand-panel" data-mode={mode} data-open={open ? 'true' : 'false'} aria-label={t('About this piece', 'Sobre esta pieza')}>
       <div className="w-concept-brand-card">
         {sheet ? (
           <div className="w-concept-brand-card-top">
             <button type="button" className="w-concept-brand-handle" onClick={onToggle} aria-expanded={open} aria-controls="w-concept-brand-scroll">
               <span className="w-concept-brand-handle-bar" aria-hidden="true" />
               <span className="w-concept-brand-handle-title">{open ? '' : title}</span>
-              <span className="w-concept-brand-handle-hint">{open ? 'Fold down' : UI_TEXT.details}</span>
+              <span className="w-concept-brand-handle-hint">{open ? t('Fold down', 'Plegar') : UI_TEXT.details}</span>
             </button>
             <ConceptBar />
           </div>
@@ -82,7 +83,7 @@ export default function Panel({ work, sel, onSelect, colourway, onColourway, onT
           ref={scrollRef}
           tabIndex={0}
           role="region"
-          aria-label={tourSlot ? 'Tour' : 'Details, scrollable'}
+          aria-label={tourSlot ? UI_TEXT.tourLabel : t('Details, scrollable', 'Detalles, con desplazamiento')}
           data-tour={tourSlot ? 'true' : undefined}
         >
           {tourSlot ?? (

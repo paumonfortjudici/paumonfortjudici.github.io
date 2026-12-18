@@ -2,6 +2,9 @@
 // A caption that names a real person or a brand is reduced to the kind of rug ("Cut-out portrait rug", "Sneaker rugs").
 // The raw manifest is not bundled on purpose: its captions carry 2023 prices and the Etsy shop, which this world never shows.
 // Dates stay strings ('2023-03-08'): nothing here converts a time zone.
+// The Spanish titles, notes and alt texts live in ES at the bottom of the file, keyed by post id, and are laid over the English list.
+
+import { IS_ES } from '../../lib/lang'
 
 export interface Slide {
   n: number
@@ -31,7 +34,7 @@ export interface Post {
 
 export const POSTS_DIR = '/works/fortyfour-lab/posts/'
 
-export const POSTS: Post[] = [
+const POSTS_EN: Post[] = [
   {
     id: "CpiPiE6I2on",
     type: "carousel",
@@ -220,3 +223,123 @@ export const POSTS: Post[] = [
     ],
   },
 ]
+
+/** Spanish copy per post id: title, note and one alt per slide, in slide order */
+const ES: Record<string, { title: string; note: string; alts: string[] }> = {
+  CpiPiE6I2on: {
+    title: 'Alfombra smiley',
+    note: '60 × 60 cm. Un smiley que se derrite en rosa, lila y menta. La primera de las trece publicaciones.',
+    alts: [
+      'Una alfombra de smiley derretido en rosa, lila y menta sobre el suelo de una terraza al sol.',
+      'La alfombra smiley sobre baldosas color crema, vista desde arriba.',
+      'Plano abierto: la pequeña alfombra smiley en la terraza, con una barandilla al fondo.',
+      'Macro del pelo de la alfombra en rosa, lila, menta y negro.',
+      'Una mano dobla una esquina para enseñar el reverso gris de la alfombra.',
+    ],
+  },
+  CpiQD8Vow8m: {
+    title: 'Alfombra recortada',
+    note: '70 × 60 cm, recortada siguiendo la silueta de la figura, con su borde blanco y todo.',
+    alts: [
+      'Una alfombra retrato recortada con la silueta de un hombre con auriculares y micrófono, sobre las baldosas de una terraza.',
+      'La alfombra retrato más de cerca, con su sombreado de tufting.',
+      'La alfombra retrato sobre baldosas color crema, vista desde arriba.',
+      'Plano abierto de la alfombra retrato en el suelo de la terraza.',
+      'Una mano dobla una esquina para enseñar el reverso gris.',
+    ],
+  },
+  Cpmv0UNoKww: {
+    title: 'Alfombra retrato facetado',
+    note: '90 × 140 cm, hecha de facetas planas y chillonas. Era una pieza de exposición y no estaba en venta.',
+    alts: [
+      'Una alfombra retrato multicolor, hecha de facetas, sobre un suelo de baldosas.',
+      'La misma alfombra retrato vista justo desde arriba, sobre baldosas color crema.',
+      'La alfombra retrato en contrapicado, junto a una silla.',
+      'Detalle del pelo de la alfombra, rayado de sol y sombra.',
+      'Vídeo: una mano cuelga la alfombra en una pared y luego la cámara recorre sus facetas de colores.',
+      'La alfombra retrato colgada en la pared blanca de un pasillo.',
+      'La alfombra retrato colgada en un pilar redondo, con dos alfombras más pequeñas en el suelo.',
+    ],
+  },
+  'CpxGI67D-xW': {
+    title: 'Alfombra ojo psicodélico',
+    note: 'Alfombra de pasillo de 60 × 120 cm, en ondas blancas y negras. Las versiones a medida se podían encargar por DM.',
+    alts: [
+      'Una alfombra de pasillo con un patrón de ondas en blanco y negro, en el suelo de una terraza.',
+      'La alfombra de pasillo sobre baldosas color crema, junto a una silla.',
+      'La alfombra de pasillo vista desde arriba, sobre baldosas color crema.',
+      'La alfombra de pasillo extendida a lo largo del suelo.',
+      'La alfombra de pasillo en la terraza, a la sombra.',
+      'Una mano levanta una esquina para enseñar el reverso.',
+    ],
+  },
+  CpxKD_HjoJS: {
+    title: 'Primer drop',
+    note: 'Un reel con las primeras alfombras, extendidas en la terraza.',
+    alts: ['Fotograma del reel: una alfombra de ondas en blanco y negro, la alfombra smiley rosa y dos alfombras retrato extendidas en el suelo de una terraza.'],
+  },
+  CqTGpZ0jYg0: {
+    title: 'El proceso de una alfombra',
+    note: '74 segundos para ver cómo se hace una alfombra retrato: el diseño, la pistola de tufting, la pieza terminada. Sin sonido.',
+    alts: ['Fotograma del vídeo: una pistola de tufting trabajando en una alfombra retrato en negro, blanco y gris.'],
+  },
+  'CqX-akbDB5m': {
+    title: 'Recortando alfombras nuevas',
+    note: 'Recortando tres alfombras nuevas, todavía en el bastidor.',
+    alts: ['Fotograma del reel: tres alfombras terminadas en un bastidor de madera: una verde con una cara de dibujos animados, un retrato gris y un pequeño emblema de un puño.'],
+  },
+  CqabRKJjF79: {
+    title: 'Limpia vs. rasurada',
+    note: 'Por qué importa un buen acabado en una alfombra. Esta fue un encargo a medida.',
+    alts: ['Fotograma del reel: una alfombra verde con forma de mechero y una cara de dibujos animados, sobre baldosas de terracota.'],
+  },
+  Cqp7A31t8ZV: {
+    title: 'Alfombra retrato en grises',
+    note: '120 × 80 cm, en negro, blanco y gris.',
+    alts: [
+      'Una alfombra retrato en negro, blanco y gris sobre las baldosas de terracota de una terraza.',
+      'La alfombra retrato sobre baldosas color crema, vista desde arriba.',
+      'La alfombra en la terraza, cruzada por la sombra de la barandilla.',
+      'Primer plano del pelo de la alfombra en blanco, gris y negro.',
+      'La alfombra entera, plana sobre baldosas de terracota.',
+      'La cara de cerca, con la gorra perfilada en gris claro.',
+      'Vídeo: primeros planos de la cara y el pelo de la alfombra terminada, al sol.',
+      'Una mano dobla una esquina para enseñar el reverso gris.',
+    ],
+  },
+  CsjWnkaJH1d: {
+    title: 'Próximo lanzamiento',
+    note: 'Preparando el próximo lanzamiento, borde a borde.',
+    alts: ['Fotograma del reel: una mano recorta el borde blanco de una alfombra morada con forma de zapatilla, sobre una mesa de madera.'],
+  },
+  CstacGGtElT: {
+    title: 'El proceso completo',
+    note: 'El proceso completo de una alfombra de fantasma rosa.',
+    alts: ['Fotograma del reel: una persona hace con tufting una alfombra de un fantasma rosa de dibujos animados, tensada en un bastidor de pared.'],
+  },
+  CuHLxaNtFBe: {
+    title: 'Alfombras zapatilla',
+    note: '60 × 40 cm, con un borde de pelo blanco recortado alrededor de la forma.',
+    alts: [
+      'Dos alfombras con forma de zapatilla, una morada y otra roja, blanca y negra, sobre las baldosas de una terraza.',
+      'La alfombra de la zapatilla de caña alta en rojo, blanco y negro.',
+      'Primer plano del pelo blanco y los detalles rojos de la alfombra zapatilla.',
+      'La alfombra de la zapatilla morada de caña baja sobre las baldosas.',
+      'La alfombra de la zapatilla morada vista desde arriba.',
+      'Vídeo: la cámara se desliza sobre las dos alfombras zapatilla en las baldosas de la terraza.',
+    ],
+  },
+  CuHMcN2tDiK: {
+    title: 'Drop 3',
+    note: 'Tres alfombras en un solo reel, y la última de las trece publicaciones.',
+    alts: ['Fotograma del reel: una alfombra de un fantasma rosa de dibujos animados junto a dos alfombras zapatilla, una morada y otra roja, blanca y negra, sobre baldosas de terracota.'],
+  },
+}
+
+export const POSTS: Post[] = IS_ES
+  ? POSTS_EN.map((post) => {
+      const es = ES[post.id]
+      if (!es) return post
+      return { ...post, title: es.title, note: es.note, slides: post.slides.map((slide, i) => ({ ...slide, alt: es.alts[i] ?? slide.alt })) }
+    })
+  : POSTS_EN

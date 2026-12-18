@@ -5,6 +5,7 @@
 import { useId, useRef, type CSSProperties } from 'react'
 import { Stamp } from '../../components/primitives'
 import { asset } from '../../lib/asset'
+import { t } from '../../lib/lang'
 import { useInView } from '../../lib/hooks'
 import { useWorld } from '../WorldContext'
 import Clip from './Clip'
@@ -30,7 +31,7 @@ function Reel({ post }: { post: Post }) {
   const clip = slide.kind === 'video' ? slide.video : undefined
   const label = `${post.title}, ${longDate(post.date)}`
   return (
-    <div className="w-fortyfour-lab-media" data-kind="reel" role="group" aria-label={`${label}: ${post.still ? 'still from a reel' : 'reel'}`}>
+    <div className="w-fortyfour-lab-media" data-kind="reel" role="group" aria-label={`${label}: ${post.still ? t('still from a reel', 'fotograma de un reel') : 'reel'}`}>
       <span className="w-fortyfour-lab-anchor" data-ffl-anchor="knot" aria-hidden="true" />
       <div className="w-fortyfour-lab-stack">
         <div className="w-fortyfour-lab-card" data-top="">
@@ -46,7 +47,7 @@ function Reel({ post }: { post: Post }) {
               {post.still && (
                 <span className="w-fortyfour-lab-still t-label">
                   <FrameIcon width="1.15em" height="1.15em" />
-                  Still
+                  {t('Still', 'Fotograma')}
                 </span>
               )}
             </figure>
@@ -60,7 +61,7 @@ function Reel({ post }: { post: Post }) {
         <span className="w-fortyfour-lab-eyelet" aria-hidden="true" />
         <div className="w-fortyfour-lab-tagui-foot">
           <span className="w-fortyfour-lab-kind t-label">
-            {post.still ? 'Reel, still frame' : clip ? <>Reel, {timecode(clip.seconds)}<span className="pm-sr">{`, ${Math.round(clip.seconds)} seconds`}</span></> : 'Reel'}
+            {post.still ? t('Reel, still frame', 'Reel, fotograma') : clip ? <>Reel, {timecode(clip.seconds)}<span className="pm-sr">{t(`, ${Math.round(clip.seconds)} seconds`, `, ${Math.round(clip.seconds)} segundos`)}</span></> : 'Reel'}
           </span>
         </div>
       </div>

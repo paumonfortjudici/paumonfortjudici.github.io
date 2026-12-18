@@ -2,8 +2,9 @@
 // logo family. A compact reference, no downloads.
 import { useEffect, useRef } from 'react'
 import { TabButton } from '../../components/primitives'
+import { t } from '../../lib/lang'
 import { Bar, Leader, Swatches } from './atoms'
-import { KIT, UI_TEXT } from './copy'
+import { BAR_LABEL, KIT, UI_TEXT } from './copy'
 import { COLOUR, COLOURS, FONT_DISPLAY, FONT_UTILITY, LOGOS, MIN_SIZES, contrast, logoRatio, logoThumb, logoThumbSize, type ColourId } from './data'
 
 interface KitProps {
@@ -18,7 +19,7 @@ function ContrastTable() {
   const ids = COLOURS.map((c) => c.id)
   return (
     <table className="w-concept-brand-contrast">
-      <caption>WCAG contrast between every pair of colours</caption>
+      <caption>{t('WCAG contrast between every pair of colours', 'Contraste WCAG entre cada pareja de colores')}</caption>
       <thead>
         <tr>
           <td />
@@ -38,13 +39,13 @@ function ContrastTable() {
               <span>{short(row)}</span>
             </th>
             {ids.map((col: ColourId) => {
-              if (row === col) return <td key={col} data-level="same" aria-label="same colour" />
+              if (row === col) return <td key={col} data-level="same" aria-label={t('same colour', 'el mismo color')} />
               const r = contrast(row, col)
               const l = level(r)
               return (
                 <td key={col} data-level={l}>
-                  <span>{r.toFixed(1)}</span>
-                  <span className="w-concept-brand-sr">{l === 'ok' ? ', passes for small text' : l === 'large' ? ', large text only' : ', do not use for text'}</span>
+                  <span>{t(r.toFixed(1), r.toFixed(1).replace('.', ','))}</span>
+                  <span className="w-concept-brand-sr">{l === 'ok' ? t(', passes for small text', ', vale para texto pequeño') : l === 'large' ? t(', large text only', ', solo texto grande') : t(', do not use for text', ', no usar para texto')}</span>
                 </td>
               )
             })}
@@ -71,8 +72,8 @@ export default function Kit({ onClose }: KitProps) {
           {UI_TEXT.close}
         </TabButton>
       </div>
-      <div className="w-concept-brand-kit-scroll" tabIndex={0} role="region" aria-label="Brand kit, scrollable">
-        <Bar>Palette</Bar>
+      <div className="w-concept-brand-kit-scroll" tabIndex={0} role="region" aria-label={t('Brand kit, scrollable', 'Kit de marca, con desplazamiento')}>
+        <Bar>{BAR_LABEL.palette}</Bar>
         <Swatches ids={COLOURS.map((c) => c.id)} />
         <ul className="w-concept-brand-roles">
           {COLOURS.map((c) => (
@@ -82,7 +83,7 @@ export default function Kit({ onClose }: KitProps) {
           ))}
         </ul>
         <Bar>{KIT.ratioTitle}</Bar>
-        <div className="w-concept-brand-ratio" role="img" aria-label={COLOURS.map((c) => `${c.name} ${c.ratio} percent`).join(', ')}>
+        <div className="w-concept-brand-ratio" role="img" aria-label={COLOURS.map((c) => `${c.name} ${c.ratio} ${t('percent', 'por ciento')}`).join(', ')}>
           {COLOURS.map((c) => (
             <span key={c.id} style={{ flexGrow: c.ratio, background: c.hex }} />
           ))}
@@ -99,9 +100,9 @@ export default function Kit({ onClose }: KitProps) {
         <Bar>{KIT.contrastTitle}</Bar>
         <ContrastTable />
         <ul className="w-concept-brand-key" aria-hidden="true">
-          <li data-level="ok">4.5 or more: small text</li>
-          <li data-level="large">3 to 4.5: large text</li>
-          <li data-level="no">under 3: never text</li>
+          <li data-level="ok">{t('4.5 or more: small text', '4,5 o más: texto pequeño')}</li>
+          <li data-level="large">{t('3 to 4.5: large text', 'De 3 a 4,5: texto grande')}</li>
+          <li data-level="no">{t('under 3: never text', 'menos de 3: nunca texto')}</li>
         </ul>
         <ul className="w-concept-brand-list">
           <li>{KIT.contrastAllowed}</li>
@@ -116,9 +117,10 @@ export default function Kit({ onClose }: KitProps) {
             </p>
             <p className="w-concept-brand-specimen-name">Fraunces</p>
             <p className="w-concept-brand-specimen-line" style={{ fontFamily: FONT_DISPLAY }}>
-              Small glass. <em>Big Sunday.</em>
+              {t('Small glass. ', 'Gotet petit. ')}
+              <em>{t('Big Sunday.', 'Diumenge gran.')}</em>
             </p>
-            <p className="w-concept-brand-specimen-meta">Soft 100, wonk 1, optical size 144. Weights 700 to 900, italic 600 to 700.</p>
+            <p className="w-concept-brand-specimen-meta">{t('Soft 100, wonk 1, optical size 144. Weights 700 to 900, italic 600 to 700.', 'Soft 100, wonk 1, tamaño óptico 144. Pesos de 700 a 900, cursiva de 600 a 700.')}</p>
           </div>
           <div className="w-concept-brand-specimen" data-utility="true">
             <p className="w-concept-brand-specimen-big" style={{ fontFamily: FONT_UTILITY }}>
@@ -128,7 +130,7 @@ export default function Kit({ onClose }: KitProps) {
             <p className="w-concept-brand-specimen-line" style={{ fontFamily: FONT_UTILITY }}>
               VERMUTERIA DE BARRI
             </p>
-            <p className="w-concept-brand-specimen-meta">500 for body, 600 and 700 for info lines, 800 for spaced capitals.</p>
+            <p className="w-concept-brand-specimen-meta">{t('500 for body, 600 and 700 for info lines, 800 for spaced capitals.', '500 para texto, 600 y 700 para información, 800 para mayúsculas espaciadas.')}</p>
           </div>
         </div>
         <Leader rows={KIT.typeRoles.map((r) => ({ k: r.role, v: r.spec }))} />
@@ -145,7 +147,7 @@ export default function Kit({ onClose }: KitProps) {
             </li>
           ))}
         </ul>
-        <Leader rows={MIN_SIZES.map((s) => ({ k: `${s.name}, smallest`, v: s.mm ? `${s.px} · ${s.mm}` : s.px }))} />
+        <Leader rows={MIN_SIZES.map((s) => ({ k: t(`${s.name}, smallest`, `${s.name}, mínimo`), v: s.mm ? `${s.px} · ${s.mm}` : s.px }))} />
       </div>
     </section>
   )

@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { Scribble, TabButton } from '../../components/primitives'
 import { useBodyLock, usePointerFine } from '../../lib/hooks'
+import { t } from '../../lib/lang'
 import { useWorld } from '../WorldContext'
 import { MANUAL, PLATES, plana } from './data'
 import { ManualViewer } from './ManualViewer'
@@ -88,7 +89,10 @@ export default function Manual() {
   return (
     <Plate
       info={PLATES[5]}
-      caption="The 17-page brand manual (v2.0, October 2026). The pages are written in Spanish, with Catalan on the mockups; the English captions are mine."
+      caption={t(
+        'The 17-page brand manual (v2.0, October 2026). The pages are written in Spanish, with Catalan on the mockups; the English captions are mine.',
+        'El manual de marca, de 17 páginas (v2.0, octubre de 2026). Las páginas están escritas en castellano, con catalán en los mockups; los pies son míos.',
+      )}
     >
       <div ref={plate} className="w-plana-frame w-plana-manual" data-open={open ? 'true' : 'false'}>
         <div className="w-plana-manual__top">
@@ -96,11 +100,16 @@ export default function Manual() {
             <span className="w-plana-manual__big" aria-hidden="true">
               {COUNT}
             </span>
-            <span className="w-plana-manual__title">pages</span>
+            <span className="w-plana-manual__title">{t('pages', 'páginas')}</span>
           </p>
-          <p className="w-plana-manual__sub">The whole system on paper: the name, the symbol, the logo forms, colour, type, voice and every application.</p>
+          <p className="w-plana-manual__sub">
+            {t(
+              'The whole system on paper: the name, the symbol, the logo forms, colour, type, voice and every application.',
+              'Todo el sistema en papel: el nombre, el símbolo, las formas del logo, el color, la tipografía, la voz y cada aplicación.',
+            )}
+          </p>
           <p className="w-plana-fan__note" data-gone={everOpen ? 'true' : 'false'} aria-hidden="true">
-            <span>{fine ? 'hover to fan them out' : 'tap to fan them out'}</span>
+            <span>{fine ? t('hover to fan them out', 'pasa el ratón y se abren') : t('tap to fan them out', 'toca y se abren')}</span>
             <Scribble kind="arrow" dir="down-left" w="3rem" color="var(--holm)" seed="plana-fan" draw={1200} />
           </p>
         </div>
@@ -124,7 +133,7 @@ export default function Manual() {
           }}
         >
 
-          <ul className="w-plana-fan__stack" aria-label="Pages of the brand manual" onKeyDown={onKeyDown}>
+          <ul className="w-plana-fan__stack" aria-label={t('Pages of the brand manual', 'Páginas del manual de marca')} onKeyDown={onKeyDown}>
             {MANUAL.map((p, i) => (
               <li
                 key={p.n}
@@ -139,7 +148,10 @@ export default function Manual() {
                   type="button"
                   className="w-plana-leaf__btn"
                   tabIndex={i === active ? 0 : -1}
-                  aria-label={`Page ${p.n} of ${COUNT}: ${p.title}. ${open ? 'Open it in the viewer.' : 'Fan the pages out.'}`}
+                  aria-label={t(
+                    `Page ${p.n} of ${COUNT}: ${p.title}. ${open ? 'Open it in the viewer.' : 'Fan the pages out.'}`,
+                    `Página ${p.n} de ${COUNT}: ${p.title}. ${open ? 'Ábrela en el visor.' : 'Abre las páginas en abanico.'}`,
+                  )}
                   data-cursor="Open"
                   onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(i)}
                   onFocus={() => setActive(i)}
@@ -166,28 +178,28 @@ export default function Manual() {
               color="var(--night)"
               ink="var(--paper)"
               icon="arrow-left"
-              aria-label="Previous manual page"
+              aria-label={t('Previous manual page', 'Página anterior del manual')}
               aria-disabled={active === 0 || undefined}
               onClick={() => active > 0 && step(-1)}
             >
-              <span className="pm-sr">Previous manual page</span>
+              <span className="pm-sr">{t('Previous manual page', 'Página anterior del manual')}</span>
             </TabButton>
             <TabButton
               size="sm"
               color="var(--night)"
               ink="var(--paper)"
               icon="arrow-right"
-              aria-label="Next manual page"
+              aria-label={t('Next manual page', 'Página siguiente del manual')}
               aria-disabled={active === COUNT - 1 || undefined}
               onClick={() => active < COUNT - 1 && step(1)}
             >
-              <span className="pm-sr">Next manual page</span>
+              <span className="pm-sr">{t('Next manual page', 'Página siguiente del manual')}</span>
             </TabButton>
             <TabButton size="sm" color="var(--wheat)" ink="var(--night)" aria-expanded={open} onClick={() => setToggled((t) => !t)} cursor="Open">
-              {open ? 'Close the fan' : 'Fan it out'}
+              {open ? t('Close the fan', 'Cerrar el abanico') : t('Fan it out', 'Abrir en abanico')}
             </TabButton>
             <TabButton size="sm" color="var(--poppy)" ink="var(--night)" onClick={() => openViewer(active)} cursor="Open">
-              Read page {page.n}
+              {t(`Read page ${page.n}`, `Leer la página ${page.n}`)}
             </TabButton>
           </div>
         </div>

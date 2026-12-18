@@ -718,6 +718,8 @@ html.js .pm-proc-slot[data-dev='0'] .pm-proc-num { opacity: 0; }
   /* phones: the numeral sits at the right of the title, behind it, instead of taking a row of its own (about 80px less a frame) */
   .pm-proc-num { position: absolute; right: 4cqw; top: clamp(8px, 2.6cqw, 16px); z-index: 0; font-size: clamp(4.4rem, 22cqw, 6rem); margin: 0; }
   .pm-proc-name { z-index: 1; margin-top: 0; }
+  /* Spanish: ENTREGAR is a letter longer than COLLECT and would cover the numeral behind it */
+  html[lang='es'] .pm-proc-name { font-size: clamp(2.2rem, 8cqw, 3.7rem); }
 }
 
 /* phones: the shelf becomes a list, the drawing on the left and its words on the right, with a dashed rule between the tools */

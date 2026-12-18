@@ -7,6 +7,7 @@
 
 import { createElement, forwardRef, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react'
 import { NAV_TOTAL, SHEET_META } from '../../lib/copy'
+import { t } from '../../lib/lang'
 import type { Category } from '../../lib/works'
 import { cx, isStill, resolveTone, type ToneColors, type ToneName } from './util'
 
@@ -69,7 +70,7 @@ export function SheetMeta({ page, n, total = NAV_TOTAL, years = SHEET_META.years
     <div className={cx('pm-meta', className)} style={vars} {...rest}>
       <span className="pm-meta__years" aria-hidden="true">{years}</span>
       {SHEET_META.categories.map(({ label, category }) => (
-        <button key={category} type="button" className="pm-meta__cat" data-cursor="none" tabIndex={-1} aria-label={`Show ${label.toLowerCase()} work in the cabinet`} title={`See ${label.toLowerCase()} work`} onClick={() => requestFilter(category)}>
+        <button key={category} type="button" className="pm-meta__cat" data-cursor="none" tabIndex={-1} aria-label={t(`Show ${label.toLowerCase()} work in the cabinet`, `Ver los trabajos de ${label.toLowerCase()} en el archivador`)} title={t(`See ${label.toLowerCase()} work`, `Ver trabajos de ${label.toLowerCase()}`)} onClick={() => requestFilter(category)}>
           {label}
         </button>
       ))}

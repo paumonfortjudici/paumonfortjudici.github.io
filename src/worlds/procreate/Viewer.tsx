@@ -23,7 +23,7 @@ const FOCUSABLE = 'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"
 
 const nameOf = (face: number): string => {
   const p = PAGES[face]
-  return p.title ?? (p.kind === 'cover' ? 'The cover' : p.kind === 'back' ? 'The back cover' : `Page ${p.n}`)
+  return p.title ?? (p.kind === 'cover' ? COPY.viewer.cover : p.kind === 'back' ? COPY.viewer.backCover : COPY.viewer.page(p.n ?? 0))
 }
 
 export function Viewer({ face, container, still, onFace, onClose }: ViewerProps) {
@@ -115,7 +115,7 @@ export function Viewer({ face, container, still, onFace, onClose }: ViewerProps)
             {nameOf(face)}
           </h3>
           <p className="w-procreate-vw-line" id={lineId}>
-            {page.line ?? (page.n ? `Page ${page.n} of the sketchbook.` : 'The sketchbook.')}
+            {page.line ?? (page.n ? COPY.viewer.pageLine(page.n) : COPY.viewer.bookLine)}
           </p>
         </div>
 

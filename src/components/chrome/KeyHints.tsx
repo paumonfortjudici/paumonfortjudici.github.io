@@ -6,7 +6,7 @@ import { CHROME } from './strings'
 
 export default function KeyHints({ className }: { className?: string }) {
   return (
-    <ul className={className ? `pm-keys ${className}` : 'pm-keys'} aria-label="Keyboard shortcuts">
+    <ul className={className ? `pm-keys ${className}` : 'pm-keys'} aria-label={CHROME.keys.label}>
       <li className="pm-keys__item">
         <kbd className="pm-key">Esc</kbd>
         <span>{CHROME.keys.close}</span>

@@ -159,6 +159,26 @@
   cursor: pointer;
 }
 
+/* the language tab (EN while you read Spanish, ES while you read English): a small dark tab before Pause motion and Close */
+.pm-wtab--lang {
+  --fr: 9px;
+  order: 4;
+  margin-left: auto;
+  height: calc(var(--w-tab-h) - 8px);
+  padding: 0 11px 0 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pm-wtab--lang + .pm-wtab--motion,
+.pm-wtab--lang + .pm-wtab--close {
+  margin-left: 0;
+}
+
+.pm-wtab--lang:focus-visible {
+  transform: translateY(-5px);
+}
+
 /* Pause motion: a dark neighbour tab next to Close, so a visitor can stop whatever moves from inside any world */
 .pm-wtab--motion {
   --fr: 9px;
@@ -213,6 +233,7 @@
     --w-tab-h: 48px;
   }
   .pm-wtab--nav,
+  .pm-wtab--lang,
   .pm-wtab--motion {
     height: calc(var(--w-tab-h) - 4px);
     min-width: 44px;
@@ -258,6 +279,14 @@
   }
   .pm-world-strip {
     gap: 6px;
+  }
+  /* no room for a language tab beside the title on a phone: the index rail and the footer keep theirs */
+  .pm-wtab--lang {
+    display: none;
+  }
+  .pm-wtab--lang + .pm-wtab--motion,
+  .pm-wtab--lang + .pm-wtab--close {
+    margin-left: auto;
   }
 }
 

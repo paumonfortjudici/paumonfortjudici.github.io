@@ -3,6 +3,7 @@
 // the cabinet, painted in the colour of the ground they show. Arrow keys, Home and End move between them (roving tabindex).
 import { useRef, useState } from 'react'
 import { TabButton } from '../../components/primitives'
+import { t } from '../../lib/lang'
 import { LOCKUPS, PLATES, plana, type Ground } from './data'
 import { Plate } from './Plate'
 import { SealFigure } from './SealFigure'
@@ -35,7 +36,10 @@ export default function Lockups() {
   return (
     <Plate
       info={PLATES[1]}
-      caption="One mark, five working forms. Each is the real vector file, shown on the background the manual approves for it."
+      caption={t(
+        'One mark, five working forms. Each is the real vector file, shown on the background the manual approves for it.',
+        'Una marca, cinco formas de trabajo. Cada una es el archivo vectorial real, sobre el fondo que el manual aprueba para ella.',
+      )}
     >
       <div className="w-plana-frame w-plana-lock">
         <div className="w-plana-lock__stage" role="tabpanel" id="plana-lock-panel" aria-labelledby={`plana-lock-tab-${current.id}`}>
@@ -62,7 +66,7 @@ export default function Lockups() {
               {l.id === 'horizontal' && (
                 <p className="w-plana-lock__min">
                   <span className="w-plana-lock__bracket" aria-hidden="true" />
-                  Smallest on screen: 120 px wide
+                  {t('Smallest on screen: 120 px wide', 'Mínimo en pantalla: 120 px de ancho')}
                 </p>
               )}
             </div>
@@ -73,7 +77,7 @@ export default function Lockups() {
           <div
             className="w-plana-lock__tabs"
             role="tablist"
-            aria-label="Logo forms"
+            aria-label={t('Logo forms', 'Formas del logo')}
             onKeyDown={rovingKeyDown(LOCKUPS.length, index, (n) => {
               choose(n)
               tabs.current[n]?.focus()
@@ -107,7 +111,7 @@ export default function Lockups() {
             </p>
             {current.id === 'horizontal' && (
               <TabButton size="sm" color="var(--poppy)" ink="var(--night)" aria-pressed={clear} onClick={() => setClear((c) => !c)} cursor="Open">
-                {clear ? 'Hide clear space' : 'Show clear space'}
+                {clear ? t('Hide clear space', 'Ocultar área de respeto') : t('Show clear space', 'Ver área de respeto')}
               </TabButton>
             )}
           </div>

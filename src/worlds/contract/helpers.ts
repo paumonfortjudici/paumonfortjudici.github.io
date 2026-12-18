@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { FlipSpreadInfo } from '../../components/flip'
+import { RAIL, STAGE } from './copy'
 import { PAGES, SPREADS, type Box, type BylineDef } from './data'
 
 export const pad2 = (n: number): string => String(n).padStart(2, '0')
@@ -15,19 +16,19 @@ export const pageIndex = (n: number): number => PAGES.findIndex((p) => p.n === n
 
 /** "04–05", "Cover", "Back cover", or "04" in single-page mode: the live part of the slug line */
 export function proofLabel(info: FlipSpreadInfo | null): string {
-  if (!info) return 'Cover'
+  if (!info) return STAGE.cover
   const nums = info.pages.map((p) => p.n ?? 0)
   if (nums.length === 2) return `${pad2(nums[0])}–${pad2(nums[1])}`
   const only = info.pages[0]
-  if (!only) return 'Cover'
-  if (only.kind === 'cover') return 'Cover'
-  if (only.kind === 'back') return 'Back cover'
+  if (!only) return STAGE.cover
+  if (only.kind === 'cover') return STAGE.cover
+  if (only.kind === 'back') return STAGE.backCover
   return pad2(only.n ?? 0)
 }
 
 /** label printed under a frame of the contact sheet: "Cover", "4–5", "Back" */
 export function frameLabel(spread: number[]): string {
-  if (spread.length === 1) return spread[0] === 1 ? 'Cover' : 'Back'
+  if (spread.length === 1) return spread[0] === 1 ? RAIL.frameFront : RAIL.frameBack
   return `${spread[0]}–${spread[1]}`
 }
 

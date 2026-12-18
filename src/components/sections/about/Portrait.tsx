@@ -3,6 +3,7 @@
 
 import { useCallback, useRef } from 'react'
 import { ABOUT } from '../../../lib/copy'
+import { t } from '../../../lib/lang'
 import { useMotion, usePointerFine } from '../../../lib/hooks'
 import { Folder, Reveal, Scribble } from '../../primitives'
 import { FRAME_COUNT, frameLabel, timecode, type ScrubSource } from './clip'
@@ -12,8 +13,9 @@ import { PORTRAIT } from './text'
 import './portrait.css'
 
 /** the hint is always two lines, whatever face is on screen: the hand face arrives late and a wrap that depends on it would move the page */
+const HINT_BREAK = t(' to ', ' para ')
 function twoLines(text: string): [string, string] {
-  const cut = text.indexOf(' to ')
+  const cut = text.indexOf(HINT_BREAK)
   return cut === -1 ? [text, ''] : [text.slice(0, cut), text.slice(cut + 1)]
 }
 
@@ -35,7 +37,7 @@ export default function Portrait() {
     const range = rangeRef.current
     if (range) {
       if (source !== 'range') range.value = String(frame)
-      range.setAttribute('aria-valuetext', `Frame ${frame + 1} of ${FRAME_COUNT}, ${timecode(frame)}`)
+      range.setAttribute('aria-valuetext', PORTRAIT.frame(frame + 1, FRAME_COUNT, timecode(frame)))
     }
   }, [])
 

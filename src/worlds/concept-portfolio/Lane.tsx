@@ -54,7 +54,7 @@ function Mount({ slide, i, current, api, onLoupe }: MountProps) {
         {current && (
           <div className="w-cp-ctag">
             <Tape at="tr" color="var(--cp-sun)" rotate={34} w="3.2rem" h="1.2rem" />
-            <Stamp text="Concept" sub="Invented client" tone="ink" rotate={-3} size="1.05rem" thump={false} />
+            <Stamp text={COPY.stamp.text} sub={COPY.stamp.sub} tone="ink" rotate={-3} size="1.05rem" thump={false} />
           </div>
         )}
         <div className="w-cp-mat">

@@ -20,6 +20,7 @@ import Cover from './components/sections/Cover'
 import Process from './components/sections/Process'
 import Works from './components/sections/Works'
 import { UI } from './lib/copy'
+import { restoreAfterLangSwitch } from './lib/lang'
 import { useMotion } from './lib/motion'
 import { syncInitialScroll } from './lib/router'
 import { loadHandFonts } from './styles/fonts'
@@ -29,7 +30,8 @@ export default function App() {
   const { paused } = useMotion()
 
   useEffect(() => {
-    syncInitialScroll()
+    // after a language switch the page goes back to where the visitor was reading; otherwise to the section anchor in the URL, if any
+    if (!restoreAfterLangSwitch()) syncInitialScroll()
     // the marker faces are only needed for margin notes: fetch them when the browser is idle
     const load = () => void loadHandFonts()
     if (typeof window.requestIdleCallback === 'function') {

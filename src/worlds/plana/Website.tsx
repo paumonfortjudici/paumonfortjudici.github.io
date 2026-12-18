@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { TabButton } from '../../components/primitives'
 import { useInView, useMediaQuery } from '../../lib/hooks'
+import { t } from '../../lib/lang'
 import { useWorld } from '../WorldContext'
 import { PLATES, TOUR_STOPS, plana } from './data'
 import { Plate } from './Plate'
@@ -48,22 +49,28 @@ const WIDE: Layout = {
     w: 1440,
     h: 1857,
     crop: 1472, // stops before the maintenance line of the services list
-    alt: 'The planadigital.cat home page: the sunrise symbol, the headline “The website for your business, ready in 72 hours”, four commitments and a list of services.',
+    alt: t(
+      'The planadigital.cat home page: the sunrise symbol, the headline “The website for your business, ready in 72 hours”, four commitments and a list of services.',
+      'La página de inicio de planadigital.cat: el símbolo del amanecer, el titular “La web del teu negoci, llesta en 72 hores”, cuatro compromisos y una lista de servicios.',
+    ),
   },
   scenes: [
-    { file: 'web/home-desktop-02.webp', w: 1440, h: 900, hours: 0, alt: 'Process section at 0 hours: a wireframe of the sample bakery site.' },
-    { file: 'web/home-desktop-03.webp', w: 1440, h: 900, hours: 13, alt: 'Process section at 13 hours: the sample site gains its header bar and logo.' },
-    { file: 'web/home-desktop-04.webp', w: 1440, h: 900, hours: 24, alt: 'Process section at 24 hours: navigation and button appear and the headline is being typed.' },
-    { file: 'web/home-desktop-05.webp', w: 1440, h: 900, hours: 36, alt: 'Process section at 36 hours: the hero text is in place and the photo is loading, blurred.' },
-    { file: 'web/home-desktop-06.webp', w: 1440, h: 900, hours: 48, alt: 'Process section at 48 hours: the hero photo is sharp and buttons and tags are in place.' },
-    { file: 'web/home-desktop-07.webp', w: 1440, h: 900, hours: 72, alt: 'Process section at 72 hours: the finished sample site with an online badge, product cards and a search-result tooltip.' },
+    { file: 'web/home-desktop-02.webp', w: 1440, h: 900, hours: 0, alt: t('Process section at 0 hours: a wireframe of the sample bakery site.', 'Sección de proceso a las 0 horas: un esquema de la web de la panadería de muestra.') },
+    { file: 'web/home-desktop-03.webp', w: 1440, h: 900, hours: 13, alt: t('Process section at 13 hours: the sample site gains its header bar and logo.', 'Sección de proceso a las 13 horas: la web de muestra estrena barra de cabecera y logo.') },
+    { file: 'web/home-desktop-04.webp', w: 1440, h: 900, hours: 24, alt: t('Process section at 24 hours: navigation and button appear and the headline is being typed.', 'Sección de proceso a las 24 horas: aparecen el menú y el botón, y el titular se está escribiendo.') },
+    { file: 'web/home-desktop-05.webp', w: 1440, h: 900, hours: 36, alt: t('Process section at 36 hours: the hero text is in place and the photo is loading, blurred.', 'Sección de proceso a las 36 horas: el texto principal ya está en su sitio y la foto se está cargando, borrosa.') },
+    { file: 'web/home-desktop-06.webp', w: 1440, h: 900, hours: 48, alt: t('Process section at 48 hours: the hero photo is sharp and buttons and tags are in place.', 'Sección de proceso a las 48 horas: la foto principal ya es nítida y los botones y las etiquetas están en su sitio.') },
+    { file: 'web/home-desktop-07.webp', w: 1440, h: 900, hours: 72, alt: t('Process section at 72 hours: the finished sample site with an online badge, product cards and a search-result tooltip.', 'Sección de proceso a las 72 horas: la web de muestra terminada, con un distintivo de online, tarjetas de producto y un bocadillo de resultado de búsqueda.') },
   ],
   closing: {
     file: 'web/home-desktop-11.webp',
     w: 1440,
     h: 1477,
     crop: 572, // the orange footer; the contact band above it stays out
-    alt: 'The closing footer of the site: an orange band with the line “See you in la Plana” and the round seal.',
+    alt: t(
+      'The closing footer of the site: an orange band with the line “See you in la Plana” and the round seal.',
+      'El pie de cierre de la web: una banda naranja con la frase “Ens veiem a la Plana” y el sello redondo.',
+    ),
   },
 }
 
@@ -77,28 +84,37 @@ const PHONE: Layout = {
     w: 780,
     h: 1976,
     crop: 1860,
-    alt: 'The home page on a phone: the headline “The website for your business, ready in 72 hours”, two buttons and the sunrise symbol.',
+    alt: t(
+      'The home page on a phone: the headline “The website for your business, ready in 72 hours”, two buttons and the sunrise symbol.',
+      'La página de inicio en un móvil: el titular “La web del teu negoci, llesta en 72 hores”, dos botones y el símbolo del amanecer.',
+    ),
   },
   services: {
     file: 'web/home-mobile-02.webp',
     w: 780,
     h: 1816,
-    alt: 'The home page on a phone: four commitments and the start of the services list, “We say website, not 360 degree digital solution”.',
+    alt: t(
+      'The home page on a phone: four commitments and the start of the services list, “We say website, not 360 degree digital solution”.',
+      'La página de inicio en un móvil: cuatro compromisos y el arranque de la lista de servicios, “Diem «web». No «solució digital 360°»”.',
+    ),
   },
   scenes: [
-    { file: 'web/home-mobile-04.webp', w: 780, h: 1688, hours: 0, alt: 'Process section on a phone at 0 hours: a wireframe of the sample bakery site.' },
-    { file: 'web/home-mobile-05.webp', w: 780, h: 1688, hours: 12, alt: 'Process section on a phone at about 12 hours: the sample site gains its header.' },
-    { file: 'web/home-mobile-06.webp', w: 780, h: 1688, hours: 24, alt: 'Process section on a phone at 24 hours: the headline is being typed.' },
-    { file: 'web/home-mobile-07.webp', w: 780, h: 1688, hours: 36, alt: 'Process section on a phone at about 36 hours: the hero text is in place and the photo is loading.' },
-    { file: 'web/home-mobile-08.webp', w: 780, h: 1688, hours: 48, alt: 'Process section on a phone at 48 hours: the photo is sharp and the buttons are in place.' },
-    { file: 'web/home-mobile-09.webp', w: 780, h: 1688, hours: 72, alt: 'Process section on a phone at 72 hours: the finished sample site with an online badge.' },
+    { file: 'web/home-mobile-04.webp', w: 780, h: 1688, hours: 0, alt: t('Process section on a phone at 0 hours: a wireframe of the sample bakery site.', 'Sección de proceso en un móvil a las 0 horas: un esquema de la web de la panadería de muestra.') },
+    { file: 'web/home-mobile-05.webp', w: 780, h: 1688, hours: 12, alt: t('Process section on a phone at about 12 hours: the sample site gains its header.', 'Sección de proceso en un móvil hacia las 12 horas: la web de muestra estrena cabecera.') },
+    { file: 'web/home-mobile-06.webp', w: 780, h: 1688, hours: 24, alt: t('Process section on a phone at 24 hours: the headline is being typed.', 'Sección de proceso en un móvil a las 24 horas: el titular se está escribiendo.') },
+    { file: 'web/home-mobile-07.webp', w: 780, h: 1688, hours: 36, alt: t('Process section on a phone at about 36 hours: the hero text is in place and the photo is loading.', 'Sección de proceso en un móvil hacia las 36 horas: el texto principal ya está en su sitio y la foto se está cargando.') },
+    { file: 'web/home-mobile-08.webp', w: 780, h: 1688, hours: 48, alt: t('Process section on a phone at 48 hours: the photo is sharp and the buttons are in place.', 'Sección de proceso en un móvil a las 48 horas: la foto ya es nítida y los botones están en su sitio.') },
+    { file: 'web/home-mobile-09.webp', w: 780, h: 1688, hours: 72, alt: t('Process section on a phone at 72 hours: the finished sample site with an online badge.', 'Sección de proceso en un móvil a las 72 horas: la web de muestra terminada, con un distintivo de online.') },
   ],
   closing: {
     file: 'web/home-mobile-19.webp',
     w: 780,
     h: 1708,
     crop: 849, // from where the orange band starts
-    alt: 'The closing footer on a phone: “See you in la Plana” on orange, with the round seal.',
+    alt: t(
+      'The closing footer on a phone: “See you in la Plana” on orange, with the round seal.',
+      'El pie de cierre en un móvil: “Ens veiem a la Plana” sobre naranja, con el sello redondo.',
+    ),
   },
 }
 
@@ -210,7 +226,10 @@ export default function Website() {
   return (
     <Plate
       info={PLATES[6]}
-      caption="planadigital.cat, captured from the live site: I designed the layout. The copy is Catalan, and the tour skips the pricing, team and contact sections."
+      caption={t(
+        'planadigital.cat, captured from the live site: I designed the layout. The copy is Catalan, and the tour skips the pricing, team and contact sections.',
+        'planadigital.cat, capturada de la web real: la maquetación la diseñé yo. Los textos están en catalán, y el recorrido se salta las secciones de precios, equipo y contacto.',
+      )}
     >
       <div className="w-plana-frame w-plana-site" data-layout={layout.id}>
         <div ref={frame} className="w-plana-browser" style={{ '--y': `${y}%`, '--vw': layout.w, '--vh': layout.viewH } as CSSProperties}>
@@ -283,13 +302,13 @@ export default function Website() {
               onClick={() => setPlaying((p) => !p)}
               cursor={playing ? undefined : 'Play'}
             >
-              {playing ? 'Pause tour' : 'Play tour'}
+              {playing ? t('Pause tour', 'Pausar recorrido') : t('Play tour', 'Ver recorrido')}
             </TabButton>
 
             <div
               className="w-plana-site__stops"
               role="tablist"
-              aria-label="Parts of the home page"
+              aria-label={t('Parts of the home page', 'Partes de la página de inicio')}
               onKeyDown={rovingKeyDown(TOUR_STOPS.length, stop, (n) => {
                 choose(n)
                 tabs.current[n]?.focus()
@@ -322,7 +341,7 @@ export default function Website() {
             <p>{current.caption}</p>
             {/* always laid out (hidden unless the process stop is on), so choosing it never changes the plate's height */}
             <div className="w-plana-site__hours-slot" data-on={stop === 2 ? 'true' : 'false'}>
-              <ol className="w-plana-site__hours" aria-label="Hours in the process section">
+              <ol className="w-plana-site__hours" aria-label={t('Hours in the process section', 'Horas de la sección de proceso')}>
                 {layout.scenes.map((s, i) => (
                   <li key={s.hours}>
                     <button

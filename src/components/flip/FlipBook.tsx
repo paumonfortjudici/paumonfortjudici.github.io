@@ -13,6 +13,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react'
 import './flipbook.css'
+import { t } from '../../lib/lang'
 import { FlipEngine } from './engine'
 import { grainUrl } from './grain'
 import { useElementWidth, useStillMotion } from './hooks'
@@ -848,7 +849,7 @@ export const FlipBook = forwardRef<FlipBookHandle, FlipBookProps>(function FlipB
       data-mode={mode}
       data-still={still ? '' : undefined}
       role="group"
-      aria-roledescription="book"
+      aria-roledescription={t('book', 'libro')}
       aria-label={props['aria-label'] ?? labels.label}
       tabIndex={0}
       onKeyDown={onKeyDown}

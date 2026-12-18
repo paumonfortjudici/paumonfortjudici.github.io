@@ -1,8 +1,8 @@
 // The shelf above the stack: the group filters as folder tabs standing on a rule (All / Published work / First steps / Concept), the
 // typed "N of 10 folders" count, and a small Clear tab that is only there when something is filtering. Toggle buttons (aria-pressed).
-import { CATALOG } from '@/lib/copy'
+import { GROUP_LABEL } from '@/lib/works'
 import { TabButton } from '../../primitives'
-import { CAT_UI, type GroupFilter } from './strings'
+import { CAT_UI, GROUPS, type GroupFilter } from './strings'
 
 interface ShelfProps {
   group: GroupFilter
@@ -16,7 +16,7 @@ interface ShelfProps {
 
 const TABS: { id: GroupFilter; label: string }[] = [
   { id: 'all', label: CAT_UI.all },
-  ...CATALOG.groups.map((g) => ({ id: g as GroupFilter, label: g })),
+  ...GROUPS.map((g) => ({ id: g as GroupFilter, label: GROUP_LABEL[g] })),
 ]
 
 export function Shelf({ group, counts, matches, total, active, onGroup, onClear }: ShelfProps) {

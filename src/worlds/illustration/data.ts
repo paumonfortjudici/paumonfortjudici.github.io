@@ -3,6 +3,7 @@
 //   art-src/illustration/sheet/layout.json       -> where each sticker's CANVAS CENTRE sits on the 2400 x 3200 sheet (px), its
 //                                                   rotation (degrees clockwise) and its scale multiplier (the baked sheet's recipe)
 import { asset } from '../../lib/asset'
+import { t } from '../../lib/lang'
 
 /** the sticker canvas, in pixels (every sticker-0N.webp is 1200 x 1600, transparent) */
 export const CANVAS_W = 1200
@@ -21,47 +22,76 @@ export interface StickerInfo {
   file: string
   thumb: string
   caption: string
+  /** the accent's key (CSS, never shown) and its name as the visitor reads it */
   accent: string
+  accentName: string
   hex: string
   alt: string
 }
 
 export const STICKERS: readonly StickerInfo[] = [
   {
-    n: 1, file: 'sticker-01.webp', thumb: 'thumb-01.webp', caption: 'Boombox ollie', accent: 'lilac', hex: '#C6B1FE',
-    alt: 'A skater in a black beanie and baggy plaid trousers pops an ollie, a boombox on one shoulder and a rock-on hand in the air.',
+    n: 1, file: 'sticker-01.webp', thumb: 'thumb-01.webp', caption: t('Boombox ollie', 'Ollie con radiocasete'), accent: 'lilac', accentName: t('lilac', 'lila'), hex: '#C6B1FE',
+    alt: t(
+      'A skater in a black beanie and baggy plaid trousers pops an ollie, a boombox on one shoulder and a rock-on hand in the air.',
+      'Skater con gorro negro y pantalones anchos de cuadros que salta un ollie, con un radiocasete al hombro y la otra mano haciendo los cuernos.',
+    ),
   },
   {
-    n: 2, file: 'sticker-02.webp', thumb: 'thumb-02.webp', caption: 'Just one more chapter', accent: 'tangerine', hex: '#FFA65F',
-    alt: 'A cosy reader in round glasses and a cable-knit sweater sits cross-legged on a tower of books, holding a hardback while a sleeping black cat curls up on their lap.',
+    n: 2, file: 'sticker-02.webp', thumb: 'thumb-02.webp', caption: t('Just one more chapter', 'Un capítulo más y ya'), accent: 'tangerine', accentName: t('tangerine', 'mandarina'), hex: '#FFA65F',
+    alt: t(
+      'A cosy reader in round glasses and a cable-knit sweater sits cross-legged on a tower of books, holding a hardback while a sleeping black cat curls up on their lap.',
+      'Alguien que lee, con gafas redondas y jersey de ochos, con las piernas cruzadas sobre una torre de libros; sostiene un libro de tapa dura mientras un gato negro duerme hecho un ovillo en su regazo.',
+    ),
   },
   {
-    n: 3, file: 'sticker-03.webp', thumb: 'thumb-03.webp', caption: 'Coffee first, pixels later', accent: 'sky', hex: '#85CEF9',
-    alt: 'A curly-haired designer in dungarees hugs a paper coffee cup as tall as themselves, cheek on the lid, with a drawing tablet showing a bezier curve leaning at their feet.',
+    n: 3, file: 'sticker-03.webp', thumb: 'thumb-03.webp', caption: t('Coffee first, pixels later', 'Primero café, luego píxeles'), accent: 'sky', accentName: t('sky', 'cielo'), hex: '#85CEF9',
+    alt: t(
+      'A curly-haired designer in dungarees hugs a paper coffee cup as tall as themselves, cheek on the lid, with a drawing tablet showing a bezier curve leaning at their feet.',
+      'Alguien que diseña, con el pelo rizado y un peto, abraza un vaso de café de papel tan alto como su cuerpo, con la mejilla en la tapa; a sus pies, apoyada, una tableta gráfica con una curva bézier.',
+    ),
   },
   {
-    n: 4, file: 'sticker-04.webp', thumb: 'thumb-04.webp', caption: 'Small me, big plant', accent: 'mint', hex: '#8EEBC3',
-    alt: 'A small gardener in a polka-dot bandana and rubber boots staggers along carrying a big pot with a monstera three times their height, a snail riding one of its leaves.',
+    n: 4, file: 'sticker-04.webp', thumb: 'thumb-04.webp', caption: t('Small me, big plant', 'Planta grande, yo no tanto'), accent: 'mint', accentName: t('mint', 'menta'), hex: '#8EEBC3',
+    alt: t(
+      'A small gardener in a polka-dot bandana and rubber boots staggers along carrying a big pot with a monstera three times their height, a snail riding one of its leaves.',
+      'Una personita con pañuelo de lunares en la cabeza y botas de agua avanza tambaleándose con una maceta enorme: una monstera que le triplica la altura, con un caracol subido a una hoja.',
+    ),
   },
   {
-    n: 5, file: 'sticker-05.webp', thumb: 'thumb-05.webp', caption: 'Quiet on set!', accent: 'butter', hex: '#FCE67A',
-    alt: 'A film director in a beret and sunglasses, striped scarf flying, steps up onto an apple crate and shouts through a megaphone while holding a clapperboard aloft.',
+    n: 5, file: 'sticker-05.webp', thumb: 'thumb-05.webp', caption: t('Quiet on set!', '¡Silencio, se rueda!'), accent: 'butter', accentName: t('butter', 'mantequilla'), hex: '#FCE67A',
+    alt: t(
+      'A film director in a beret and sunglasses, striped scarf flying, steps up onto an apple crate and shouts through a megaphone while holding a clapperboard aloft.',
+      'Alguien que dirige cine, con boina y gafas de sol y la bufanda de rayas al viento, se sube a una caja de manzanas y grita por un megáfono mientras levanta una claqueta.',
+    ),
   },
   {
-    n: 6, file: 'sticker-06.webp', thumb: 'thumb-06.webp', caption: 'Case of the missing sock', accent: 'tomato', hex: '#FE7D6C',
-    alt: 'A trench-coated detective in a fedora creeps forward, one eye hugely magnified by an oversized magnifying glass, pinching a single striped sock as evidence.',
+    n: 6, file: 'sticker-06.webp', thumb: 'thumb-06.webp', caption: t('Case of the missing sock', 'El caso del calcetín perdido'), accent: 'tomato', accentName: t('tomato', 'tomate'), hex: '#FE7D6C',
+    alt: t(
+      'A trench-coated detective in a fedora creeps forward, one eye hugely magnified by an oversized magnifying glass, pinching a single striped sock as evidence.',
+      'Detective con gabardina y sombrero fedora que avanza con sigilo, con un ojo enorme tras una lupa descomunal y un único calcetín de rayas, la prueba, cogido con dos dedos.',
+    ),
   },
   {
-    n: 7, file: 'sticker-07.webp', thumb: 'thumb-07.webp', caption: 'Tuft happens', accent: 'pink', hex: '#FF9FC5',
-    alt: 'A rug maker in goggles and dungarees kneels at a wooden frame, tongue out in concentration, punching yarn into a half-finished mushroom rug with a chunky tufting gun.',
+    n: 7, file: 'sticker-07.webp', thumb: 'thumb-07.webp', caption: t('Tuft happens', 'Gajes del tufting'), accent: 'pink', accentName: t('pink', 'rosa'), hex: '#FF9FC5',
+    alt: t(
+      'A rug maker in goggles and dungarees kneels at a wooden frame, tongue out in concentration, punching yarn into a half-finished mushroom rug with a chunky tufting gun.',
+      'Alguien que hace alfombras, con gafas protectoras y peto, de rodillas ante un bastidor de madera y con la lengua fuera de pura concentración, dispara hilo con una pistola de tufting sobre una alfombra de seta a medio hacer.',
+    ),
   },
   {
-    n: 8, file: 'sticker-08.webp', thumb: 'thumb-08.webp', caption: 'Houston, we have bananas', accent: 'teal', hex: '#66CBC7',
-    alt: 'A monkey in a puffy spacesuit floats weightless, grinning inside the helmet and holding up a banana, its long tail ending in a tiny glove, a ringed planet nearby.',
+    n: 8, file: 'sticker-08.webp', thumb: 'thumb-08.webp', caption: t('Houston, we have bananas', 'Houston, tenemos plátanos'), accent: 'teal', accentName: t('teal', 'turquesa'), hex: '#66CBC7',
+    alt: t(
+      'A monkey in a puffy spacesuit floats weightless, grinning inside the helmet and holding up a banana, its long tail ending in a tiny glove, a ringed planet nearby.',
+      'Un mono con un traje espacial acolchado flota sin gravedad, sonríe dentro del casco y enseña un plátano; su larga cola acaba en un guante diminuto y cerca hay un planeta con anillos.',
+    ),
   },
   {
-    n: 9, file: 'sticker-09.webp', thumb: 'thumb-09.webp', caption: 'Headphones on, world off', accent: 'lime', hex: '#C5EB7C',
-    alt: 'A dancer in headphones and an oversized track jacket laughs with eyes shut, ponytail whipping, balancing on one toe with the other leg kicked high.',
+    n: 9, file: 'sticker-09.webp', thumb: 'thumb-09.webp', caption: t('Headphones on, world off', 'Cascos puestos, mundo apagado'), accent: 'lime', accentName: t('lime', 'lima'), hex: '#C5EB7C',
+    alt: t(
+      'A dancer in headphones and an oversized track jacket laughs with eyes shut, ponytail whipping, balancing on one toe with the other leg kicked high.',
+      'Alguien que baila con auriculares y una chaqueta de chándal enorme, riendo con los ojos cerrados y la coleta al vuelo, en equilibrio sobre una punta y con la otra pierna bien arriba.',
+    ),
   },
 ]
 

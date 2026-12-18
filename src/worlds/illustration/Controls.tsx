@@ -2,6 +2,7 @@
 // with a little stick that flips between "off" and "on". "Save my laptop" is a tab that stands on the lid's top edge (SaveTab).
 import type { ReactNode } from 'react'
 import { TabButton, Tape } from '../../components/primitives'
+import { t } from '../../lib/lang'
 import type { Board, UiState } from './board'
 import { DownloadIcon } from './icons'
 
@@ -10,7 +11,7 @@ function Lever({ on, busy, onToggle }: { on: boolean; busy: boolean; onToggle: (
     <div className="w-illustration-lever" data-on={on ? 'true' : 'false'} data-busy={busy ? 'true' : undefined}>
       <Tape color="butter" pattern="stripes" w="12.6rem" h="4.4rem" rotate={-1.2}>
         <span className="w-illustration-lever-face" aria-hidden="true">
-          <span className="w-illustration-lever-word">Gravity</span>
+          <span className="w-illustration-lever-word">{t('Gravity', 'Gravedad')}</span>
           <span className="w-illustration-lever-dial">
             <i className="w-illustration-lever-off">off</i>
             <i className="w-illustration-lever-on">on</i>
@@ -20,7 +21,7 @@ function Lever({ on, busy, onToggle }: { on: boolean; busy: boolean; onToggle: (
           </span>
         </span>
       </Tape>
-      <button type="button" className="w-illustration-lever-hit" role="switch" aria-checked={on} aria-label="Gravity" disabled={busy} onClick={onToggle} />
+      <button type="button" className="w-illustration-lever-hit" role="switch" aria-checked={on} aria-label={t('Gravity', 'Gravedad')} disabled={busy} onClick={onToggle} />
     </div>
   )
 }
@@ -29,15 +30,23 @@ export function Controls({ board, ui, children }: { board: Board; ui: UiState; c
   const anyOnSheet = ui.onLid.some((v) => !v)
   const anyOnLid = ui.onLid.some(Boolean)
   return (
-    <div className="w-illustration-controls" role="group" aria-label="Sticker board controls">
-      <TabButton size="sm" color="var(--wi-tangerine)" ink="var(--ink)" disabled={!anyOnSheet || ui.busy} onClick={() => board.peelAll()}>
-        Peel all
+    <div className="w-illustration-controls" role="group" aria-label={t('Sticker board controls', 'Controles del tablero de pegatinas')}>
+      {/* the Spanish labels are cut to the length of the English ones (the row shares its line with the lever); the full name is read out */}
+      <TabButton
+        size="sm"
+        color="var(--wi-tangerine)"
+        ink="var(--ink)"
+        disabled={!anyOnSheet || ui.busy}
+        aria-label={t(undefined, 'Despegar todas')}
+        onClick={() => board.peelAll()}
+      >
+        {t('Peel all', 'Despegar')}
       </TabButton>
       <TabButton size="sm" color="var(--wi-mint)" ink="var(--ink)" disabled={ui.busy} onClick={() => board.arrange()}>
-        Arrange
+        {t('Arrange', 'Ordenar')}
       </TabButton>
-      <TabButton size="sm" color="var(--wi-sky)" ink="var(--ink)" disabled={!anyOnLid || ui.busy} onClick={() => board.reset()}>
-        Reset
+      <TabButton size="sm" color="var(--wi-sky)" ink="var(--ink)" disabled={!anyOnLid || ui.busy} aria-label={t(undefined, 'Recoger todas')} onClick={() => board.reset()}>
+        {t('Reset', 'Recoger')}
       </TabButton>
       <Lever on={ui.gravity} busy={ui.busy} onToggle={() => void board.setGravity(!ui.gravity)} />
       {children}
@@ -56,9 +65,9 @@ export function SaveTab({ ui, saving, onSave, short }: { ui: UiState; saving: bo
       icon={<DownloadIcon />}
       iconPosition="before"
       onClick={onSave}
-      aria-label={short ? 'Save my laptop as a picture' : undefined}
+      aria-label={short ? t('Save my laptop as a picture', 'Guardar mi portátil como imagen') : undefined}
     >
-      {short ? 'Save' : 'Save my laptop'}
+      {short ? t('Save', 'Guardar') : t('Save my laptop', 'Guardar mi portátil')}
     </TabButton>
   )
 }

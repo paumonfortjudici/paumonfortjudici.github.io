@@ -8,11 +8,7 @@ import { SG } from './copy'
 import { BASE, STEP_CARDS } from './data'
 import './sg-prints.css'
 
-const ALT = [
-  'Step one card: a case file page with a magnifying glass over one suspect, titled Read the Case.',
-  'Step two card: a word-search grid with words circled, titled Find the Words.',
-  'Step three card: a pinned note where crossed-out words leave a few circled letters, titled Name the Killer.',
-]
+const ALT = SG.steps.cardAlt
 
 /** the cord is a quadratic curve in a 1000 x 96 box: y at a position t along it */
 const cordY = (t: number): number => (1 - t) * (1 - t) * 14 + 2 * t * (1 - t) * 86 + t * t * 14

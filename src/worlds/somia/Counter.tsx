@@ -7,6 +7,7 @@ import { useRef } from 'react'
 import MotionToggle from '../../components/chrome/MotionToggle'
 import { WorldFacts } from '../../components/primitives'
 import { useInView } from '../../lib/hooks/useInView'
+import { t } from '../../lib/lang'
 import type { WorkMeta } from '../../lib/works'
 import { useWorld } from '../WorldContext'
 import { BRAND, MOTTO } from './data'
@@ -18,18 +19,18 @@ function Receipt() {
   const printed = useInView(ref, { root: scrollRef, once: true, threshold: 0.3 })
   return (
     <div ref={ref} className="w-somia-receipt-wrap" data-printed={printed ? 'true' : 'false'}>
-      <article className="w-somia-receipt" aria-label="Receipt: what I did for Somia">
+      <article className="w-somia-receipt" aria-label={t('Receipt: what I did for Somia', 'Tique: lo que hice para Somia')}>
         <p className="w-somia-receipt__shop" translate="no">
           SOMIA
         </p>
         <p className="w-somia-receipt__sub">
-          online store &middot; <span translate="no">somia.store</span>
+          {t('online store', 'tienda online')} &middot; <span translate="no">somia.store</span>
         </p>
         <hr />
         <dl className="w-somia-receipt__items">
           <div>
             <dt>1</dt>
-            <dd>Brand identity</dd>
+            <dd>{t('Brand identity', 'Identidad de marca')}</dd>
           </div>
           <div>
             <dt>1</dt>
@@ -37,27 +38,30 @@ function Receipt() {
           </div>
           <div>
             <dt>1</dt>
-            <dd>Web layout, as shown in the window</dd>
+            <dd>{t('Web layout, as shown in the window', 'Maquetación web, la del escaparate')}</dd>
           </div>
         </dl>
         <hr />
         <dl className="w-somia-receipt__facts">
           <div>
-            <dt>Languages</dt>
+            <dt>{t('Languages', 'Idiomas')}</dt>
             <dd>ES &middot; CA &middot; EN</dd>
           </div>
           <div>
-            <dt>Built on</dt>
+            <dt>{t('Built on', 'Hecha con')}</dt>
             <dd>Shopify</dd>
           </div>
           <div>
-            <dt>Screens</dt>
-            <dd>Oct 2026</dd>
+            <dt>{t('Screens', 'Capturas')}</dt>
+            <dd>{t('Oct 2026', 'oct. 2026')}</dd>
           </div>
         </dl>
         <hr />
         <p className="w-somia-receipt__fine">
-          Brand identity, logo and web layout: my part. The photography, the models and the words in the pictures are Somia&rsquo;s.
+          {t(
+            'Brand identity, logo and web layout: my part. The photography, the models and the words in the pictures are Somia’s.',
+            'Identidad de marca, logo y maquetación web: mi parte. La fotografía, las modelos y las palabras de las imágenes son de Somia.',
+          )}
         </p>
         {/* where a till prints its barcode: bars only (nothing is encoded); the shop's seal is pressed large on the counter beside it */}
         <div className="w-somia-receipt__bars" aria-hidden="true" />
@@ -99,7 +103,7 @@ export function Counter({ work }: { work: WorkMeta }) {
   return (
     <section className="w-somia-counter" aria-labelledby="somia-counter-title">
       <h3 id="somia-counter-title" className="pm-sr">
-        The counter: what I did for Somia
+        {t('The counter: what I did for Somia', 'El mostrador: lo que hice para Somia')}
       </h3>
 
       <div className="w-somia-bench">
@@ -108,7 +112,10 @@ export function Counter({ work }: { work: WorkMeta }) {
           <div className="w-somia-counter__stage">
             <div className="w-somia-counter__facts">
               <WorldFacts work={work} tone="paper">
-                Screens captured from somia.store in October 2026. The photography and the words in them belong to Somia and are shown only to explain the layout.
+                {t(
+                  'Screens captured from somia.store in October 2026. The photography and the words in them belong to Somia and are shown only to explain the layout.',
+                  'Pantallas capturadas de somia.store en octubre de 2026. La fotografía y las palabras que aparecen son de Somia y se muestran solo para explicar la maquetación.',
+                )}
               </WorldFacts>
             </div>
             <Impression />

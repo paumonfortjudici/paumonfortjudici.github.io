@@ -4,6 +4,7 @@
 // rel="noopener noreferrer", the accessible name says so), tone (paper colour of the main part, default 'paper'), stub (colour
 // of the stub, default ink), rotate (deg), cursor (data-cursor, default 'Visit'). Exposes --c --on --stub --stub-ink --rot --n.
 
+import { t } from '../../lib/lang'
 import type { AnchorHTMLAttributes, CSSProperties, ReactNode } from 'react'
 import { cx, resolveTone, type ToneColors, type ToneName } from './util'
 
@@ -20,10 +21,10 @@ export interface TicketProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement
 
 const text = (node: ReactNode): string => (typeof node === 'string' || typeof node === 'number' ? String(node) : '')
 
-export function Ticket({ href, label, kicker = 'Visit', external = true, tone = 'paper', stub = 'ink', rotate, cursor = 'Visit', className, style, 'aria-label': ariaLabel, ...rest }: TicketProps) {
+export function Ticket({ href, label, kicker = t('Visit', 'Visitar'), external = true, tone = 'paper', stub = 'ink', rotate, cursor = 'Visit', className, style, 'aria-label': ariaLabel, ...rest }: TicketProps) {
   const paper = resolveTone(tone, 'paper')
   const tail = resolveTone(stub, 'ink')
-  const name = ariaLabel ?? `${text(kicker)} ${text(label)}`.trim() + (external ? ' (opens in a new tab)' : '')
+  const name = ariaLabel ?? `${text(kicker)} ${text(label)}`.trim() + (external ? t(' (opens in a new tab)', ' (se abre en una pestaña nueva)') : '')
   const vars = {
     '--c': paper.color,
     '--on': paper.ink,

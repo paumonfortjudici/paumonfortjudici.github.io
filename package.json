@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "glyphs": "node tools/glyphs.mjs fontsource:fraunces:900 \"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#():'’&.,!?-\" --dict --runtime --size 200 --precision 1 --name FRAUNCES_900 --out src/lib/lettering/fraunces900.ts",
+    "glyphs": "node tools/glyphs.mjs fontsource:fraunces:900 \"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#():'’&.,!?-ÁÉÍÓÚÜÑ¿¡\" --dict --runtime --size 200 --precision 1 --name FRAUNCES_900 --out src/lib/lettering/fraunces900.ts",
     "typecheck": "tsc -b"
   },
   "dependencies": {

@@ -61,17 +61,22 @@ const contoursOf = (ch: string, path: string): string[] => {
   return c
 }
 
-/** Upper-case, drop accents (the dictionary is A-Z 0-9 # ( ) : ' ’ & . , ! ? -), unify quotes and dashes. */
+/**
+ * Upper-case, unify quotes and dashes. Accented capitals the dictionary holds (Á É Í Ó Ú Ü Ñ, for the Spanish page) are kept; any other
+ * accented letter falls back to its bare letter (the dictionary is A-Z 0-9 # ( ) : ' ’ & . , ! ? - ¿ ¡ and those seven).
+ */
 export function normalizeLettering(text: string): string {
-  return text
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+  const cleaned = text
     .replace(/[‘`´]/g, '’')
     .replace(/[“”"]/g, '')
     .replace(/[–—‐‑−]/g, '-')
     .replace(/…/g, '...')
-    .replace(/[ \t\r]+/g, ' ')
+    .replace(/[ \t\r]+/g, ' ')
     .toUpperCase()
+    .normalize('NFC')
+  return Array.from(cleaned)
+    .map((ch) => (ch.charCodeAt(0) < 128 || FONT.glyphs[ch] ? ch : ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '')))
+    .join('')
 }
 
 const VB_TOP = -(CAP_HEIGHT + 10)

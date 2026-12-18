@@ -9,7 +9,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import { FILTER_EVENT, Sheet, StrokeWord, isStill } from '@/components/primitives'
-import { WORKS_SECTION, pad2 } from '@/lib/copy'
+import { SHEET_META, WORKS_SECTION, pad2 } from '@/lib/copy'
 import { useMediaQuery } from '@/lib/hooks'
 import { useMotion } from '@/lib/motion'
 import { CATEGORIES, WORKS, byCategory, workBySlug } from '@/lib/works'
@@ -24,15 +24,15 @@ import './works.css'
 
 const isFilter = (value: unknown): value is FilterId => value === 'all' || (CATEGORIES as readonly unknown[]).includes(value)
 
-/** "[ and ]" in the sub is drawn as two small keycaps that never break across lines (copy.ts keeps the plain sentence) */
+/** "[ and ]" ("[ y ]" in Spanish) in the sub is drawn as two small keycaps that never break across lines (copy.ts keeps the plain sentence) */
 function SubText({ text }: { text: string }) {
   return (
     <>
-      {text.split(/(\[ and \])/).map((part, i) =>
+      {text.split(/(\[ (?:and|y) \])/).map((part, i) =>
         i % 2 === 1 ? (
           <span key={i} className="pm-wk__hop">
             <kbd className="pm-wk-kbd">[</kbd>
-            &nbsp;and&nbsp;
+            &nbsp;{WORKS_UI.and}&nbsp;
             <kbd className="pm-wk-kbd">]</kbd>
           </span>
         ) : (
@@ -87,7 +87,7 @@ export function Works() {
 
   const shown = useMemo(() => byCategory(filter), [filter])
   const numbers = useMemo(() => shown.map((work) => work.n), [shown])
-  const filterLabel = WORKS_SECTION.filters().find((item) => item.id === filter)?.label ?? 'All'
+  const filterLabel = WORKS_SECTION.filters().find((item) => item.id === filter)?.label ?? WORKS_UI.allLabel
 
   // tablet: registry order in 2 columns; the empty folder is double width only when it would otherwise sit alone in a row; the drawer
   // note (desktop only) takes no room there
@@ -101,7 +101,7 @@ export function Works() {
   }, [filter])
 
   return (
-    <Sheet id="works" tone="cream" page="Works" n={4} aria-labelledby="works-title" className="pm-wk">
+    <Sheet id="works" tone="cream" page={SHEET_META.pages.works} n={4} aria-labelledby="works-title" className="pm-wk">
       <svg className="pm-wk-defs" width="0" height="0" aria-hidden="true" focusable="false">
         <defs>
           {/* a hand-drawn wobble for the pencil outline of the empty folder, and a rougher one for pencil lettering */}
@@ -128,7 +128,7 @@ export function Works() {
 
       <FilterRail ref={railRef} filter={filter} onChange={setFilter} numbers={numbers} panelId={panelId} />
       <p className="pm-sr" role="status" aria-live="polite">
-        {WORKS_UI.status(shown.length, WORKS.length, filterLabel)}
+        {WORKS_UI.status(shown.length, WORKS.length, filterLabel, filter === 'all')}
       </p>
 
       <div className="pm-wk-stage" role="tabpanel" id={panelId} aria-labelledby={`pm-wk-tab-${filter}`}>

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 're
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowIcon, CrossIcon } from '../../components/primitives'
+import { t } from '../../lib/lang'
 import { useWorld, useWorldEscape } from '../WorldContext'
 import { FRAMED, cap, type Framed } from './data'
 
@@ -72,7 +73,7 @@ function Lightbox({ index, onIndex, onClose, host }: { index: number; onIndex: (
       className="w-somia-lb"
       role="dialog"
       aria-modal="true"
-      aria-label="Screenshots of somia.store"
+      aria-label={t('Screenshots of somia.store', 'Capturas de somia.store')}
       data-frame={item.frame}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1, transition: { duration: 0.22 } }}
@@ -87,12 +88,12 @@ function Lightbox({ index, onIndex, onClose, host }: { index: number; onIndex: (
         </p>
         <button ref={closeRef} type="button" className="w-somia-btn w-somia-btn--light" onClick={onClose} data-cursor="Close">
           <CrossIcon className="w-somia-btn__icon" />
-          <span>Close</span>
+          <span>{t('Close', 'Cerrar')}</span>
         </button>
       </div>
 
       <div className="w-somia-lb__stage">
-        <button type="button" className="w-somia-lb__nav w-somia-lb__nav--prev" onClick={() => go(-1)} aria-label="Previous picture">
+        <button type="button" className="w-somia-lb__nav w-somia-lb__nav--prev" onClick={() => go(-1)} aria-label={t('Previous picture', 'Imagen anterior')}>
           <ArrowIcon dir="left" />
         </button>
         <figure className="w-somia-lb__fig">
@@ -112,7 +113,7 @@ function Lightbox({ index, onIndex, onClose, host }: { index: number; onIndex: (
             <span className="w-somia-lb__note">{item.note}</span>
           </figcaption>
         </figure>
-        <button type="button" className="w-somia-lb__nav w-somia-lb__nav--next" onClick={() => go(1)} aria-label="Next picture">
+        <button type="button" className="w-somia-lb__nav w-somia-lb__nav--next" onClick={() => go(1)} aria-label={t('Next picture', 'Imagen siguiente')}>
           <ArrowIcon dir="right" />
         </button>
       </div>
@@ -124,7 +125,7 @@ function Lightbox({ index, onIndex, onClose, host }: { index: number; onIndex: (
 function Frame({ item, onOpen, index }: { item: Framed; index: number; onOpen: (index: number, trigger: HTMLButtonElement) => void }) {
   return (
     <li className="w-somia-fr" data-frame={item.frame} data-id={item.id}>
-      <button type="button" className="w-somia-fr__btn" onClick={(event) => onOpen(index, event.currentTarget)} aria-label={`Open larger: ${item.title}`} data-cursor="Open">
+      <button type="button" className="w-somia-fr__btn" onClick={(event) => onOpen(index, event.currentTarget)} aria-label={t(`Open larger: ${item.title}`, `Ver más grande: ${item.title}`)} data-cursor="Open">
         <span className="w-somia-fr__frame">
           <span className="w-somia-fr__mat">
             <span className="w-somia-fr__pic" style={{ aspectRatio: item.crop.ratio }}>
@@ -180,10 +181,15 @@ export function Gallery({ onOpenChange }: { onOpenChange: (open: boolean) => voi
       <div className="w-somia-gallery__wall">
         <header className="w-somia-gallery__head">
           <h3 id="somia-gallery-title" className="w-somia-gallery__title">
-            <span className="pm-sr">On the wall: </span>
-            eight screens, framed
+            <span className="pm-sr">{t('On the wall: ', 'En la pared: ')}</span>
+            {t('eight screens, framed', 'ocho pantallas, enmarcadas')}
           </h3>
-          <p className="w-somia-gallery__lede">Home, menu, collection, product, materials, editorial and the basket, each cropped to the part that matters. Open one to see the whole screen.</p>
+          <p className="w-somia-gallery__lede">
+            {t(
+              'Home, menu, collection, product, materials, editorial and the basket, each cropped to the part that matters. Open one to see the whole screen.',
+              'Inicio, menú, colección, producto, materiales, editorial y la cesta, cada una recortada por la parte que importa. Abre una para ver la pantalla entera.',
+            )}
+          </p>
         </header>
         <ul className="w-somia-gallery__list" role="list">
           {FRAMED.map((item, i) => (

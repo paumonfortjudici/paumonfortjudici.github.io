@@ -2,6 +2,7 @@
 // Every number comes from the brand guide (brand-guide.md sections 2 to 9) and from public/works/concept-brand/art/board-hotspots.json
 // (tools/check-hotspots in the harness compares the two). The art itself is fictional: Gotet is an invented vermuteria in Cardedeu.
 import { asset } from '../../lib/asset'
+import { t } from '../../lib/lang'
 
 // ---- the board ------------------------------------------------------------------------------------------------------------
 export const BOARD_W = 3000
@@ -59,7 +60,7 @@ export const COLOURS: Colour[] = [
     name: 'Blau Sifó',
     hex: '#2340C0',
     rgb: '35, 64, 192',
-    role: 'Sifó’s body, the big panel, reverse grounds, text on Rosat and Mantega',
+    role: t('Sifó’s body, the big panel, reverse grounds, text on Rosat and Mantega', 'El cuerpo de Sifó, el panel grande, los fondos en negativo, el texto sobre Rosat y Mantega'),
     ratio: 34,
     textOn: 'rosat',
   },
@@ -68,7 +69,7 @@ export const COLOURS: Colour[] = [
     name: 'Rosat',
     hex: '#F8D2D0',
     rgb: '248, 210, 208',
-    role: 'Paper, glass, eye whites and every “white”: the table',
+    role: t('Paper, glass, eye whites and every “white”: the table', 'Papel, vidrio, el blanco de los ojos y todo lo “blanco”: la mesa'),
     ratio: 30,
     textOn: 'tinta',
   },
@@ -77,7 +78,7 @@ export const COLOURS: Colour[] = [
     name: 'Mantega',
     hex: '#FFD34E',
     rgb: '255, 211, 78',
-    role: 'Xip, the siphon’s brass, citrus, the sun, highlights',
+    role: t('Xip, the siphon’s brass, citrus, the sun, highlights', 'Xip, el latón del sifón, los cítricos, el sol, los brillos'),
     ratio: 12,
     textOn: 'tinta',
   },
@@ -86,7 +87,7 @@ export const COLOURS: Colour[] = [
     name: 'Vermell Vermut',
     hex: '#D8283B',
     rgb: '216, 40, 59',
-    role: 'Gotet’s liquid, the wordmark letters, pimento, prices',
+    role: t('Gotet’s liquid, the wordmark letters, pimento, prices', 'El líquido de Gotet, las letras del logotipo, el pimiento, los precios'),
     ratio: 10,
     textOn: null,
   },
@@ -95,7 +96,7 @@ export const COLOURS: Colour[] = [
     name: 'Verd Oliva',
     hex: '#86A22F',
     rgb: '134, 162, 47',
-    role: 'Oliva’s skin, the ring of the “o”, tiles',
+    role: t('Oliva’s skin, the ring of the “o”, tiles', 'La piel de Oliva, el anillo de la “o”, los fondos'),
     ratio: 7,
     textOn: 'tinta',
   },
@@ -104,7 +105,7 @@ export const COLOURS: Colour[] = [
     name: 'Tinta',
     hex: '#211736',
     rgb: '33, 23, 54',
-    role: 'The pen: every outline, shoes, ground shadows and body text',
+    role: t('The pen: every outline, shoes, ground shadows and body text', 'El trazo: todos los contornos, las zapatillas, las sombras de suelo y el texto corrido'),
     ratio: 7,
     textOn: 'rosat',
   },
@@ -138,15 +139,15 @@ export type MascotId = 'gotet' | 'oliva' | 'sifo' | 'xip'
 export const GROUP_ORDER: GroupId[] = ['wordmark', 'cast', 'pattern', 'shopfront', 'takeaway', 'print', 'bottle', 'wearables', 'posters']
 
 export const GROUP_LABEL: Record<GroupId, string> = {
-  wordmark: 'Wordmark',
-  cast: 'Cast',
-  pattern: 'Pattern',
-  shopfront: 'Shopfront and social',
-  takeaway: 'Takeaway',
-  print: 'Menu and print',
-  bottle: 'Bottle and siphon',
-  wearables: 'Wearables',
-  posters: 'Posters',
+  wordmark: t('Wordmark', 'Logotipo'),
+  cast: t('Cast', 'Reparto'),
+  pattern: t('Pattern', 'Patrón'),
+  shopfront: t('Shopfront and social', 'Fachada y redes'),
+  takeaway: t('Takeaway', 'Para llevar'),
+  print: t('Menu and print', 'Carta e impresos'),
+  bottle: t('Bottle and siphon', 'Botella y sifón'),
+  wearables: t('Wearables', 'Merch'),
+  posters: t('Posters', 'Carteles'),
 }
 
 /** the paper colour of each chip (text is Tinta on all three, 5.8 to 12.2 : 1) */
@@ -223,36 +224,36 @@ export const HOTS: Hot[] = [
     id: 'wordmark',
     kind: 'wordmark',
     code: 'Logo',
-    title: 'Wordmark and cast',
-    short: 'The top zone: the wordmark and the four characters',
+    title: t('Wordmark and cast', 'Logotipo y reparto'),
+    short: t('The top zone: the wordmark and the four characters', 'La zona superior: el logotipo y los cuatro personajes'),
     group: 'wordmark',
     rect: { x: 0, y: 0, w: 3000, h: 1500 },
     tile: 'rosat',
-    alt: 'The gotet wordmark: lowercase tube lettering in red with a blue shadow, and a green olive with a red pimento for the o.',
+    alt: t('The gotet wordmark: lowercase tube lettering in red with a blue shadow, and a green olive with a red pimento for the o.', 'El logotipo de gotet: letras de tubo en minúsculas, rojas con sombra azul, y una aceituna verde con pimiento rojo en el lugar de la o.'),
   },
-  mockup(1, 'm01-shopfront', 'Shopfront', 'Shopfront, awning and sign', 'shopfront', { x: 100, y: 1620, w: 1035, h: 392 }, 'mantega', 'A shopfront scene on a butter-yellow tile: a blue sign with the gotet wordmark, a blue and pink striped awning, a window with Gotet and Oliva on the sill, a green door, a round blade sign and a chalkboard that says Vermut del dia, 3,50 €.'),
-  mockup(2, 'm02-social-greeting', 'Social tile 1: greeting', 'Social post, 4:5', 'shopfront', { x: 1159, y: 1620, w: 329, h: 392 }, 'rosat', 'A pink social post: Bon dia, bon vermut in red with a blue shadow, the Sunday opening hours, and Gotet the glass with a speech bubble that says Un gotet?'),
-  mockup(3, 'm03-social-xips', 'Social tile 2: crisps', 'Social post, 4:5', 'shopfront', { x: 1512, y: 1620, w: 329, h: 392 }, 'vermell', 'A red social post: a big yellow CREC!, Xips de la casa, 2,80 €, and Xip the crisp dancing.'),
-  mockup(4, 'm04-social-raig', 'Social tile 3: splash', 'Social post, 4:5', 'shopfront', { x: 1865, y: 1620, w: 329, h: 392 }, 'oliva', 'A green social post: UN RAIG DE DIUMENGE, A splash of Sunday, and Sifó the siphon spraying into a glass.'),
-  mockup(5, 'm05-cups', 'Takeaway cups', 'Three takeaway cups', 'takeaway', { x: 2218, y: 1620, w: 682, h: 392 }, 'rosat', 'Three takeaway cups on a pink tile: a blue cup with the reverse wordmark, a red cup printed with a yellow pattern and a pink label, and a yellow cup with Oliva.'),
-  mockup(6, 'm06-menu', 'Menu card', 'Menu card, A5', 'print', { x: 100, y: 2036, w: 682, h: 600 }, 'oliva', 'An A5 menu card lying on a green tile: the wordmark, three drinks and three snacks in Catalan and English with red prices, and Oliva waving in the corner.'),
-  mockup(7, 'm07-loyalty', 'Loyalty card', 'Loyalty card', 'print', { x: 100, y: 2660, w: 329, h: 184 }, 'mantega', 'A blue loyalty card called Targeta d’olives with eight stamp circles and a free ninth.'),
-  mockup(8, 'm08-matchbooks', 'Matchbooks', 'Two matchbooks', 'print', { x: 453, y: 2660, w: 329, h: 184 }, 'vermell', 'Two matchbooks on a red tile: a blue one with the reverse wordmark and a pink one that says Encén el diumenge.'),
-  mockup(9, 'm09-bottle', 'House vermut bottle', 'Bottle, 75 cl', 'bottle', { x: 806, y: 2036, w: 329, h: 600 }, 'rosat', 'A dark bottle of house vermut on a pink tile, with a pink label carrying the wordmark and Gotet’s head.'),
-  mockup(10, 'm10-tags', 'Price tags', 'Three price tags', 'print', { x: 806, y: 2660, w: 329, h: 184 }, 'oliva', 'Three fanned price tags on a green tile: crisps at 2,80 €, house vermut at 12,00 € and olives at 4,50 €.'),
-  mockup(11, 'm11-siphon', 'House siphon', 'Siphon, 1 L', 'bottle', { x: 1159, y: 2036, w: 329, h: 600 }, 'mantega', 'The house siphon on a yellow tile: a blue glass body, a matte dark head and a pink oval label with Sifó’s head.'),
-  mockup(12, 'm12-caps', 'Crown caps', 'Four crown caps', 'bottle', { x: 1159, y: 2660, w: 329, h: 184 }, 'tinta', 'Four crown caps on a dark tile, in red, green, blue and yellow, each carrying one character’s head.'),
-  mockup(13, 'm13-business-cards', 'Business cards', 'Two business cards', 'print', { x: 1512, y: 2036, w: 329, h: 392 }, 'rosat', 'Two business cards on a pink tile: a blue front with the wordmark and a yellow back with Ona and Jan’s details.'),
-  mockup(14, 'm14-coasters', 'Coasters', 'Two coasters', 'takeaway', { x: 1512, y: 2452, w: 329, h: 392 }, 'vermell', 'Two overlapping round coasters on a red tile: a yellow one with Gotet’s head and a blue one with the pattern and the ring text Vermuteria de barri.'),
-  mockup(15, 'm15-glass', 'Vermut glass', 'Glass, 20 cl', 'takeaway', { x: 1865, y: 2036, w: 329, h: 392 }, 'tinta', 'A vermut glass on a dark tile: red vermut, ice, a citrus wheel, an olive on a yellow stick and a fill line that says Fins aquí.'),
-  mockup(16, 'm16-napkin', 'Paper napkin', 'Napkin, folded', 'print', { x: 1865, y: 2452, w: 329, h: 392 }, 'mantega', 'A folded paper napkin on a yellow tile, printed with the blue pattern and a thank-you note.'),
-  mockup(17, 'm17-tote', 'Tote bag', 'Tote bag', 'wearables', { x: 2218, y: 2036, w: 329, h: 392 }, 'oliva', 'A pink tote bag on a green tile with the wordmark, Gotet, and the line Carry a little Sunday.'),
-  mockup(18, 'm18-apron', 'Apron', 'Bib apron', 'wearables', { x: 2218, y: 2452, w: 329, h: 392 }, 'rosat', 'A blue bib apron on a pink tile with the reverse wordmark, a yellow pocket with an Oliva patch and a small name tag.'),
-  mockup(19, 'm19-flyer', 'Flyer', 'Flyer, A6', 'print', { x: 2571, y: 2036, w: 329, h: 392 }, 'mantega', 'A red A6 flyer on a yellow tile: Vermut i vinils, a vinyl record with Xip dancing on top, and the Sunday noon hours.'),
-  mockup(20, 'm20-stickers', 'Sticker set', 'Sticker sheet, A6', 'wearables', { x: 2571, y: 2452, w: 329, h: 392 }, 'tinta', 'Six die-cut stickers on a dark tile: four character heads and two sound words, Xin-xin! and Psssh!'),
-  poster(1, 'Poster 1: Un raig de diumenge', 'Poster, 1200 × 1700 px', 100, 'blau', 'A poster on a blue ground: UN RAIG DE DIUMENGE in pink, a big yellow sun, Sifó spraying an arc into Gotet’s jumping glass, and Oliva in front.'),
-  poster(2, 'Poster 2: A les dotze, vermut', 'Poster, 1200 × 1700 px', 1066, 'mantega', 'A poster on a yellow ground: A LES DOTZE, VERMUT. in blue above a giant olive-slice clock that shows twelve, with Gotet, Oliva and Sifó in front and Xip peeking out from behind.'),
-  poster(3, 'Poster 3: Fem-ne un?', 'Poster, 1200 × 1700 px', 2032, 'vermell', 'A poster on a red ground: FEM-NE UN? in pink, the cast clinking glasses behind a yellow counter, with bunting across the top.'),
+  mockup(1, 'm01-shopfront', t('Shopfront', 'Fachada'), t('Shopfront, awning and sign', 'Fachada, toldo y rótulo'), 'shopfront', { x: 100, y: 1620, w: 1035, h: 392 }, 'mantega', t('A shopfront scene on a butter-yellow tile: a blue sign with the gotet wordmark, a blue and pink striped awning, a window with Gotet and Oliva on the sill, a green door, a round blade sign and a chalkboard that says Vermut del dia, 3,50 €.', 'Una fachada sobre un fondo amarillo mantequilla: un rótulo azul con el logotipo de gotet, un toldo de rayas azules y rosas, un escaparate con Gotet y Oliva en el alféizar, una puerta verde, un rótulo redondo en banderola y una pizarra que dice Vermut del dia, 3,50 €.')),
+  mockup(2, 'm02-social-greeting', t('Social tile 1: greeting', 'Post 1: saludo'), t('Social post, 4:5', 'Post para redes, 4:5'), 'shopfront', { x: 1159, y: 1620, w: 329, h: 392 }, 'rosat', t('A pink social post: Bon dia, bon vermut in red with a blue shadow, the Sunday opening hours, and Gotet the glass with a speech bubble that says Un gotet?', 'Un post rosa: Bon dia, bon vermut en rojo con sombra azul, el horario del domingo y Gotet, el vaso, con un bocadillo que dice Un gotet?')),
+  mockup(3, 'm03-social-xips', t('Social tile 2: crisps', 'Post 2: patatas'), t('Social post, 4:5', 'Post para redes, 4:5'), 'shopfront', { x: 1512, y: 1620, w: 329, h: 392 }, 'vermell', t('A red social post: a big yellow CREC!, Xips de la casa, 2,80 €, and Xip the crisp dancing.', 'Un post rojo: un gran CREC! amarillo, Xips de la casa, 2,80 €, y Xip, la patata chip, bailando.')),
+  mockup(4, 'm04-social-raig', t('Social tile 3: splash', 'Post 3: chorro'), t('Social post, 4:5', 'Post para redes, 4:5'), 'shopfront', { x: 1865, y: 1620, w: 329, h: 392 }, 'oliva', t('A green social post: UN RAIG DE DIUMENGE, A splash of Sunday, and Sifó the siphon spraying into a glass.', 'Un post verde: UN RAIG DE DIUMENGE, A splash of Sunday, y Sifó, el sifón, disparando dentro de un vaso.')),
+  mockup(5, 'm05-cups', t('Takeaway cups', 'Vasos para llevar'), t('Three takeaway cups', 'Tres vasos para llevar'), 'takeaway', { x: 2218, y: 1620, w: 682, h: 392 }, 'rosat', t('Three takeaway cups on a pink tile: a blue cup with the reverse wordmark, a red cup printed with a yellow pattern and a pink label, and a yellow cup with Oliva.', 'Tres vasos para llevar sobre un fondo rosa: uno azul con el logotipo en negativo, uno rojo con un patrón amarillo y una etiqueta rosa, y uno amarillo con Oliva.')),
+  mockup(6, 'm06-menu', t('Menu card', 'Carta'), t('Menu card, A5', 'Carta, A5'), 'print', { x: 100, y: 2036, w: 682, h: 600 }, 'oliva', t('An A5 menu card lying on a green tile: the wordmark, three drinks and three snacks in Catalan and English with red prices, and Oliva waving in the corner.', 'Una carta A5 sobre un fondo verde: el logotipo, tres bebidas y tres cosas de picar en catalán y en inglés con los precios en rojo, y Oliva saludando en la esquina.')),
+  mockup(7, 'm07-loyalty', t('Loyalty card', 'Tarjeta de sellos'), t('Loyalty card', 'Tarjeta de fidelidad'), 'print', { x: 100, y: 2660, w: 329, h: 184 }, 'mantega', t('A blue loyalty card called Targeta d’olives with eight stamp circles and a free ninth.', 'Una tarjeta de fidelidad azul llamada Targeta d’olives, con ocho círculos para sellar y un noveno gratis.')),
+  mockup(8, 'm08-matchbooks', t('Matchbooks', 'Cerillas'), t('Two matchbooks', 'Dos carteritas de cerillas'), 'print', { x: 453, y: 2660, w: 329, h: 184 }, 'vermell', t('Two matchbooks on a red tile: a blue one with the reverse wordmark and a pink one that says Encén el diumenge.', 'Dos carteritas de cerillas sobre un fondo rojo: una azul con el logotipo en negativo y una rosa que dice Encén el diumenge.')),
+  mockup(9, 'm09-bottle', t('House vermut bottle', 'Botella de vermut'), t('Bottle, 75 cl', 'Botella, 75 cl'), 'bottle', { x: 806, y: 2036, w: 329, h: 600 }, 'rosat', t('A dark bottle of house vermut on a pink tile, with a pink label carrying the wordmark and Gotet’s head.', 'Una botella oscura de vermut de la casa sobre un fondo rosa, con una etiqueta rosa que lleva el logotipo y la cabeza de Gotet.')),
+  mockup(10, 'm10-tags', t('Price tags', 'Etiquetas'), t('Three price tags', 'Tres etiquetas de precio'), 'print', { x: 806, y: 2660, w: 329, h: 184 }, 'oliva', t('Three fanned price tags on a green tile: crisps at 2,80 €, house vermut at 12,00 € and olives at 4,50 €.', 'Tres etiquetas de precio en abanico sobre un fondo verde: patatas a 2,80 €, vermut de la casa a 12,00 € y aceitunas a 4,50 €.')),
+  mockup(11, 'm11-siphon', t('House siphon', 'Sifón de la casa'), t('Siphon, 1 L', 'Sifón, 1 L'), 'bottle', { x: 1159, y: 2036, w: 329, h: 600 }, 'mantega', t('The house siphon on a yellow tile: a blue glass body, a matte dark head and a pink oval label with Sifó’s head.', 'El sifón de la casa sobre un fondo amarillo: cuerpo de vidrio azul, cabezal oscuro mate y una etiqueta ovalada rosa con la cabeza de Sifó.')),
+  mockup(12, 'm12-caps', t('Crown caps', 'Chapas'), t('Four crown caps', 'Cuatro chapas'), 'bottle', { x: 1159, y: 2660, w: 329, h: 184 }, 'tinta', t('Four crown caps on a dark tile, in red, green, blue and yellow, each carrying one character’s head.', 'Cuatro chapas sobre un fondo oscuro, en rojo, verde, azul y amarillo, cada una con la cabeza de un personaje.')),
+  mockup(13, 'm13-business-cards', t('Business cards', 'Tarjetas de visita'), t('Two business cards', 'Dos tarjetas de visita'), 'print', { x: 1512, y: 2036, w: 329, h: 392 }, 'rosat', t('Two business cards on a pink tile: a blue front with the wordmark and a yellow back with Ona and Jan’s details.', 'Dos tarjetas de visita sobre un fondo rosa: un anverso azul con el logotipo y un reverso amarillo con los datos de Ona y Jan.')),
+  mockup(14, 'm14-coasters', t('Coasters', 'Posavasos'), t('Two coasters', 'Dos posavasos'), 'takeaway', { x: 1512, y: 2452, w: 329, h: 392 }, 'vermell', t('Two overlapping round coasters on a red tile: a yellow one with Gotet’s head and a blue one with the pattern and the ring text Vermuteria de barri.', 'Dos posavasos redondos solapados sobre un fondo rojo: uno amarillo con la cabeza de Gotet y uno azul con el patrón y el texto en anillo Vermuteria de barri.')),
+  mockup(15, 'm15-glass', t('Vermut glass', 'Vaso de vermut'), t('Glass, 20 cl', 'Vaso, 20 cl'), 'takeaway', { x: 1865, y: 2036, w: 329, h: 392 }, 'tinta', t('A vermut glass on a dark tile: red vermut, ice, a citrus wheel, an olive on a yellow stick and a fill line that says Fins aquí.', 'Un vaso de vermut sobre un fondo oscuro: vermut rojo, hielo, una rodaja de cítrico, una aceituna en un palillo amarillo y una línea de llenado que dice Fins aquí.')),
+  mockup(16, 'm16-napkin', t('Paper napkin', 'Servilleta'), t('Napkin, folded', 'Servilleta doblada'), 'print', { x: 1865, y: 2452, w: 329, h: 392 }, 'mantega', t('A folded paper napkin on a yellow tile, printed with the blue pattern and a thank-you note.', 'Una servilleta de papel doblada sobre un fondo amarillo, impresa con el patrón azul y una nota de agradecimiento.')),
+  mockup(17, 'm17-tote', 'Tote bag', t('Tote bag', 'Bolsa de tela'), 'wearables', { x: 2218, y: 2036, w: 329, h: 392 }, 'oliva', t('A pink tote bag on a green tile with the wordmark, Gotet, and the line Carry a little Sunday.', 'Una tote rosa sobre un fondo verde con el logotipo, Gotet y la frase Carry a little Sunday.')),
+  mockup(18, 'm18-apron', t('Apron', 'Delantal'), t('Bib apron', 'Delantal con peto'), 'wearables', { x: 2218, y: 2452, w: 329, h: 392 }, 'rosat', t('A blue bib apron on a pink tile with the reverse wordmark, a yellow pocket with an Oliva patch and a small name tag.', 'Un delantal azul con peto sobre un fondo rosa, con el logotipo en negativo, un bolsillo amarillo con un parche de Oliva y una pequeña chapa con el nombre.')),
+  mockup(19, 'm19-flyer', 'Flyer', 'Flyer, A6', 'print', { x: 2571, y: 2036, w: 329, h: 392 }, 'mantega', t('A red A6 flyer on a yellow tile: Vermut i vinils, a vinyl record with Xip dancing on top, and the Sunday noon hours.', 'Un flyer A6 rojo sobre un fondo amarillo: Vermut i vinils, un disco de vinilo con Xip bailando encima y el horario del domingo a mediodía.')),
+  mockup(20, 'm20-stickers', t('Sticker set', 'Pegatinas'), t('Sticker sheet, A6', 'Hoja de pegatinas, A6'), 'wearables', { x: 2571, y: 2452, w: 329, h: 392 }, 'tinta', t('Six die-cut stickers on a dark tile: four character heads and two sound words, Xin-xin! and Psssh!', 'Seis pegatinas troqueladas sobre un fondo oscuro: cuatro cabezas de personaje y dos onomatopeyas, Xin-xin! y Psssh!')),
+  poster(1, t('Poster 1: Un raig de diumenge', 'Cartel 1: Un raig de diumenge'), t('Poster, 1200 × 1700 px', 'Cartel, 1200 × 1700 px'), 100, 'blau', t('A poster on a blue ground: UN RAIG DE DIUMENGE in pink, a big yellow sun, Sifó spraying an arc into Gotet’s jumping glass, and Oliva in front.', 'Un cartel de fondo azul: UN RAIG DE DIUMENGE en rosa, un gran sol amarillo, Sifó lanzando un arco al vaso de Gotet, que salta, y Oliva delante.')),
+  poster(2, t('Poster 2: A les dotze, vermut', 'Cartel 2: A les dotze, vermut'), t('Poster, 1200 × 1700 px', 'Cartel, 1200 × 1700 px'), 1066, 'mantega', t('A poster on a yellow ground: A LES DOTZE, VERMUT. in blue above a giant olive-slice clock that shows twelve, with Gotet, Oliva and Sifó in front and Xip peeking out from behind.', 'Un cartel de fondo amarillo: A LES DOTZE, VERMUT. en azul sobre un reloj gigante de rodaja de aceituna que marca las doce, con Gotet, Oliva y Sifó delante y Xip asomando por detrás.')),
+  poster(3, t('Poster 3: Fem-ne un?', 'Cartel 3: Fem-ne un?'), t('Poster, 1200 × 1700 px', 'Cartel, 1200 × 1700 px'), 2032, 'vermell', t('A poster on a red ground: FEM-NE UN? in pink, the cast clinking glasses behind a yellow counter, with bunting across the top.', 'Un cartel de fondo rojo: FEM-NE UN? en rosa, el reparto brindando detrás de una barra amarilla, con banderines por arriba.')),
 ]
 
 export const HOT: Record<string, Hot> = Object.fromEntries(HOTS.map((h) => [h.id, h]))
@@ -334,28 +335,28 @@ export interface Colourway {
 }
 
 export const COLOURWAYS: Colourway[] = [
-  { id: 'faint', name: 'Faint Vermell on Rosat', ground: 'rosat', line: '#F4BCBD', lineName: 'a flat tone of Vermell', file: 'pattern-faint-vermell-on-rosat.svg', usedFor: 'The top zone, the napkin and the tiles', wordmark: 'full', label: 'vermell' },
-  { id: 'blau', name: 'Blau on Rosat', ground: 'rosat', line: '#2340C0', lineName: 'Blau', file: 'pattern-blau-on-rosat.svg', usedFor: 'The napkin, the tote lining, wrapping paper', wordmark: 'full', label: 'blau' },
-  { id: 'rosat', name: 'Rosat on Blau', ground: 'blau', line: '#F8D2D0', lineName: 'Rosat', file: 'pattern-rosat-on-blau.svg', usedFor: 'Coaster B, the cup band, panel details', wordmark: 'reverse', label: 'rosat' },
-  { id: 'mantega', name: 'Mantega on Vermell', ground: 'vermell', line: '#FFD34E', lineName: 'Mantega', file: 'pattern-mantega-on-vermell.svg', usedFor: 'Cup 2, the flyer back, sticker backing', wordmark: 'reverse', label: 'mantega' },
+  { id: 'faint', name: t('Faint Vermell on Rosat', 'Vermell tenue sobre Rosat'), ground: 'rosat', line: '#F4BCBD', lineName: t('a flat tone of Vermell', 'un tono plano de Vermell'), file: 'pattern-faint-vermell-on-rosat.svg', usedFor: t('The top zone, the napkin and the tiles', 'La zona superior, la servilleta y los fondos'), wordmark: 'full', label: 'vermell' },
+  { id: 'blau', name: t('Blau on Rosat', 'Blau sobre Rosat'), ground: 'rosat', line: '#2340C0', lineName: 'Blau', file: 'pattern-blau-on-rosat.svg', usedFor: t('The napkin, the tote lining, wrapping paper', 'La servilleta, el forro de la tote, el papel de regalo'), wordmark: 'full', label: 'blau' },
+  { id: 'rosat', name: t('Rosat on Blau', 'Rosat sobre Blau'), ground: 'blau', line: '#F8D2D0', lineName: 'Rosat', file: 'pattern-rosat-on-blau.svg', usedFor: t('Coaster B, the cup band, panel details', 'El posavasos B, la banda del vaso, detalles del panel'), wordmark: 'reverse', label: 'rosat' },
+  { id: 'mantega', name: t('Mantega on Vermell', 'Mantega sobre Vermell'), ground: 'vermell', line: '#FFD34E', lineName: 'Mantega', file: 'pattern-mantega-on-vermell.svg', usedFor: t('Cup 2, the flyer back, sticker backing', 'El vaso 2, el dorso del flyer, el soporte de las pegatinas'), wordmark: 'reverse', label: 'mantega' },
 ]
 
 export const COLOURWAY: Record<ColourwayId, Colourway> = Object.fromEntries(COLOURWAYS.map((c) => [c.id, c])) as Record<ColourwayId, Colourway>
 export const patternFile = (id: ColourwayId): string => art(`brand/${COLOURWAY[id].file}`)
 
 export const PATTERN_ICONS: { id: string; name: string }[] = [
-  { id: 'olive', name: 'Olive' },
-  { id: 'glass', name: 'Glass' },
-  { id: 'chip', name: 'Crisp' },
-  { id: 'siphon', name: 'Siphon' },
-  { id: 'citrus', name: 'Citrus wheel' },
-  { id: 'bubbles', name: 'Bubbles' },
-  { id: 'cap', name: 'Crown cap' },
-  { id: 'ice', name: 'Ice cubes' },
+  { id: 'olive', name: t('Olive', 'Aceituna') },
+  { id: 'glass', name: t('Glass', 'Vaso') },
+  { id: 'chip', name: t('Crisp', 'Patata') },
+  { id: 'siphon', name: t('Siphon', 'Sifón') },
+  { id: 'citrus', name: t('Citrus wheel', 'Rodaja de cítrico') },
+  { id: 'bubbles', name: t('Bubbles', 'Burbujas') },
+  { id: 'cap', name: t('Crown cap', 'Chapa') },
+  { id: 'ice', name: t('Ice cubes', 'Hielo') },
   { id: 'banderilla', name: 'Banderilla' },
-  { id: 'sparkle', name: 'Sparkle' },
-  { id: 'sun', name: 'Sun' },
-  { id: 'tin', name: 'Olive tin' },
+  { id: 'sparkle', name: t('Sparkle', 'Destello') },
+  { id: 'sun', name: t('Sun', 'Sol') },
+  { id: 'tin', name: t('Olive tin', 'Lata de aceitunas') },
 ]
 
 // ---- logo family (guide 4.4 to 4.6) -------------------------------------------------------------------------------------------
@@ -371,17 +372,17 @@ export interface LogoVariant {
 }
 
 export const LOGOS: LogoVariant[] = [
-  { id: 'full', name: 'Full colour', file: 'logo-wordmark', w: 3012, h: 1120, ground: 'rosat', useOn: 'Rosat and Mantega', note: 'The default. Red letters, green olive, a hard Blau shadow.' },
-  { id: 'reverse', name: 'Reverse', file: 'logo-wordmark-reverse', w: 3012, h: 1120, ground: 'blau', useOn: 'Blau, Tinta, Vermell and Oliva', note: 'Rosat letters with a Mantega shadow. On Blau it is the hero pairing.' },
-  { id: 'ink', name: 'Mono Tinta', file: 'logo-wordmark-mono-ink', w: 3012, h: 1120, ground: 'mantega', useOn: 'One-colour print on Rosat and Mantega', note: 'The olive becomes a ring with a solid dot. No outline, no shadow.' },
-  { id: 'rosat', name: 'Mono Rosat', file: 'logo-wordmark-mono-rosat', w: 3012, h: 1120, ground: 'tinta', useOn: 'One-colour on Blau, Vermell and Tinta', note: 'Same construction, one colour.' },
-  { id: 'blau', name: 'Mono Blau', file: 'logo-wordmark-mono-blau', w: 3012, h: 1120, ground: 'rosat', useOn: 'One-colour print on Rosat and Mantega', note: 'The cheapest way to print it.' },
-  { id: 'primary', name: 'Primary lockup', file: 'logo-primary', w: 3012, h: 1400, ground: 'rosat', useOn: 'Signs, letterheads, anywhere with room', note: 'The wordmark with VERMUTERIA DE BARRI under it.' },
-  { id: 'stacked', name: 'Stacked lockup', file: 'logo-stacked', w: 2400, h: 2020, ground: 'mantega', useOn: 'Square spaces', note: 'The glass icon over the wordmark and the descriptor.' },
-  { id: 'badge', name: 'Round badge', file: 'logo-badge', w: 2000, h: 2000, ground: 'tinta', useOn: 'Stamps, stickers, caps', note: 'Ring text: GOTET PETIT · DIUMENGE GRAN · VERMUTERIA DE BARRI · CARDEDEU.' },
-  { id: 'glass', name: 'Glass icon', file: 'logo-icon', w: 2000, h: 2000, ground: 'mantega', useOn: 'Anywhere the name is already known', note: 'Gotet without a face or limbs.' },
-  { id: 'olive', name: 'Olive icon', file: 'logo-icon-olive', w: 2000, h: 2000, ground: 'rosat', useOn: 'Tiny sizes and stamps', note: 'The “o” of the wordmark, enlarged 2.75 times.' },
-  { id: 'app', name: 'App icon', file: 'logo-icon-app', w: 2000, h: 2000, ground: 'tinta', useOn: 'Favicon and avatar', note: 'The glass on a Blau rounded square.' },
+  { id: 'full', name: t('Full colour', 'A todo color'), file: 'logo-wordmark', w: 3012, h: 1120, ground: 'rosat', useOn: t('Rosat and Mantega', 'Rosat y Mantega'), note: t('The default. Red letters, green olive, a hard Blau shadow.', 'La versión por defecto. Letras rojas, aceituna verde y una sombra dura Blau.') },
+  { id: 'reverse', name: t('Reverse', 'Negativo'), file: 'logo-wordmark-reverse', w: 3012, h: 1120, ground: 'blau', useOn: t('Blau, Tinta, Vermell and Oliva', 'Blau, Tinta, Vermell y Oliva'), note: t('Rosat letters with a Mantega shadow. On Blau it is the hero pairing.', 'Letras Rosat con sombra Mantega. Sobre Blau es la pareja estrella.') },
+  { id: 'ink', name: 'Mono Tinta', file: 'logo-wordmark-mono-ink', w: 3012, h: 1120, ground: 'mantega', useOn: t('One-colour print on Rosat and Mantega', 'Impresión a una tinta sobre Rosat y Mantega'), note: t('The olive becomes a ring with a solid dot. No outline, no shadow.', 'La aceituna pasa a ser un anillo con un punto macizo. Sin contorno ni sombra.') },
+  { id: 'rosat', name: 'Mono Rosat', file: 'logo-wordmark-mono-rosat', w: 3012, h: 1120, ground: 'tinta', useOn: t('One-colour on Blau, Vermell and Tinta', 'A una tinta sobre Blau, Vermell y Tinta'), note: t('Same construction, one colour.', 'La misma construcción, un solo color.') },
+  { id: 'blau', name: 'Mono Blau', file: 'logo-wordmark-mono-blau', w: 3012, h: 1120, ground: 'rosat', useOn: t('One-colour print on Rosat and Mantega', 'Impresión a una tinta sobre Rosat y Mantega'), note: t('The cheapest way to print it.', 'La forma más barata de imprimirlo.') },
+  { id: 'primary', name: t('Primary lockup', 'Composición principal'), file: 'logo-primary', w: 3012, h: 1400, ground: 'rosat', useOn: t('Signs, letterheads, anywhere with room', 'Rótulos, papelería, donde haya sitio'), note: t('The wordmark with VERMUTERIA DE BARRI under it.', 'El logotipo con VERMUTERIA DE BARRI debajo.') },
+  { id: 'stacked', name: t('Stacked lockup', 'Composición apilada'), file: 'logo-stacked', w: 2400, h: 2020, ground: 'mantega', useOn: t('Square spaces', 'Espacios cuadrados'), note: t('The glass icon over the wordmark and the descriptor.', 'El icono del vaso sobre el logotipo y el descriptor.') },
+  { id: 'badge', name: t('Round badge', 'Sello redondo'), file: 'logo-badge', w: 2000, h: 2000, ground: 'tinta', useOn: t('Stamps, stickers, caps', 'Sellos, pegatinas, chapas'), note: t('Ring text: GOTET PETIT · DIUMENGE GRAN · VERMUTERIA DE BARRI · CARDEDEU.', 'Texto en anillo: GOTET PETIT · DIUMENGE GRAN · VERMUTERIA DE BARRI · CARDEDEU.') },
+  { id: 'glass', name: t('Glass icon', 'Icono del vaso'), file: 'logo-icon', w: 2000, h: 2000, ground: 'mantega', useOn: t('Anywhere the name is already known', 'Donde el nombre ya se conoce'), note: t('Gotet without a face or limbs.', 'Gotet sin cara ni extremidades.') },
+  { id: 'olive', name: t('Olive icon', 'Icono de la aceituna'), file: 'logo-icon-olive', w: 2000, h: 2000, ground: 'rosat', useOn: t('Tiny sizes and stamps', 'Tamaños mínimos y sellos'), note: t('The “o” of the wordmark, enlarged 2.75 times.', 'La “o” del logotipo, ampliada 2,75 veces.') },
+  { id: 'app', name: t('App icon', 'Icono de app'), file: 'logo-icon-app', w: 2000, h: 2000, ground: 'tinta', useOn: t('Favicon and avatar', 'Favicon y avatar'), note: t('The glass on a Blau rounded square.', 'El vaso sobre un cuadrado redondeado Blau.') },
 ]
 
 export const logoSrc = (v: LogoVariant): string => art(`brand/${v.file}.webp`)
@@ -392,18 +393,18 @@ export const logoRatio = (v: LogoVariant): number => v.w / v.h
 
 /** the four faces of the face grammar (guide 5.3): code, name, and which head shows it */
 export const EXPRESSIONS: { code: string; name: string; who: MascotId; head: 1 | 2; what: string }[] = [
-  { code: 'E1', name: 'Hola', who: 'sifo', head: 1, what: 'Two open eyes and a half-moon mouth' },
-  { code: 'E2', name: 'Xin-xin', who: 'gotet', head: 2, what: 'Two happy arcs and a big laugh' },
-  { code: 'E3', name: 'Psst', who: 'xip', head: 1, what: 'One open eye, one wink, a raised brow, a smirk' },
-  { code: 'E4', name: 'Mmm', who: 'oliva', head: 2, what: 'Two calm arcs and a small smile' },
+  { code: 'E1', name: 'Hola', who: 'sifo', head: 1, what: t('Two open eyes and a half-moon mouth', 'Dos ojos abiertos y una boca de media luna') },
+  { code: 'E2', name: 'Xin-xin', who: 'gotet', head: 2, what: t('Two happy arcs and a big laugh', 'Dos arcos felices y una gran carcajada') },
+  { code: 'E3', name: 'Psst', who: 'xip', head: 1, what: t('One open eye, one wink, a raised brow, a smirk', 'Un ojo abierto, un guiño, una ceja levantada, una media sonrisa') },
+  { code: 'E4', name: 'Mmm', who: 'oliva', head: 2, what: t('Two calm arcs and a small smile', 'Dos arcos tranquilos y una sonrisa pequeña') },
 ]
 
 export const MIN_SIZES: { name: string; px: string; mm: string }[] = [
-  { name: 'Wordmark', px: '100 px', mm: '22 mm' },
-  { name: 'Primary lockup', px: '140 px', mm: '30 mm' },
-  { name: 'Round badge', px: '200 px', mm: '20 mm' },
-  { name: 'Glass icon', px: '24 px', mm: '6 mm' },
-  { name: 'App icon', px: '32 px', mm: '' },
+  { name: t('Wordmark', 'Logotipo'), px: '100 px', mm: '22 mm' },
+  { name: t('Primary lockup', 'Composición principal'), px: '140 px', mm: '30 mm' },
+  { name: t('Round badge', 'Sello redondo'), px: '200 px', mm: '20 mm' },
+  { name: t('Glass icon', 'Icono del vaso'), px: '24 px', mm: '6 mm' },
+  { name: t('App icon', 'Icono de app'), px: '32 px', mm: '' },
 ]
 
 // ---- tour ----------------------------------------------------------------------------------------------------------------------

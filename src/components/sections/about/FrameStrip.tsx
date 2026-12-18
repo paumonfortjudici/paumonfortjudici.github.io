@@ -48,11 +48,11 @@ export function FrameStrip({ rangeRef, onScrub }: FrameStripProps) {
           step={1}
           defaultValue={0}
           aria-label={PORTRAIT.scrub}
-          aria-valuetext={`Frame 1 of ${FRAME_COUNT}, ${timecode(0)}`}
+          aria-valuetext={PORTRAIT.frame(1, FRAME_COUNT, timecode(0))}
           data-cursor="Drag"
           onInput={(event) => {
             const value = Number(event.currentTarget.value)
-            event.currentTarget.setAttribute('aria-valuetext', `Frame ${value + 1} of ${FRAME_COUNT}, ${timecode(value)}`)
+            event.currentTarget.setAttribute('aria-valuetext', PORTRAIT.frame(value + 1, FRAME_COUNT, timecode(value)))
             onScrub(value / LAST)
           }}
         />

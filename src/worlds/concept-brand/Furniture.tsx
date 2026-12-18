@@ -3,6 +3,7 @@
 // board), are sized in screen pixels at the fit view (--p = board units per screen px at the fit), and fade away once the visitor zooms in
 // or picks a part of the board. Decorative and aria-hidden: the same facts are in the brand kit and the panel.
 import type { CSSProperties } from 'react'
+import { t } from '../../lib/lang'
 import { BOARD_W, COLOURS, EXPRESSIONS, headThumb } from './data'
 
 interface FurnitureProps {
@@ -35,7 +36,7 @@ export default function Furniture({ on, fit, left, right, tall }: FurnitureProps
       {showLeft && (
         <div className="w-concept-brand-chipcard" style={{ '--w': chipW, '--k': (chipW / 300).toFixed(3) } as CSSProperties}>
           <i className="w-concept-brand-furn-pin" />
-          <p className="w-concept-brand-chipcard-head">Paint chips</p>
+          <p className="w-concept-brand-chipcard-head">{t('Paint chips', 'Carta de colores')}</p>
           <ul>
             {COLOURS.map((c) => (
               <li key={c.id}>
@@ -60,7 +61,7 @@ export default function Furniture({ on, fit, left, right, tall }: FurnitureProps
           <i className="w-concept-brand-furn-tape" />
           <div className="w-concept-brand-receipt-paper">
             <p className="w-concept-brand-receipt-brand">gotet</p>
-            <p className="w-concept-brand-receipt-sub">Usage tally</p>
+            <p className="w-concept-brand-receipt-sub">{t('Usage tally', 'Cuenta de uso')}</p>
             <ul>
               {COLOURS.map((c) => (
                 <li key={c.id}>
@@ -74,14 +75,14 @@ export default function Furniture({ on, fit, left, right, tall }: FurnitureProps
               <span>Total</span>
               <b>{TALLY}%</b>
             </p>
-            <p className="w-concept-brand-receipt-foot">Concept, 2026. An invented bar.</p>
+            <p className="w-concept-brand-receipt-foot">{t('Concept, 2026. An invented bar.', 'Concepto, 2026. Un bar inventado.')}</p>
           </div>
         </div>
       )}
       {showFaces && (
         <div className="w-concept-brand-faces-sheet" style={{ '--w': rcptW, '--k': (rcptW / 190).toFixed(3), left: BOARD_W } as CSSProperties}>
           <i className="w-concept-brand-furn-tape" />
-          <p className="w-concept-brand-faces-head">Four faces</p>
+          <p className="w-concept-brand-faces-head">{t('Four faces', 'Cuatro caras')}</p>
           <ul>
             {EXPRESSIONS.map((e) => (
               <li key={e.code} data-who={e.who}>

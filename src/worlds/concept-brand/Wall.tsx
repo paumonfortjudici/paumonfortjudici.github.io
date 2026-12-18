@@ -8,6 +8,7 @@ import { TransformComponent, TransformWrapper, type ReactZoomPanPinchRef } from 
 import Board from './Board'
 import Controls, { makeStore } from './Controls'
 import Furniture from './Furniture'
+import { t } from '../../lib/lang'
 import { MASCOT_COPY } from './copy'
 import { BOARD_H, BOARD_W, IMG, NONE, isMascotId, selectionView, type ColourwayId, type MascotId, type Rect, type Selection } from './data'
 import {
@@ -529,7 +530,7 @@ export default function Wall({ sel, colourway, still, tourActive, reserve, onSel
         />
       </div>
       <button type="button" className="w-concept-brand-skiplink" onClick={onSkip}>
-        Skip the tiles, go to the details
+        {t('Skip the tiles, go to the details', 'Saltar las piezas e ir a los detalles')}
       </button>
       {size && (
         <TransformWrapper
@@ -560,9 +561,9 @@ export default function Wall({ sel, colourway, still, tourActive, reserve, onSel
             wrapperProps={{
               tabIndex: 0,
               role: 'group',
-              'aria-label': 'Gotet brand board. A pan and zoom canvas with the board hung on a wall.',
+              'aria-label': t('Gotet brand board. A pan and zoom canvas with the board hung on a wall.', 'Tablero de marca de Gotet. Un lienzo que se puede mover y ampliar, con el tablero colgado en una pared.'),
               'aria-describedby': 'w-concept-brand-keys',
-              'aria-roledescription': 'canvas',
+              'aria-roledescription': t('canvas', 'lienzo'),
             }}
           >
             {furn && <Furniture on={atFit && !sel.group && !sel.item} fit={furn.fit} left={furn.left} right={furn.right} tall={furn.tall} />}
@@ -586,10 +587,13 @@ export default function Wall({ sel, colourway, still, tourActive, reserve, onSel
         </TransformWrapper>
       )}
       <p id="w-concept-brand-keys" className="w-concept-brand-sr">
-        Drag to pan. Scroll or pinch to zoom. With the board focused, arrow keys pan, plus and minus zoom, and 0 fits the whole board. Every tile is also a button you can tab to.
+        {t(
+          'Drag to pan. Scroll or pinch to zoom. With the board focused, arrow keys pan, plus and minus zoom, and 0 fits the whole board. Every tile is also a button you can tab to.',
+          'Arrastra para mover. Usa la rueda o pellizca para hacer zoom. Con el tablero enfocado, las flechas mueven, más y menos acercan y alejan, y 0 encaja todo el tablero. Cada pieza es también un botón al que se llega con el tabulador.',
+        )}
       </p>
       <p className="w-concept-brand-sr" role="status" aria-live="polite">
-        {said ? `${said.name} says ${said.catch} ${said.catchGloss}` : ''}
+        {said ? t(`${said.name} says ${said.catch} ${said.catchGloss}`, `${said.name} dice ${said.catch} ${said.catchGloss}`).trim() : ''}
       </p>
       <Controls store={store} atFit={atFit} onFit={fit} onIn={() => zoomBy(1.5)} onOut={() => zoomBy(1 / 1.5)} />
     </div>

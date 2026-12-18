@@ -10,6 +10,7 @@
 // motion the ring is gone and the dot is exact (no trailing). z-index 100: above worlds, intro and toast. Three fixed siblings
 // (not one wrapper): a blend mode only blends with what is in the same stacking context.
 
+import { t } from '../../lib/lang'
 import { useEffect, useRef } from 'react'
 import { usePointerFine } from '../../lib/hooks'
 import { useMotion } from '../../lib/motion'
@@ -31,13 +32,24 @@ interface Context {
   color: string
 }
 
+/** the seven words a `data-cursor` may carry are identifiers in the markup: this is what the disc says in the language of the page */
+const CURSOR_WORD: Record<string, string> = {
+  Open: t('Open', 'Abrir'),
+  Flip: t('Flip', 'Pasar'),
+  Drag: t('Drag', 'Arrastrar'),
+  Play: t('Play', 'Ver'),
+  Visit: t('Visit', 'Visitar'),
+  Copy: t('Copy', 'Copiar'),
+  Close: t('Close', 'Cerrar'),
+}
+
 function resolveContext(target: EventTarget | null): Context {
   const el = target instanceof Element ? target : null
   if (!el) return { native: false, hot: false, label: '', color: '' }
   if (el.closest(NATIVE)) return { native: true, hot: false, label: '', color: '' }
   const tagged = el.closest('[data-cursor]')
   const raw = tagged?.getAttribute('data-cursor') ?? ''
-  const label = raw === 'none' || raw === 'native' ? '' : raw
+  const label = raw === 'none' || raw === 'native' ? '' : (CURSOR_WORD[raw] ?? raw)
   const color = el.closest('[data-cursor-color]')?.getAttribute('data-cursor-color') ?? ''
   return { native: false, hot: !!el.closest(INTERACTIVE), label, color }
 }

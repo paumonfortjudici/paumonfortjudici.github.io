@@ -619,6 +619,17 @@ html.js .w-cp-mount {
   border-left: 2px solid color-mix(in srgb, var(--cp-butter) 40%, transparent);
   color: var(--cp-sun);
 }
+/* Spanish slide names run longer (PORTADA, TRAYECTORIA): on a phone the slate is set a little narrower so the loupe tab beside it stays whole */
+@media (max-width: 640px) {
+  html[lang='es'] .w-cp-slate {
+    font-stretch: 100%;
+    letter-spacing: 0.04em;
+  }
+  html[lang='es'] .w-cp-slate-n,
+  html[lang='es'] .w-cp-slate-t {
+    padding-inline: 8px;
+  }
+}
 .w-cp-loupebtn {
   min-height: 44px;
   margin-top: 6px;

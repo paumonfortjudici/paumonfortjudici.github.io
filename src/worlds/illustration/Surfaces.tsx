@@ -1,6 +1,7 @@
 // The two surfaces of the board: the aluminium laptop lid and the cream sticker sheet with its die-cut ghosts.
 // Both are decorative (aria-hidden): the stickers themselves are the buttons. The board measures the two `data-frame` boxes.
 import { forwardRef, type CSSProperties, type ReactNode } from 'react'
+import { t } from '../../lib/lang'
 import { CANVAS_H, CANVAS_W, SLOTS, SLOT_UNIT, stickerInfo, type Slot } from './data'
 import { SHAPES } from './shapes.generated'
 
@@ -20,8 +21,8 @@ export const Lid = forwardRef<HTMLDivElement, { tabs?: ReactNode; footer?: React
             <span className="w-illustration-sheen" />
           </div>
           <div className="w-illustration-hinge">
-            <span className="w-illustration-hinge-long">Concept: invented characters</span>
-            <span className="w-illustration-hinge-short">Concept: invented</span>
+            <span className="w-illustration-hinge-long">{t('Concept: invented characters', 'Concepto: personajes inventados')}</span>
+            <span className="w-illustration-hinge-short">{t('Concept: invented', 'Concepto: inventado')}</span>
           </div>
         </div>
       </div>

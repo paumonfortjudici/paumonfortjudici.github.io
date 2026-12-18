@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { FlipBook, type FlipBookHandle, type FlipPage, type FlipSpreadInfo } from '../../components/flip'
 import { CropMarks, RegMark, TabButton } from '../../components/primitives'
-import { BOOK_LABEL, CAPTIONS, RULER, SLUG } from './copy'
+import { BOOK_LABEL, CAPTIONS, RULER, SLUG, STAGE } from './copy'
 import { PAGES, SPREADS, TOTAL_PAGES } from './data'
 import { pageId, pageIndex, proofLabel } from './helpers'
 
@@ -82,7 +82,7 @@ export default function Stage({ bookRef, pages, info, single, start, onSpread, f
           <i aria-hidden="true">/</i>
         </span>
         <span className="w-contract-slug-seg">
-          <span className="w-contract-slug-live">Proof {label}</span>
+          <span className="w-contract-slug-live">{STAGE.proof(label)}</span>
           <i aria-hidden="true">/</i>
         </span>
         <span className="w-contract-slug-seg w-contract-slug-more">{SLUG.year}</span>
@@ -128,7 +128,7 @@ export default function Stage({ bookRef, pages, info, single, start, onSpread, f
           aria-disabled={atStart || undefined}
           onClick={() => (atStart ? undefined : bookRef.current?.prev())}
         >
-          {single ? 'Back' : 'Previous'}
+          {single ? STAGE.back : STAGE.previous}
         </TabButton>
         {find ? <div className="w-contract-deck-find">{find}</div> : null}
         <input
@@ -138,7 +138,7 @@ export default function Stage({ bookRef, pages, info, single, start, onSpread, f
           max={max}
           step={1}
           value={pos}
-          aria-label={single ? 'Go to page' : 'Go to spread'}
+          aria-label={single ? STAGE.goToPage : STAGE.goToSpread}
           aria-valuetext={info?.text}
           style={{ '--fill': `${max > 0 ? (pos / max) * 100 : 0}%` } as CSSProperties}
           onChange={(e) => go(Number(e.target.value))}
@@ -153,7 +153,7 @@ export default function Stage({ bookRef, pages, info, single, start, onSpread, f
           aria-disabled={atEnd || undefined}
           onClick={() => (atEnd ? undefined : bookRef.current?.next())}
         >
-          Next
+          {STAGE.next}
         </TabButton>
       </div>
     </div>

@@ -32,12 +32,12 @@ const placeOf = (setting: string): string => {
 }
 
 /** one evocative word per sample case for its tab (the lighthouse, the film set, the airship, the puppet theatre, the casino, the festival) */
-const TAB_PLACE: Record<number, string> = { 1: 'Lighthouse', 7: 'Hollywood', 45: 'Airship', 59: 'Puppets', 67: 'Casino', 75: 'Cannes' }
+const TAB_PLACE = SG.reader.tabPlace
 
 export function Stars({ level }: { level: Difficulty }) {
   const n = SG.reader.stars[level]
   return (
-    <span className="w-sg-stars" role="img" aria-label={`${SG.reader.difficulty[level]}: ${n} of 3`}>
+    <span className="w-sg-stars" role="img" aria-label={SG.reader.starsLabel(SG.reader.difficulty[level], n)}>
       {[0, 1, 2].map((i) => (
         <svg key={i} viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-on={i < n ? '' : undefined}>
           <path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z" />
@@ -83,7 +83,7 @@ const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ scrollRef
     return [
       { id: 'cover', src: src(COVER.front.file), alt: SG.poster.frontAlt, width: COVER.front.w, height: COVER.front.h, kind: 'cover' },
       ...FLIP_PAGES.map((p) => ({ id: `p-${String(p.n).padStart(3, '0')}`, src: src(p.file), alt: p.alt, width: p.w, height: p.h, n: p.n })),
-      { id: 'back', src: src(COVER.back.file), alt: 'Back cover of Spelled Guilty.', width: COVER.back.w, height: COVER.back.h, kind: 'back' },
+      { id: 'back', src: src(COVER.back.file), alt: SG.poster.backAlt, width: COVER.back.w, height: COVER.back.h, kind: 'back' },
     ]
   }, [])
 
@@ -167,11 +167,11 @@ const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ scrollRef
   } as CSSProperties
 
   const tabs: { spread: number; label: string; level?: Difficulty; name: string }[] = [
-    { spread: 1, label: 'How to solve', name: SG.reader.intro.title },
-    { spread: 2, label: 'Scorecard', name: SG.reader.scorecard.title },
+    { spread: 1, label: SG.reader.tabHowTo, name: SG.reader.intro.title },
+    { spread: 2, label: SG.reader.tabScorecard, name: SG.reader.scorecard.title },
     ...CASE_SPREADS.map((n, i) => {
       const art = artOf(n)
-      return { spread: 3 + i, label: `${pad2(n)} ${TAB_PLACE[n] ?? placeOf(art.setting)}`, level: art.difficulty, name: `Case ${pad2(n)}, ${art.title}, ${SG.reader.difficulty[art.difficulty]}` }
+      return { spread: 3 + i, label: `${pad2(n)} ${TAB_PLACE[n] ?? placeOf(art.setting)}`, level: art.difficulty, name: SG.reader.caseName(n, art.title, SG.reader.difficulty[art.difficulty]) }
     }),
   ]
   const toneOf = (level?: Difficulty) => (level === 'easy' ? 'olive' : level === 'medium' ? 'marigold' : level === 'hard' ? 'tomato' : 'cream')
@@ -199,7 +199,7 @@ const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ scrollRef
             {meta.kind === 'case' ? (
               <>
                 <p className="w-sg-type w-sg-index-card__case">
-                  Case {pad2(meta.art.case)} · {SG.reader.difficulty[meta.art.difficulty]}
+                  {SG.reader.caseLine(meta.art.case, SG.reader.difficulty[meta.art.difficulty])}
                 </p>
                 <p className="w-sg-index-card__title">{meta.art.title}</p>
                 <p className="w-sg-index-card__line">
@@ -220,7 +220,7 @@ const Reader = forwardRef<ReaderHandle, ReaderProps>(function Reader({ scrollRef
             ) : (
               <>
                 <p className="w-sg-index-card__title">{meta.kind === 'cover' ? SG.reader.covers.front : SG.reader.covers.back}</p>
-                <p className="w-sg-index-card__line">{meta.kind === 'cover' ? 'Closed. Turn the cover.' : 'The end of the sample.'}</p>
+                <p className="w-sg-index-card__line">{meta.kind === 'cover' ? SG.reader.closedFront : SG.reader.closedBack}</p>
               </>
             )}
           </div>

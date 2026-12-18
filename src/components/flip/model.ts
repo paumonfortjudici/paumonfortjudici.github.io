@@ -1,3 +1,4 @@
+import { t } from '../../lib/lang'
 import type { FlipLabels, FlipPage, FlipSpreadInfo } from './types'
 
 /** A face of a leaf: a page, or null for a blank face (padding / the back of a single-mode leaf). */
@@ -30,14 +31,14 @@ export interface BookModel {
 export type Mode = 'spread' | 'single'
 
 export const DEFAULT_LABELS: FlipLabels = {
-  label: 'Book',
-  prev: 'Previous pages',
-  next: 'Next pages',
-  scrubber: 'Go to pages',
-  cover: 'Front cover',
-  back: 'Back cover',
-  pages: (a, b, total) => `Pages ${a} and ${b} of ${total}`,
-  page: (n, total) => `Page ${n} of ${total}`,
+  label: t('Book', 'Libro'),
+  prev: t('Previous pages', 'Páginas anteriores'),
+  next: t('Next pages', 'Páginas siguientes'),
+  scrubber: t('Go to pages', 'Ir a las páginas'),
+  cover: t('Front cover', 'Portada'),
+  back: t('Back cover', 'Contraportada'),
+  pages: (a, b, total) => t(`Pages ${a} and ${b} of ${total}`, `Páginas ${a} y ${b} de ${total}`),
+  page: (n, total) => t(`Page ${n} of ${total}`, `Página ${n} de ${total}`),
 }
 
 export function buildModel(pages: FlipPage[]): BookModel {

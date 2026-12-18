@@ -8,6 +8,7 @@ import { FOOTER } from '../../lib/copy'
 import { useClock } from '../../lib/hooks'
 import { ArrowIcon, FilmPerforations, Scribble, StrokeWord, TabButton, useRevealOnce } from '../primitives'
 import KeyHints from './KeyHints'
+import LangSwitch from './LangSwitch'
 import MotionToggle from './MotionToggle'
 import { scrollToTop } from './sectionState'
 import { CHROME } from './strings'
@@ -22,7 +23,7 @@ function Clock({ label, timeZone }: { label: string; timeZone: string }) {
       <span className="pm-foot__time" aria-live="off">
         {clock.time}
       </span>
-      <span className="pm-sr">{clock.isDay ? ', daytime' : ', night'}</span>
+      <span className="pm-sr">{clock.isDay ? CHROME.clock.day : CHROME.clock.night}</span>
     </p>
   )
 }
@@ -110,6 +111,7 @@ export function Footer() {
               <KeyHints className="pm-foot__keys" />
             </div>
             <div className="pm-foot__ctrl">
+              <LangSwitch variant="foot" />
               <MotionToggle variant="foot" />
               <TabButton href="#cover" onClick={backToCover} tone="marigold" size="md" icon={<ArrowIcon dir="up" />}>
                 {FOOTER.back}

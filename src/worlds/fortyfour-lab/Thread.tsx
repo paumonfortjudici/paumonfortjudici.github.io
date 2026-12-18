@@ -11,6 +11,7 @@
 //   - Reduced motion / "Pause motion": he stands still in the hero and the whole thread is drawn. No scroll listener at all.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react'
 import { asset } from '../../lib/asset'
+import { t } from '../../lib/lang'
 import { useWorld } from '../WorldContext'
 import { WIDE_QUERY, daysBetween } from './format'
 import { POSTS } from './posts'
@@ -133,7 +134,7 @@ function measure(wall: HTMLElement): Model | null {
       const b = POSTS[i + 1]
       if (!a || !b || a.date.slice(0, 7) !== b.date.slice(0, 7)) continue
       const days = daysBetween(a.date, b.date)
-      const text = days === 0 ? 'same day' : days === 1 ? 'next day' : days + ' days later'
+      const text = days === 0 ? t('same day', 'el mismo día') : days === 1 ? t('next day', 'al día siguiente') : t(days + ' days later', days + ' días después')
       const mid = (knots[i].y + knots[i + 1].y) / 2
       const preferred: 'left' | 'right' = i % 2 ? 'left' : 'right'
       const other = preferred === 'left' ? 'right' : 'left'

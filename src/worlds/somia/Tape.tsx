@@ -4,6 +4,7 @@
 // The pin and the active section are written straight to the DOM by the engine's per-frame callback (no React per frame).
 
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent, type PointerEvent } from 'react'
+import { t } from '../../lib/lang'
 import type { Chapter } from './data'
 import type { Tour } from './tour'
 
@@ -78,7 +79,7 @@ export function Tape({ tour, chapters, span, still }: TapeProps) {
           else chip.removeAttribute('aria-current')
         })
         const label = chapters[index]?.label ?? ''
-        input?.setAttribute('aria-valuetext', `${label}, ${Math.round(p * 100)} percent down the page`)
+        input?.setAttribute('aria-valuetext', t(`${label}, ${Math.round(p * 100)} percent down the page`, `${label}, al ${Math.round(p * 100)} por ciento de la página`))
       }
     })
   }, [tour, marks, chapters])
@@ -141,7 +142,7 @@ export function Tape({ tour, chapters, span, still }: TapeProps) {
         max={1000}
         step={1}
         defaultValue={0}
-        aria-label="Position in the page"
+        aria-label={t('Position in the page', 'Posición en la página')}
         data-cursor="Drag"
         onInput={onInput}
         onPointerDown={onDown}
@@ -151,7 +152,7 @@ export function Tape({ tour, chapters, span, still }: TapeProps) {
         onBlur={() => tour.holdScrub(false)}
       />
       <span ref={pinRef} className="w-somia-tape__pin" aria-hidden="true" />
-      <ul className="w-somia-tape__chapters" aria-label="Sections of the page">
+      <ul className="w-somia-tape__chapters" aria-label={t('Sections of the page', 'Secciones de la página')}>
         {chapters.map((chapter, i) => (
           <li
             key={chapter.id}

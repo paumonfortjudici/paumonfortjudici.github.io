@@ -3,6 +3,7 @@
 // note, and the DECK: ten folders, one per project. Docs: docs/api/sections-cover.md
 import { useEffect, useRef, type CSSProperties } from 'react'
 import { COVER, SHEET_META } from '../../lib/copy'
+import { t } from '../../lib/lang'
 import { useMotion } from '../../lib/motion'
 import { categoryCounts, WORKS, type Category } from '../../lib/works'
 import { Scribble, Sheet, Stamp, StrokeWord, TabButton, requestFilter, type ToneName } from '../primitives'
@@ -12,9 +13,10 @@ import { Iris } from './cover/Iris'
 import './cover.css'
 
 /** the heading's accessible name (the lettering itself is drawn, so the real words live here) */
-const WORD_LABEL = 'Pau Monfort, portfolio'
+const WORD_LABEL = t('Pau Monfort, portfolio', 'Pau Monfort, portfolio')
 /** on narrow screens the one long word breaks into two stacked lines, so the lettering stays poster-sized */
-const WORD_STACKED = 'PORT\nFOLIO'
+const WORD: string = COVER.strokeWord
+const WORD_STACKED = WORD === 'PORTFOLIO' ? 'PORT\nFOLIO' : WORD.replace(' ', '\n')
 
 /** the hand-drawn arrow under the note: a long diagonal on the wide cover, a short one pointing straight down on narrow ones */
 const ARROW = {
@@ -32,17 +34,20 @@ const QUICK_TONE: Record<Category, ToneName> = {
 }
 
 /** the print-shop marks beside the year: a two-ink step wedge and a registration target, drawn a hair off register on purpose */
-const REG_NOTE = 'misregistered on purpose'
+const REG_NOTE = t('misregistered on purpose', 'fuera de registro, a propósito')
 const REG_STEPS = ['tomato', 'tomato', 'tomato', 'violet', 'violet', 'violet'] as const
 
 /** the name tab, in the two pieces it is read in: "Pau Monfort" and "Graphic designer" (the dot between them is a separator) */
 const [tagName, tagRole = ''] = COVER.nameTag.split(' · ')
 
-/** the authored line break of the title: everything before "&" is line one, "& characters" is line two */
+/**
+ * the authored line break of the title: everything before the conjunction is line one, "& characters" is line two
+ * (English joins with "&", Spanish with "y" or "e": "Marcas, libros" / "y personajes")
+ */
 function titleLines(): { first: string; amp: string } {
-  const before = COVER.title.before
-  const cut = before.indexOf('&')
-  return cut < 0 ? { first: before.trim(), amp: '' } : { first: before.slice(0, cut).trim(), amp: before.slice(cut).trim() }
+  const before = COVER.title.before.trim()
+  const match = /^(.*\S)\s+(&|y|e)$/u.exec(before)
+  return match ? { first: match[1], amp: match[2] } : { first: before, amp: '' }
 }
 
 export function Cover() {
@@ -178,7 +183,7 @@ export function Cover() {
                     tone={QUICK_TONE[category]}
                     count={counts[category]}
                     cursor="none"
-                    aria-label={`${label}, ${counts[category]} ${counts[category] === 1 ? 'folder' : 'folders'}`}
+                    aria-label={`${label}, ${counts[category]} ${counts[category] === 1 ? t('folder', 'carpeta') : t('folders', 'carpetas')}`}
                     onClick={() => requestFilter(category)}
                   >
                     {label}

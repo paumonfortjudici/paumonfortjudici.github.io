@@ -10,6 +10,7 @@ import './concept-brand/panel.css'
 import './concept-brand/index.css'
 import { Stamp, TabButton } from '../components/primitives'
 import { useMediaQuery } from '../lib/hooks'
+import { t } from '../lib/lang'
 import Chips from './concept-brand/Chips'
 import IndexView from './concept-brand/IndexView'
 import Kit from './concept-brand/Kit'
@@ -28,14 +29,14 @@ const foldPx = (el: HTMLElement): number => parseFloat(getComputedStyle(el).getP
 
 const announce = (sel: Selection): string => {
   if (sel.item) return isMascotId(sel.item) ? MASCOT_COPY[sel.item].name : (HOT[sel.item]?.title ?? '')
-  return sel.group ? GROUP_LABEL[sel.group] : 'The whole board'
+  return sel.group ? GROUP_LABEL[sel.group] : UI_TEXT.allBoard
 }
 
 function Hanging() {
   return (
     <div className="w-concept-brand-stage" role="status">
       <div className="w-concept-brand-wallbg" aria-hidden="true" />
-      <p className="w-concept-brand-hanging">Hanging the board</p>
+      <p className="w-concept-brand-hanging">{t('Hanging the board', 'Colgando el tablero')}</p>
     </div>
   )
 }
@@ -190,8 +191,8 @@ export default function ConceptBrandWorld() {
               <TabButton size={sheet ? 'sm' : 'md'} color="var(--cb-rosat)" ink="var(--cb-tinta)" onClick={() => switchView('index')}>
                 {UI_TEXT.index}
               </TabButton>
-              <TabButton size={sheet ? 'sm' : 'md'} color="var(--cb-blau)" ink="var(--cb-rosat)" selected={kit} onClick={kit ? closeKit : openKit}>
-                {UI_TEXT.kit}
+              <TabButton size={sheet ? 'sm' : 'md'} color="var(--cb-blau)" ink="var(--cb-rosat)" selected={kit} onClick={kit ? closeKit : openKit} aria-label={UI_TEXT.kit}>
+                {sheet ? t('Brand kit', 'Kit') : UI_TEXT.kit}
               </TabButton>
             </div>
             <div className="w-concept-brand-top-ui">
@@ -201,7 +202,7 @@ export default function ConceptBrandWorld() {
               <Wall sel={sel} colourway={colourway} still={still} tourActive={tour !== null} reserve={reserve} onSelect={select} onSkip={skipToPanel} onFitChange={setAtFit} furniture={rail} />
             </Suspense>
             <div className="w-concept-brand-stampwrap" data-on={atFit && !sel.group && !kit && tour === null ? 'true' : 'false'} aria-hidden="true">
-              <Stamp text="Concept" sub="An invented bar" tone="butter" blend="normal" rotate={-9} size="1.5rem" decorative />
+              <Stamp text={t('Concept', 'Concepto')} sub={t('An invented bar', 'Un bar inventado')} tone="butter" blend="normal" rotate={-9} size="1.5rem" decorative />
             </div>
             {tour !== null && !dockTour && <Tour ref={tourRef} step={tour} onPrev={() => stop(tour - 1)} onNext={() => stop(tour + 1)} onSkip={endTour} />}
             {kit && <Kit onClose={closeKit} />}

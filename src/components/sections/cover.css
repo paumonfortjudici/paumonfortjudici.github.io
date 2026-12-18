@@ -617,6 +617,9 @@ html.js .cv-deck[data-in] .cv-face__concept {
   top: calc(var(--i) * var(--step));
   width: 100%;
 }
+/* Spanish titles and kinds run longer ("Un portfolio para una clienta" + a two-line kind): each folder of the phone cascade shows a little
+   more of itself, so the last line never slips under the next folder's tab */
+html[lang='es'] .cv-deck[data-layout='solo'] { --step: clamp(7.8rem, calc(7.8rem + (334px - 100cqw) * 0.7), 10.5rem); }
 .cv-deck[data-layout='solo'] .cv-face__n { font-size: 2.5rem; }
 .cv-deck[data-layout='solo'] .cv-face__title { font-size: 1.15rem; }
 

@@ -33,7 +33,7 @@ export default function Frames({ current, still, onPick }: FramesProps) {
       <ol className="w-contract-frames" ref={listRef}>
         {SPREADS.map((spread, i) => {
           const on = i === current
-          const pages = spread.length === 1 ? (spread[0] === 1 ? 'Front cover' : 'Back cover') : `Pages ${spread[0]} and ${spread[1]}`
+          const pages = spread.length === 1 ? (spread[0] === 1 ? RAIL.front : RAIL.back) : RAIL.pages(spread[0], spread[1])
           // a grease-pencil tick on every position of the book that carries my name
           const mine = spread.some((n) => MY_PAGES.includes(n))
           return (

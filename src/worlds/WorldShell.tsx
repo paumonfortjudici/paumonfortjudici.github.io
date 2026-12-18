@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react'
 import { motion, useIsPresent, type Variants } from 'framer-motion'
 import { UI, pad2 } from '../lib/copy'
+import { LANG, LANG_NAME, setLang, type Lang } from '../lib/lang'
 import { useKey, isTextEntryTarget } from '../lib/hooks/useKey'
 import { spring, toggleMotionPaused, useMotion } from '../lib/motion'
 import { ReelGlyph } from '../components/chrome/MotionToggle'
@@ -35,6 +36,9 @@ function tabbables(root: HTMLElement): HTMLElement[] {
     (el) => !el.closest('[inert]') && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden',
   )
 }
+
+/** the language the world's language tab switches to */
+const otherLang: Lang = LANG === 'es' ? 'en' : 'es'
 
 const isPlainClick = (event: MouseEvent): boolean =>
   event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
@@ -282,6 +286,24 @@ export default function WorldShell({ work, origin, dir = 0, children }: WorldShe
             </span>
           </motion.a>
 
+          {/* the language tab: the OTHER language, one small dark tab (the page reloads in it, this folder stays open) */}
+          <motion.a
+            className="pm-wtab pm-wtab--lang t-label"
+            href={`?lang=${otherLang}`}
+            hrefLang={otherLang}
+            lang={otherLang}
+            style={{ '--c': 'var(--ink)', '--on': 'var(--cream)' } as CSSProperties}
+            data-cursor="none"
+            onClick={(event) => {
+              if (!isPlainClick(event)) return
+              event.preventDefault()
+              setLang(otherLang)
+            }}
+            {...tabMotion(3)}
+          >
+            <span aria-hidden="true">{otherLang.toUpperCase()}</span>
+            <span className="pm-sr">{LANG_NAME[otherLang]}</span>
+          </motion.a>
           {!osReduced && (
             <motion.button
               type="button"

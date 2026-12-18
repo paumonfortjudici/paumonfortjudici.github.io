@@ -2,6 +2,7 @@
 // plate draws its own frame) and a printed caption underneath, like the plates of an atlas.
 import type { ReactNode } from 'react'
 import { cx } from '../../components/primitives'
+import { t } from '../../lib/lang'
 import { plateId, type PlateInfo } from './data'
 
 export interface PlateProps {
@@ -23,7 +24,7 @@ export function Plate({ info, caption, className, hint, children }: PlateProps) 
           {info.n}
         </span>
         <h3 id={titleId} className="w-plana-plate__title">
-          <span className="pm-sr">Plate {info.n}: </span>
+          <span className="pm-sr">{t(`Plate ${info.n}: `, `Lámina ${info.n}: `)}</span>
           {info.title}
         </h3>
         <span className="w-plana-plate__rule" aria-hidden="true" />

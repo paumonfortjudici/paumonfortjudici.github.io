@@ -1,8 +1,12 @@
 // Date helpers for the wall. Dates are the manifest's YYYY-MM-DD strings, parsed by hand and never passed through a time zone:
 // 8 March 2023 is 8 March 2023 for a visitor in Barcelona and in Sydney alike.
+import { IS_ES, t } from '../../lib/lang'
 import { POSTS, type Post } from './posts'
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const MONTHS = t(
+  ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+  ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+)
 
 export interface DateParts {
   y: number
@@ -21,16 +25,16 @@ export function stampText(date: string): string {
   return `${d} ${MONTHS[m - 1].slice(0, 3).toUpperCase()} ${y}`
 }
 
-/** '2023-03-08' -> '8 March 2023' (screen readers, captions) */
+/** '2023-03-08' -> '8 March 2023' / '8 de marzo de 2023' (screen readers, captions) */
 export function longDate(date: string): string {
   const { y, m, d } = parts(date)
-  return `${d} ${MONTHS[m - 1]} ${y}`
+  return IS_ES ? `${d} de ${MONTHS[m - 1]} de ${y}` : `${d} ${MONTHS[m - 1]} ${y}`
 }
 
-/** '2023-03-08' -> '8 March' */
+/** '2023-03-08' -> '8 March' / '8 de marzo' */
 export function dayMonth(date: string): string {
   const { m, d } = parts(date)
-  return `${d} ${MONTHS[m - 1]}`
+  return IS_ES ? `${d} de ${MONTHS[m - 1]}` : `${d} ${MONTHS[m - 1]}`
 }
 
 /** 74.2 -> '01:14' (minutes:seconds, like the timecode on a slate) */

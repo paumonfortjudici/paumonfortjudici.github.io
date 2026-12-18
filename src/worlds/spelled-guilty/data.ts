@@ -1,6 +1,8 @@
 // Generated from public/works/spelled-guilty/manifest.json (file names, sizes, case data). Do not hand-edit paths.
 // Nothing here names a culprit, a hidden message, a hint or a solution.
 
+import { IS_ES } from '@/lib/lang'
+
 export const BASE = '/works/spelled-guilty'
 
 export type Difficulty = 'easy' | 'medium' | 'hard'
@@ -26,7 +28,8 @@ export interface FlipPageData extends ImageRef {
   case?: number
 }
 
-export const FLIP_PAGES: FlipPageData[] = [
+/** the sample pages as the manifest describes them, in English */
+const FLIP_PAGES_EN: FlipPageData[] = [
   {"file": "pages/p001-title.webp", "w": 900, "h": 1350, "n": 1, "label": "Title page", "kind": "front-matter", "alt": "Page 1 of the book: Title page."},
   {"file": "pages/p003-how-to-solve.webp", "w": 900, "h": 1350, "n": 3, "label": "How to solve a case", "kind": "front-matter", "alt": "Page 3 of the book: How to solve a case."},
   {"file": "pages/p004-scorecard-01-25.webp", "w": 900, "h": 1350, "n": 4, "label": "Detective's scorecard, cases 01-25", "kind": "front-matter", "alt": "Page 4 of the book: Detective's scorecard, cases 01-25."},
@@ -44,6 +47,39 @@ export const FLIP_PAGES: FlipPageData[] = [
   {"file": "pages/p156-case-75-file.webp", "w": 900, "h": 1350, "n": 156, "label": "Case file 75: The Premiere Ends in Silence", "kind": "case-file", "alt": "Case file 75 'The Premiere Ends in Silence' (Film festival, Cannes, 1987): the story, four illustrated suspects A to D and their descriptions.", "case": 75},
   {"file": "pages/p157-case-75-grid.webp", "w": 900, "h": 1350, "n": 157, "label": "Word search 75: The Premiere Ends in Silence", "kind": "case-grid", "alt": "The 13 by 13 word search for case 75 'The Premiere Ends in Silence', with its evidence word list and empty hidden-message boxes.", "case": 75},
 ]
+
+// Spanish labels and alt texts of the same pages (docs/I18N.md). The book is written in English: the case titles and the settings
+// are the work and are copied from the English entries untouched; only the words around them are translated.
+const FRONT_MATTER_ES: Record<number, string> = {
+  1: 'Portadilla',
+  3: 'Cómo resolver un caso',
+  4: 'Marcador del detective, casos 01-25',
+  5: 'Marcador del detective, casos 26-50',
+}
+
+function toSpanish(page: FlipPageData): FlipPageData {
+  if (page.kind === 'front-matter') {
+    const label = FRONT_MATTER_ES[page.n] ?? page.label
+    return { ...page, label, alt: `Página ${page.n} del libro: ${label}.` }
+  }
+  const no = String(page.case ?? 0).padStart(2, '0')
+  const title = page.label.slice(page.label.indexOf(': ') + 2)
+  if (page.kind === 'case-file') {
+    const setting = /\(([^)]*)\)/.exec(page.alt)?.[1] ?? ''
+    return {
+      ...page,
+      label: `Expediente ${no}: ${title}`,
+      alt: `Expediente ${no} ‘${title}’ (${setting}): el relato, cuatro sospechosos ilustrados, de la A a la D, y sus descripciones.`,
+    }
+  }
+  return {
+    ...page,
+    label: `Sopa de letras ${no}: ${title}`,
+    alt: `La sopa de letras de 13 por 13 del caso ${no} ‘${title}’, con su lista de palabras de pruebas y las casillas vacías del mensaje oculto.`,
+  }
+}
+
+export const FLIP_PAGES: FlipPageData[] = IS_ES ? FLIP_PAGES_EN.map(toSpanish) : FLIP_PAGES_EN
 
 export interface ArtItem extends ImageRef {
   case: number

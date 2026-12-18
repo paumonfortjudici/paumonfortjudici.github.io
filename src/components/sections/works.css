@@ -208,6 +208,19 @@ html.js .pm-wk__ghost {
     max-width: 46ch;
   }
 }
+/* Spanish: TRABAJOS is eight letters where WORKS is five, so the word, the sub and the card never fit on one line: the sub always sits under
+   the word. :where() keeps the specificity of the rules above, so the touch / small-screen block below still wins. */
+:where(html[lang='es']) .pm-wk__head {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'title keys' 'sub keys';
+}
+:where(html[lang='es']) .pm-wk-keys {
+  align-self: center;
+  margin-top: 1.4rem;
+}
+:where(html[lang='es']) .pm-wk__sub {
+  max-width: 46ch;
+}
 @media (hover: none), (pointer: coarse), (max-width: 899px) {
   .pm-wk-keys {
     display: none;
@@ -227,6 +240,10 @@ html.js .pm-wk__ghost {
   /* on a phone the word fills the line, so the count peeks out above its last letter instead of sitting beside it */
   .pm-wk__title {
     padding-top: 1.1rem;
+  }
+  /* Spanish: TRABAJOS fills the whole line (and is set smaller to fit), so the count needs more headroom to peek out above it, not sit on it */
+  html[lang='es'] .pm-wk__title {
+    padding-top: 2.1rem;
   }
   .pm-wk__ghost {
     position: absolute;

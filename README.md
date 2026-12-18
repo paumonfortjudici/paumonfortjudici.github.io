@@ -55,6 +55,12 @@ Python needs Pillow and PyMuPDF. Keep the file under 5 MB (SEEK and many applica
 
 `docs/api/` has one short note per unit (chrome, each section, each world, the primitives, the flipbook, the card-art contract).
 
+## Two languages
+
+The site is in English and in Spanish: one build, one URL (`docs/I18N.md`). `src/lib/lang.ts` decides the language once per page load: `?lang=es` or `?lang=en` in the URL (the link to send to someone), then the visitor's saved choice, then the browser's languages (Spanish, Catalan, Galician or Basque first means Spanish), then English. The **EN | ES** tab in the index rail, in the footer and in the bar of an open folder reloads the page in the other language and keeps the visitor where they were.
+
+Every string keeps both versions side by side, `t('Open folder', 'Abrir carpeta')`, so nothing can exist in one language only. Words that are part of a piece of work (a poster, a book page, a client's site, a brand name) are never translated: only Pau's voice and the interface are. `node tools/lang-sweep.mjs http://localhost:5173 <out dir> --lang=es` walks the whole site, takes screenshots and lists clipped text and lines that still look English.
+
 ## Motion, accessibility, performance
 
 - Everything that moves respects `prefers-reduced-motion`, and there is a visible **Pause motion** switch (it stops every ambient loop, canvas and marquee, and it persists).

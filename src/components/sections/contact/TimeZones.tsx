@@ -6,25 +6,32 @@
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { FilmPerforations } from '../../primitives'
 import { FOOTER } from '../../../lib/copy'
+import { t } from '../../../lib/lang'
 import { readClock, useInView } from '../../../lib/hooks'
 import { DayDot } from './glyphs'
-import { HOUR_MS, NO_OVERLAP, WORK_FIRST_HOUR, WORK_LAST_HOUR, aheadSentence, dayPart, hourLabel, pad2, planDay, weekdayIn, type DayPlan, type Slot } from './overlap'
+import { HOUR_MS, NO_OVERLAP, WORK_FIRST_HOUR, WORK_LAST_HOUR, aheadSentence, dayPartLabel, hourLabel, pad2, planDay, weekdayIn, type DayPlan, type Slot } from './overlap'
 
 // Barcelona is Europe/Madrid in the IANA database; both zones come from the same place as the footer clocks.
 const [HOME, AWAY] = FOOTER.clocks
 
 // Words that are not in COPY.md (added for this strip).
 const COPY = {
-  heading: 'Time zones',
-  homeNote: 'Home, in Cardedeu',
-  awayNote: 'Where I worked in 2025–26',
+  heading: t('Time zones', 'Husos horarios'),
+  homeNote: t('Home, in Cardedeu', 'Mi casa, en Cardedeu'),
+  awayNote: t('Where I worked in 2025–26', 'Donde trabajé en 2025–26'),
   homeCode: 'BCN',
   awayCode: 'SYD',
-  both: 'Both at work',
-  now: 'Now',
-  best: 'Best overlap:',
-  rule: (from: string, to: string) => `A working day is counted as ${from} to ${to} on both sides.`,
-} as const
+  both: t('Both at work', 'Los dos trabajando'),
+  now: t('Now', 'Ahora'),
+  best: t('Best overlap:', 'Mejor franja:'),
+  /** "09:00 to 11:00" + "in Sydney" */
+  span: (from: string, to: string): string => t(`${from} to ${to}`, `de ${from} a ${to}`),
+  inPlace: (place: string): string => t(`in ${place}`, `en ${place}`),
+  rule: (from: string, to: string) => t(`A working day is counted as ${from} to ${to} on both sides.`, `Cuento la jornada de ${from} a ${to} en los dos lados.`),
+  /** read by assistive tech: "Barcelona: 10:42, Wednesday morning. Home, in Cardedeu." */
+  spoken: (name: string, time: string, weekday: string, part: string, note: string): string =>
+    t(`${name}: ${time}, ${weekday} ${part}. ${note}.`, `${name}: ${time}, ${weekday}, ${part}. ${note}.`),
+}
 
 /** the wall clock, refreshed once a minute while `active` (in view, tab visible) */
 function useMinute(active: boolean): number {
@@ -59,12 +66,12 @@ interface ClockProps {
 
 function Clock({ side, name, note, zone, stamp }: ClockProps) {
   const clock = readClock(zone, new Date(stamp))
-  const part = dayPart(clock.hour)
+  const part = dayPartLabel(clock.hour)
   const short = weekdayIn(zone, stamp)
   const long = weekdayIn(zone, stamp, 'long')
   return (
     <div className="pm-ct-clock" data-side={side} data-day={clock.isDay ? 'day' : 'night'}>
-      <p className="pm-sr">{`${name}: ${clock.time}, ${long} ${part}. ${note}.`}</p>
+      <p className="pm-sr">{COPY.spoken(name, clock.time, long, part, note)}</p>
       <p className="pm-ct-clock__name" aria-hidden="true">
         {name}
       </p>
@@ -187,7 +194,7 @@ export default function TimeZones() {
           <div className="pm-ct-zones__sum">
             {overlap ? (
               <p className="pm-ct-zones__best">
-                {COPY.best} <strong>{hourLabel(overlap.startB)} to {hourLabel(overlap.endB)}</strong> in {AWAY.label}, <strong>{hourLabel(overlap.startA)} to {hourLabel(overlap.endA)}</strong> in {HOME.label}.
+                {COPY.best} <strong>{COPY.span(hourLabel(overlap.startB), hourLabel(overlap.endB))}</strong> {COPY.inPlace(AWAY.label)}, <strong>{COPY.span(hourLabel(overlap.startA), hourLabel(overlap.endA))}</strong> {COPY.inPlace(HOME.label)}.
               </p>
             ) : (
               <p className="pm-ct-zones__best">{NO_OVERLAP}</p>

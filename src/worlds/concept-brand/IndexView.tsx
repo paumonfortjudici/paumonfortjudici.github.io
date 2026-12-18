@@ -3,6 +3,7 @@
 // This is the default on phones and a toggle everywhere, so keyboard, screen-reader and touch visitors never need the pan / zoom.
 import { useEffect, useRef } from 'react'
 import { TabButton, WorldFacts } from '../../components/primitives'
+import { t } from '../../lib/lang'
 import type { WorkMeta } from '../../lib/works'
 import { Bar } from './atoms'
 import { GROUPS, ITEMS, UI_TEXT } from './copy'
@@ -54,8 +55,8 @@ const IDENTITY: Tile[] = [
   {
     key: 'wordmark',
     code: 'Logo',
-    title: 'Wordmark',
-    note: 'Tube lettering with an olive for the o',
+    title: t('Wordmark', 'Logotipo'),
+    note: t('Tube lettering with an olive for the o', 'Letras de tubo con una aceituna por o'),
     src: logoThumb(LOGOS[0]),
     w: 900,
     h: 335,
@@ -65,25 +66,31 @@ const IDENTITY: Tile[] = [
   },
   {
     key: 'cast',
-    code: 'Cast',
-    title: 'The four characters',
-    note: 'Gotet, Oliva, Sifó and Xip',
+    code: t('Cast', 'Reparto'),
+    title: t('The four characters', 'Los cuatro personajes'),
+    note: t('Gotet, Oliva, Sifó and Xip', 'Gotet, Oliva, Sifó y Xip'),
     src: IMG.castSmall,
     w: 1400,
     h: 513,
-    alt: 'The four characters standing in a row: Gotet the red glass, Oliva the green olive in a red cap, Sifó the blue soda siphon and Xip the yellow crisp.',
+    alt: t(
+      'The four characters standing in a row: Gotet the red glass, Oliva the green olive in a red cap, Sifó the blue soda siphon and Xip the yellow crisp.',
+      'Los cuatro personajes en fila: Gotet, el vaso rojo; Oliva, la aceituna verde con gorro rojo; Sifó, el sifón azul; y Xip, la patata chip amarilla.',
+    ),
     bg: COLOUR.rosat.hex,
     contain: true,
   },
   {
     key: 'pattern',
-    code: 'Pattern',
-    title: 'The twelve icons',
-    note: 'The menu as wallpaper',
+    code: t('Pattern', 'Patrón'),
+    title: t('The twelve icons', 'Los doce iconos'),
+    note: t('The menu as wallpaper', 'La carta como papel pintado'),
     src: IMG.patternSheetSmall,
     w: 1200,
     h: 900,
-    alt: 'A sheet of the twelve pattern icons in blue line on pink: olive, glass, crisp, siphon, citrus wheel, bubbles, crown cap, ice cubes, banderilla, sparkle, sun and olive tin.',
+    alt: t(
+      'A sheet of the twelve pattern icons in blue line on pink: olive, glass, crisp, siphon, citrus wheel, bubbles, crown cap, ice cubes, banderilla, sparkle, sun and olive tin.',
+      'Una hoja con los doce iconos del patrón en línea azul sobre rosa: aceituna, vaso, patata, sifón, rodaja de cítrico, burbujas, chapa, hielo, banderilla, destello, sol y lata de aceitunas.',
+    ),
     bg: COLOUR.rosat.hex,
     contain: true,
   },
@@ -105,7 +112,7 @@ const tileOf = (id: string): Tile => {
 }
 
 const SECTIONS: { id: string; label: string; tiles: Tile[] }[] = [
-  { id: 'identity', label: 'The identity', tiles: IDENTITY },
+  { id: 'identity', label: t('The identity', 'La identidad'), tiles: IDENTITY },
   ...(['shopfront', 'takeaway', 'print', 'bottle', 'wearables', 'posters'] as GroupId[]).map((g) => ({
     id: g,
     label: GROUP_LABEL[g],
@@ -126,12 +133,16 @@ export default function IndexView({ work, sel, onSelect, colourway, onColourway,
   return (
     <div className="w-concept-brand-index" data-view="index">
       <header className="w-concept-brand-index-head">
-        <p className="w-concept-brand-kicker">Concept project · Index</p>
+        <p className="w-concept-brand-kicker">{t('Concept project · Index', 'Proyecto conceptual · Índice')}</p>
         <h2 className="w-concept-brand-index-title">
-          Everything on the board, <em>as a page.</em>
+          {t('Everything on the board, ', 'Todo lo que hay en el tablero, ')}
+          <em>{t('as a page.', 'en una página.')}</em>
         </h2>
         <p className="w-concept-brand-index-lede">
-          Gotet is a vermuteria in Cardedeu that does not exist. Tap a tile to read what the rule was and why. No panning or zooming needed.
+          {t(
+            'Gotet is a vermuteria in Cardedeu that does not exist. Tap a tile to read what the rule was and why. No panning or zooming needed.',
+            'Gotet es una vermutería de Cardedeu que no existe. Toca una pieza para leer cuál era la regla y por qué. Sin arrastrar ni hacer zoom.',
+          )}
         </p>
         <div className="w-concept-brand-index-actions">
           <TabButton color="var(--cb-mantega)" ink="var(--cb-tinta)" onClick={onBoard} cursor="Open">

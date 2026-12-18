@@ -256,6 +256,11 @@ html[data-motion='paused'] .pm-ct-cardslot:has(.pm-ct-card[data-ready])::after {
   .pm-ct-talk__note { right: calc(var(--fpad) + 5cqw); }
   .pm-ct-hand > span { display: inline; }
   .pm-ct-hand { font-size: clamp(2.8rem, 0.5rem + 3vw, 4.6rem); }
+  /* Spanish: "¿HABLAMOS? :)" is one line where the English phrase is two, so the folder would be a third shorter and the card would lie
+     on the margin note. The row drops by about the missing line, and the longer note ("sin formularios, escríbeme") is set a size smaller
+     so it keeps clear of the paragraph. */
+  html[lang='es'] .pm-ct-talk__row { margin-top: calc(clamp(22px, 2.4vw, 34px) + 7.6vw); }
+  html[lang='es'] .pm-ct-hand { font-size: clamp(2.4rem, 0.4rem + 2.6vw, 4rem); }
 }
 /* big screens: the card, the margin note and the arrow grow with the folder, so the dark half of the folder is never an empty slab */
 @media (min-width: 1500px) {

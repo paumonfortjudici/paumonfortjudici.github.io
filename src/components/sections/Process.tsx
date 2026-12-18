@@ -4,7 +4,7 @@
 // browser is idle). If the chunk cannot be fetched, the four steps are still there as plain text.
 // Docs: docs/api/sections-process.md
 import { Component, lazy, Suspense, useEffect, useRef, type ErrorInfo, type ReactNode } from 'react'
-import { PROCESS } from '../../lib/copy'
+import { PROCESS, SHEET_META } from '../../lib/copy'
 import { useInView, useMediaQuery, usePointerFine } from '../../lib/hooks'
 import { loadHandFonts } from '../../styles/fonts'
 import { Scribble, Sheet, StrokeWord } from '../primitives'
@@ -73,7 +73,7 @@ export function Process() {
   }, [])
 
   return (
-    <Sheet id="process" tone="ultraviolet" page="Process" n={5} aria-labelledby="process-title" className="pm-proc">
+    <Sheet id="process" tone="ultraviolet" page={SHEET_META.pages.process} n={5} aria-labelledby="process-title" className="pm-proc">
       <header className="pm-proc-head">
         {/* capped at 8rem: past 1500px the word keeps growing and the ghost would end up behind its first letters */}
         <StrokeWord text={PROCESS.ghost} ghost size="clamp(3.4rem, 9vw, 8rem)" className="pm-proc-ghost" style={{ color: 'var(--marigold)' }} />

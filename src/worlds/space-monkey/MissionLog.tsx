@@ -5,6 +5,7 @@
 import { useEffect, useId, useRef } from 'react'
 import { PaperClip } from '@/components/primitives'
 import { useInView, useMediaQuery } from '@/lib/hooks'
+import { t } from '@/lib/lang'
 import { useWorld } from '../WorldContext'
 import { LOG } from './data'
 import { useStill } from './useStill'
@@ -95,9 +96,9 @@ export function MissionLog() {
         <div ref={sheetRef} className="w-space-monkey-sheet">
           <PaperClip className="w-space-monkey-sheet-clip" rotate={-4} size="3.6rem" />
           <h3 id={`${id}-h`} className="w-space-monkey-h3 w-space-monkey-sheet-title">
-            Mission log
+            {t('Mission log', 'Diario de misión')}
           </h3>
-          <p className="w-space-monkey-sheet-sub">File 05 / Space Monkey / TYLER and SMITH</p>
+          <p className="w-space-monkey-sheet-sub">{t('File 05 / Space Monkey / TYLER and SMITH', 'Ficha 05 / Space Monkey / TYLER y SMITH')}</p>
           <ol ref={listRef} className="w-space-monkey-log-lines">
             {LOG.map((line) => (
               <li key={line.k} data-typed="" data-text={line.v}>

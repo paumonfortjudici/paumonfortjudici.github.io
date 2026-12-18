@@ -3,6 +3,7 @@
 // column to the right of the hero; on a narrow one they stack in DOM order. The contents are buttons that scroll to a plate inside the
 // world's own scroller (never a #hash, the router owns the hash). Each row is a plate: number, name, a dotted leader and what you can do.
 import { useCallback } from 'react'
+import { IS_ES, t } from '../../lib/lang'
 import { PLATES, plateId } from './data'
 import { useWorld } from '../WorldContext'
 
@@ -11,17 +12,20 @@ export function IntroTitle() {
     <div className="w-plana-intro">
       <p className="w-plana-intro__kicker">
         <span>Plana Digital</span>
-        <span>Brand manual v2.0 · October 2026</span>
+        <span>{t('Brand manual v2.0 · October 2026', 'Manual de marca v2.0 · octubre de 2026')}</span>
       </p>
       <h2 className="w-plana-intro__title">
-        <span>Brand</span>{' '}
+        <span>{IS_ES ? 'Atlas' : 'Brand'}</span>{' '}
         <span>
-          atlas<span className="w-plana-dot">.</span>
+          {IS_ES ? 'de marca' : 'atlas'}
+          <span className="w-plana-dot">.</span>
         </span>
       </h2>
       <p className="w-plana-intro__lede">
-        Everything I designed for Plana Digital, my new web studio in Cardedeu: the symbol, the logo system, colour, type and the website layout. Seven
-        plates, and you can touch every one.
+        {t(
+          'Everything I designed for Plana Digital, my new web studio in Cardedeu: the symbol, the logo system, colour, type and the website layout. Seven plates, and you can touch every one.',
+          'Todo lo que diseñé para Plana Digital, mi nuevo estudio web en Cardedeu: el símbolo, el sistema de logos, el color, la tipografía y la maquetación de la web. Siete láminas, y todas se pueden tocar.',
+        )}
       </p>
     </div>
   )
@@ -43,7 +47,7 @@ export function Contents() {
   )
 
   return (
-    <nav className="w-plana-contents" aria-label="Plates">
+    <nav className="w-plana-contents" aria-label={t('Plates', 'Láminas')}>
       <ol className="w-plana-toc">
         {PLATES.map((p) => (
           <li key={p.id}>

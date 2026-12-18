@@ -3,6 +3,7 @@
 // AI-assisted tools under his direction (said on the overview and in the facts slate).
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { TabButton } from '../../components/primitives'
+import { t } from '../../lib/lang'
 import { Bar, Leader, Swatches, TypeSamples } from './atoms'
 import {
   BAR_LABEL,
@@ -105,9 +106,9 @@ export function GroupPanel({ group, onSelect }: { group: GroupId; onSelect: Pick
             <li key={id}>
               <button type="button" className="w-concept-brand-row" onClick={() => onSelect({ group, item: id })} data-cursor="Open">
                 <span className="w-concept-brand-row-code">{hot.code}</span>
-                <span className="w-concept-brand-row-name">{hot.title.replace(/^Poster \d: /, '').replace(/^Social tile \d: /, 'Social: ')}</span>
+                <span className="w-concept-brand-row-name">{hot.title.replace(/^(Poster|Cartel) \d: /, '').replace(/^Social tile \d: /, 'Social: ').replace(/^Post \d: /, 'Post: ')}</span>
                 <span className="w-concept-brand-row-dots" aria-hidden="true" />
-                <span className="w-concept-brand-row-val">{ROW_VAL[id] ?? ITEMS[id].real?.replace('About ', '')}</span>
+                <span className="w-concept-brand-row-val">{ROW_VAL[id] ?? ITEMS[id].real?.replace(/^(About|Unos) /, '')}</span>
               </button>
             </li>
           )
@@ -127,13 +128,13 @@ export function ItemPanel({ id, onSelect }: { id: string; onSelect: Pick }) {
   const prev = at > 0 ? siblings[at - 1] : null
   const next = at >= 0 && at < siblings.length - 1 ? siblings[at + 1] : null
   const rows = [
-    copy.real && { k: 'Real size', v: copy.real },
-    copy.board && { k: 'On the board', v: copy.board },
-    copy.scale && { k: 'Scale', v: copy.scale },
+    copy.real && { k: BAR_LABEL.size, v: copy.real },
+    copy.board && { k: BAR_LABEL.pieces, v: copy.board },
+    copy.scale && { k: t('Scale', 'Escala'), v: copy.scale },
   ].filter(Boolean) as { k: string; v: string }[]
   return (
     <div className="w-concept-brand-body" data-cols="2">
-      <nav className="w-concept-brand-crumb" aria-label="Where you are">
+      <nav className="w-concept-brand-crumb" aria-label={t('Where you are', 'Dónde estás')}>
         <button type="button" onClick={() => onSelect({ group: hot.group, item: null })} data-cursor="Open">
           {GROUP_LABEL[hot.group]}
         </button>
@@ -196,7 +197,7 @@ function ClearSpace() {
       className="w-concept-brand-clear"
       viewBox={`${box.x - 14} ${box.y - 14} ${box.w + 28} ${box.h + 28}`}
       role="img"
-      aria-label="The wordmark inside a dashed box that sits one stem width away from the letters on every side. Each corner is marked x."
+      aria-label={t('The wordmark inside a dashed box that sits one stem width away from the letters on every side. Each corner is marked x.', 'El logotipo dentro de un recuadro discontinuo separado de las letras el ancho de un asta por cada lado. Cada esquina está marcada con una x.')}
     >
       {corners.map((c, i) => (
         <g key={i}>
@@ -223,7 +224,7 @@ export function WordmarkPanel() {
       <Lines lines={copy.lines} />
       <Bar>{BAR_LABEL.variants}</Bar>
       <fieldset className="w-concept-brand-choices">
-        <legend className="w-concept-brand-sr">Logo variant</legend>
+        <legend className="w-concept-brand-sr">{t('Logo variant', 'Versión del logo')}</legend>
         {LOGOS.map((l) => (
           <label key={l.id} className="w-concept-brand-choice" data-on={l.id === variant ? 'true' : undefined}>
             <input type="radio" name="w-concept-brand-variant" value={l.id} checked={l.id === variant} onChange={() => setVariant(l.id)} />
@@ -242,15 +243,15 @@ export function WordmarkPanel() {
         />
       </figure>
       <p className="w-concept-brand-p w-concept-brand-p--tight">
-        <strong>Use on:</strong> {v.useOn}. {v.note}
+        <strong>{t('Use on:', 'Uso:')}</strong> {v.useOn}. {v.note}
       </p>
       <Bar>{BAR_LABEL.clear}</Bar>
       <ClearSpace />
       <Bar>{BAR_LABEL.minimum}</Bar>
       <div className="w-concept-brand-min">
         <figure>
-          <img src={logoThumb(LOGOS[0])} width={100} height={Math.round(100 / logoRatio(LOGOS[0]))} alt="The wordmark at its smallest size, 100 pixels wide" />
-          <figcaption>Actual size: 100 px</figcaption>
+          <img src={logoThumb(LOGOS[0])} width={100} height={Math.round(100 / logoRatio(LOGOS[0]))} alt={t('The wordmark at its smallest size, 100 pixels wide', 'El logotipo en su tamaño mínimo, 100 píxeles de ancho')} />
+          <figcaption>{t('Actual size: 100 px', 'Tamaño real: 100 px')}</figcaption>
         </figure>
         <Leader rows={MIN_SIZES.map((s) => ({ k: s.name, v: s.mm ? `${s.px} · ${s.mm}` : s.px }))} />
       </div>
@@ -332,7 +333,7 @@ export function CastPanel({ item, onSelect }: { item: string | null; onSelect: P
         <ul className="w-concept-brand-heads2">
           {[1, 2].map((n) => (
             <li key={n}>
-              <img src={headThumb(current, n as 1 | 2)} width={360} height={360} alt={`${m.name}, head ${n}: ${m.heads[n - 1]}`} decoding="async" loading="lazy" />
+              <img src={headThumb(current, n as 1 | 2)} width={360} height={360} alt={`${m.name}, ${t('head', 'cabeza')} ${n}: ${m.heads[n - 1]}`} decoding="async" loading="lazy" />
               <span>{m.heads[n - 1]}</span>
             </li>
           ))}
@@ -348,7 +349,7 @@ export function CastPanel({ item, onSelect }: { item: string | null; onSelect: P
           </li>
         ))}
       </ul>
-      <p className="w-concept-brand-note">Four faces, one grammar: big white eyes with a dark pupil, a pink blush, and one of four mouths.</p>
+      <p className="w-concept-brand-note">{t('Four faces, one grammar: big white eyes with a dark pupil, a pink blush, and one of four mouths.', 'Cuatro caras, una gramática: ojos blancos grandes con pupila oscura, un rubor rosa y una de cuatro bocas.')}</p>
       <Bar>{BAR_LABEL.pen}</Bar>
       <ul className="w-concept-brand-list">
         {CAST_RULES.map((r) => (
@@ -374,7 +375,7 @@ export function PatternPanel({ colourway, onColourway }: { colourway: ColourwayI
       <Lines lines={copy.lines} />
       <Bar>{BAR_LABEL.ways}</Bar>
       <fieldset className="w-concept-brand-ways">
-        <legend className="w-concept-brand-sr">Pattern colourway</legend>
+        <legend className="w-concept-brand-sr">{t('Pattern colourway', 'Combinación de color del patrón')}</legend>
         {COLOURWAYS.map((c) => (
           <label key={c.id} className="w-concept-brand-way" data-on={c.id === colourway ? 'true' : undefined}>
             <input type="radio" name="w-concept-brand-way" value={c.id} checked={c.id === colourway} onChange={() => onColourway(c.id)} />

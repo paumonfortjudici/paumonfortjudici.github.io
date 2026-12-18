@@ -188,23 +188,23 @@ export default function ProcreateWorld() {
               <Tape at="top" color="bubblegum" pattern="plain" rotate={-3} w="4.8rem" h="1.4rem" />
               {spread === 0 ? (
                 <>
-                  <p className="w-procreate-card-kicker">Closed</p>
+                  <p className="w-procreate-card-kicker">{COPY.card.closed}</p>
                   <p className="w-procreate-card-line">{COPY.closed}</p>
                 </>
               ) : spread === 9 ? (
                 <>
-                  <p className="w-procreate-card-kicker">The end</p>
-                  <p className="w-procreate-card-line">That was the whole book. Turn it back over to start again.</p>
+                  <p className="w-procreate-card-kicker">{COPY.card.end}</p>
+                  <p className="w-procreate-card-line">{COPY.card.endLine}</p>
                 </>
               ) : here.length === 0 ? (
                 <>
-                  <p className="w-procreate-card-kicker">Pages {spread * 2}–{spread * 2 + 1}</p>
-                  <p className="w-procreate-card-line">{spread === 1 ? 'Whose book this is, and what is in it.' : spread === 8 ? 'Colour tests and the last page.' : ''}</p>
+                  <p className="w-procreate-card-kicker">{COPY.card.pages(spread * 2, spread * 2 + 1)}</p>
+                  <p className="w-procreate-card-line">{spread === 1 ? COPY.card.first : spread === 8 ? COPY.card.last : ''}</p>
                 </>
               ) : (
                 <>
                   <p className="w-procreate-card-kicker">
-                    Pages {spread * 2}–{spread * 2 + 1}
+                    {COPY.card.pages(spread * 2, spread * 2 + 1)}
                   </p>
                   {here.map((d) => (
                     <div key={d.id} className="w-procreate-card-item">
@@ -246,7 +246,7 @@ export default function ProcreateWorld() {
                   <h4 className="w-procreate-list-title">{d.title}</h4>
                   <p className="w-procreate-list-line">{d.line}</p>
                 </div>
-                <TabButton size="sm" tone="bubblegum" cursor="Flip" selected={spreadOfPage(d.n) === spread} aria-label={`${COPY.goTo} page ${d.n}: ${d.title}`} onClick={() => goPage(d.id)}>
+                <TabButton size="sm" tone="bubblegum" cursor="Flip" selected={spreadOfPage(d.n) === spread} aria-label={COPY.goTo(d.n, d.title)} onClick={() => goPage(d.id)}>
                   p.{d.n}
                 </TabButton>
               </li>

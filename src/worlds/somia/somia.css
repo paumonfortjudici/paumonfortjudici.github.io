@@ -1344,6 +1344,11 @@ html.js .w-somia-window[data-ready='true'] .w-somia-tag {
   letter-spacing: 0;
   text-wrap: balance;
 }
+/* Spanish page: the card shows the shop's own phrase alone, in the italic every original wears */
+.w-somia-sub__en[data-original='true'] {
+  font-style: italic;
+  font-weight: 500;
+}
 .w-somia-sub__es {
   font-family: var(--head);
   font-size: 1.1rem;

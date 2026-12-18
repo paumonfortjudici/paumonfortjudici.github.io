@@ -873,3 +873,18 @@
     min-height: 44px;
   }
 }
+
+/* ---- Spanish: "Servicio de domingo" is longer than "Sunday service", so the docked docket's head row stays on one line ------------------------ */
+html[lang='es'] .w-concept-brand-tour[data-docked='true'] .w-concept-brand-tour-count {
+  gap: 8px;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+html[lang='es'] .w-concept-brand-tour[data-docked='true'] .w-concept-brand-tour-side {
+  gap: 10px;
+}
+
+html[lang='es'] .w-concept-brand-tour[data-docked='true'] .w-concept-brand-dots {
+  min-width: 0;
+}

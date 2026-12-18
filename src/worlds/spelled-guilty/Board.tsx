@@ -65,9 +65,7 @@ function Print({ p, selected, onPick, carousel }: { p: PrintPlace; selected: boo
       <span className="w-sg-print__img">
         <img src={src(p.art.file)} alt="" width={p.art.w} height={p.art.h} loading="lazy" decoding="async" draggable={false} />
       </span>
-      <span className="w-sg-print__cap w-sg-type">
-        Case {pad2(p.art.case)} · {p.art.year}
-      </span>
+      <span className="w-sg-print__cap w-sg-type">{SG.board.printCap(p.art.case, p.art.year)}</span>
       <Pin className="w-sg-print__pin" color="marigold" size={carousel ? '1.5rem' : 'calc(2.1 * 1cqw)'} />
       {selected ? <PaperClip className="w-sg-print__clip" color="tomato" rotate={-10} /> : null}
     </button>
@@ -286,7 +284,7 @@ export default function Board({ still, onRead }: { still: boolean; onRead: (case
         <div ref={boardRef} className="w-sg-board" role="group" aria-label={SG.board.boardLabel} style={{ aspectRatio: `100 / ${BOARD_H}` }}>
           <div className="w-sg-note" style={{ '--x': NOTE.x, '--y': NOTE.y, '--w': NOTE.w } as React.CSSProperties}>
             <StickyNote color="butter" rotate={-3} pin="pin" w="100%">
-              drag them around
+              {SG.board.note}
             </StickyNote>
           </div>
           <div className="w-sg-timeline w-sg-hand" style={{ '--x': TIMELINE.x, '--y': TIMELINE.y, '--w': TIMELINE.w } as React.CSSProperties} aria-hidden="true">
@@ -329,7 +327,7 @@ export default function Board({ still, onRead }: { still: boolean; onRead: (case
                 onKeyDown={(e) => onKeyDown(e, p, i)}
                 tabIndex={active === i ? 0 : -1}
                 role="button"
-                aria-roledescription="draggable suspect"
+                aria-roledescription={SG.board.suspectRole}
                 aria-pressed={held}
                 aria-label={suspectName(p)}
                 data-cursor="Drag"

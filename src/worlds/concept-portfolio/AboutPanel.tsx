@@ -121,7 +121,7 @@ export function AboutPanel({ open, onClose }: AboutPanelProps) {
               <ul className="w-cp-swatches">
                 {PALETTE.map((swatch) => (
                   <li key={swatch.hex}>
-                    <button type="button" className="w-cp-swatch" data-cursor="Copy" aria-label={`Copy ${swatch.name}, ${swatch.hex}`} onClick={() => void copySwatch(swatch)}>
+                    <button type="button" className="w-cp-swatch" data-cursor="Copy" aria-label={COPY.panel.copySwatch(swatch.name, swatch.hex)} onClick={() => void copySwatch(swatch)}>
                       <span className="w-cp-chip" style={{ background: `var(--cp-${swatch.v})` }} aria-hidden="true" />
                       <span className="w-cp-sw-name">{swatch.name}</span>
                       <span className="w-cp-sw-hex">{copied === swatch.hex ? COPY.panel.copied : swatch.hex}</span>

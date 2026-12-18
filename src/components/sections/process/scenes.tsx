@@ -7,6 +7,7 @@
 // Every drawn shape is a <path> (pathLength is set to 1 in JS), so the stroke-dash draw-on is the same in every browser.
 // Decoration: the picture says nothing the paragraph does not (role="img" + a description for assistive tech).
 import { memo, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react'
+import { t } from '../../../lib/lang'
 import { STEP_STYLE } from './data'
 
 const O = (n: number): CSSProperties => ({ '--o': n }) as CSSProperties
@@ -161,8 +162,8 @@ export function Collect({ dev, bump }: SceneProps) {
           <P c="sh" d="M8 8 H164 V136 L136 164 H8 Z" />
           <P c="o bg" d="M0 0 H156 V128 L128 156 H0 Z" />
           <P c="o t dbg" d="M156 128 L128 128 L128 156 Z" />
-          <text className="hand f0" x="16" y="62" style={{ fontSize: 36 }}>one-line</text>
-          <text className="hand f0" x="16" y="102" style={{ fontSize: 36 }}>promise</text>
+          <text className="hand f0" x="16" y="62" style={{ fontSize: 36 }}>{t('one-line', 'una sola')}</text>
+          <text className="hand f0" x="16" y="102" style={{ fontSize: 36 }}>{t('promise', 'promesa')}</text>
           <P c="o t nofill f0" d="M16 112 Q50 120 98 110 T124 112" />
         </g>
         <C c="o to" cx={430} cy={330} r={9} style={{ strokeWidth: 3.4 }} />
@@ -549,8 +550,8 @@ export function Deliver({ dev, bump }: SceneProps) {
           <R c="o ik" x={164} y={-2} w={12} h={262} />
           <C c="o mg" cx={104} cy={78} r={24} />
           <P c="o t nofill" d="M104 38 V28 M104 128 V118 M64 78 H54 M154 78 H144 M76 50 L69 43 M132 50 L139 43 M76 106 L69 113 M132 106 L139 113" />
-          <text className="disp f0" x="38" y="184" style={{ fontSize: 30, fill: 'var(--ink)' }}>Brand</text>
-          <text className="disp f0" x="38" y="218" style={{ fontSize: 30, fill: 'var(--ink)' }}>manual</text>
+          <text className="disp f0" x="38" y="184" style={{ fontSize: 30, fill: 'var(--ink)' }}>{t('Brand', 'Manual')}</text>
+          <text className="disp f0" x="38" y="218" style={{ fontSize: 30, fill: 'var(--ink)' }}>{t('manual', 'de marca')}</text>
         </g>
       </g>
 
@@ -603,7 +604,7 @@ export function Deliver({ dev, bump }: SceneProps) {
             <R c="sh" x={11} y={36} w={100} h={66} r={14} />
             <R c="o mg" x={4} y={28} w={100} h={66} r={14} />
             <C c="o t lg" cx={52} cy={40} r={6.5} />
-            <text className="hand f0" x="54" y="76" textAnchor="middle" style={{ fontSize: 34 }}>yours</text>
+            <text className="hand f0" x="54" y="76" textAnchor="middle" style={{ fontSize: 34 }}>{t('yours', 'tuyo')}</text>
           </g>
           <g transform="translate(86 520) rotate(-12)">
             <C c="o pa" cx={0} cy={0} r={22} />

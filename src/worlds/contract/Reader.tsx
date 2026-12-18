@@ -10,7 +10,7 @@ import type { FlipSpreadInfo } from '../../components/flip'
 import { TabButton } from '../../components/primitives'
 import { useBodyLock } from '../../lib/hooks'
 import { useWorldEscape } from '../WorldContext'
-import { READER } from './copy'
+import { READER, STAGE } from './copy'
 import { proofLabel } from './helpers'
 
 interface ReaderProps {
@@ -153,7 +153,7 @@ export default function Reader({ info, container, behind, canPrev, canNext, onPr
       <button type="button" className="w-contract-reader-scrim" tabIndex={-1} aria-hidden="true" onClick={onClose} data-cursor="Close" />
       <header className="w-contract-reader-head">
         <p className="w-contract-reader-title">
-          <span className="w-contract-reader-live">Proof {label}</span>
+          <span className="w-contract-reader-live">{STAGE.proof(label)}</span>
           <span className="w-contract-reader-hint">{full ? READER.hintFull : READER.hintFit}</span>
         </p>
         <div className="w-contract-reader-tabs">
@@ -180,7 +180,7 @@ export default function Reader({ info, container, behind, canPrev, canNext, onPr
         data-full={full ? '' : undefined}
         tabIndex={0}
         role="region"
-        aria-label={`${info.text}, ${full ? 'full size. Scroll to look around.' : 'fitted to the screen.'}`}
+        aria-label={`${info.text}, ${full ? READER.regionFull : READER.regionFit}`}
         data-cursor={full ? 'Drag' : 'Open'}
         onPointerDown={down}
         onPointerMove={move}

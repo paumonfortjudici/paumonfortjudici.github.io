@@ -2,14 +2,14 @@
 // are in public/works/contract/manifest.json). It only appears on tall screens, where the left column has the room; it is the
 // designer's habit of pulling the palette before touching anything else.
 import { Reveal, Tape } from '../../components/primitives'
-import { SWATCHES } from './copy'
+import { SWATCHES, SWATCHES_UI } from './copy'
 
 export default function Swatches() {
   return (
     <Reveal kind="drop" delay={200} className="w-contract-swatches-wrap">
       <figure className="w-contract-swatches">
         <Tape at="top" color="paper" w="5.6rem" h="1.5rem" rotate={-2} />
-        <figcaption className="w-contract-h3 w-contract-swatches-title">The colours of the issue</figcaption>
+        <figcaption className="w-contract-h3 w-contract-swatches-title">{SWATCHES_UI.title}</figcaption>
         <ul className="w-contract-chips">
           {SWATCHES.map((s) => (
             <li key={s.hex}>
@@ -19,7 +19,7 @@ export default function Swatches() {
             </li>
           ))}
         </ul>
-        <p className="w-contract-small">Sampled from the cover and the tabs.</p>
+        <p className="w-contract-small">{SWATCHES_UI.note}</p>
       </figure>
     </Reveal>
   )

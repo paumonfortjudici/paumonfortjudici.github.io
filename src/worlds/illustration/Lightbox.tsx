@@ -3,6 +3,7 @@
 import { useEffect, useRef, type CSSProperties, type KeyboardEvent } from 'react'
 import { TabButton } from '../../components/primitives'
 import { useCopy } from '../../lib/hooks'
+import { t } from '../../lib/lang'
 import { useWorldEscape } from '../WorldContext'
 import { STICKERS, art, stickerInfo } from './data'
 import { SHAPES } from './shapes.generated'
@@ -62,37 +63,38 @@ export function Lightbox({ n, onClose, onStep }: Props) {
         </figure>
         <div className="w-illustration-lb-text">
           <p className="w-illustration-lb-kicker">
-            No. {String(n).padStart(2, '0')} of {String(STICKERS.length).padStart(2, '0')}
+            {t('No.', 'N.º')} {String(n).padStart(2, '0')} {t('of', 'de')} {String(STICKERS.length).padStart(2, '0')}
           </p>
           <h3 className="w-illustration-lb-title" id="w-illustration-lb-title">
             {info.caption}
           </h3>
           <p className="w-illustration-lb-alt">{info.alt}</p>
-          <button type="button" className="w-illustration-lb-swatch" onClick={() => void copy()} data-cursor="Copy" aria-label={`Copy the accent colour ${info.hex}`}>
+          <button type="button" className="w-illustration-lb-swatch" onClick={() => void copy()} data-cursor="Copy" aria-label={t(`Copy the accent colour ${info.hex}`, `Copiar el color de acento ${info.hex}`)}>
             <span className="w-illustration-lb-chip" aria-hidden="true" />
             <span className="w-illustration-lb-hex">{info.hex}</span>
             <span className="w-illustration-lb-copy">
               {copied ? (
-                'Copied'
+                t('Copied', 'Copiado')
               ) : (
                 <>
-                  <span className="w-illustration-lb-name">{info.accent}</span>, click to copy
+                  <span className="w-illustration-lb-name">{info.accentName}</span>
+                  {t(', click to copy', ', clic para copiar')}
                 </>
               )}
             </span>
           </button>
           <span className="pm-sr" role="status">
-            {copied ? `Copied ${info.hex}` : ''}
+            {copied ? t(`Copied ${info.hex}`, `${info.hex} copiado`) : ''}
           </span>
           <div className="w-illustration-lb-nav">
             <TabButton size="md" tone="cream" icon="arrow-left" iconPosition="before" onClick={() => onStep(-1)}>
-              Previous
+              {t('Previous', 'Anterior')}
             </TabButton>
             <TabButton size="md" tone="cream" icon="arrow-right" onClick={() => onStep(1)}>
-              Next
+              {t('Next', 'Siguiente')}
             </TabButton>
             <TabButton size="md" tone="ink" icon="cross" onClick={onClose}>
-              Close
+              {t('Close', 'Cerrar')}
             </TabButton>
           </div>
         </div>

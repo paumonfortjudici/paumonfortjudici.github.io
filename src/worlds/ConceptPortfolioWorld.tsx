@@ -51,7 +51,7 @@ function writeSound(on: boolean): void {
 
 type Panel = 'about' | 'sheet' | null
 
-const CREDITS_LINES = ['HOW THIS DECK', 'WAS MADE'].map((text, i) => ({ text, widths: autoWidths(text, 4 + i * 3) }))
+const CREDITS_LINES = COPY.credits.titleLines.map((text, i) => ({ text, widths: autoWidths(text, 4 + i * 3) }))
 
 export default function ConceptPortfolioWorld() {
   const { work, reduced: still, scrollRef } = useWorld()

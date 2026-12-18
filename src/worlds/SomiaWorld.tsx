@@ -8,6 +8,7 @@
 import '@fontsource/fira-sans/latin-300.css'
 import './somia/somia.css'
 import { useEffect, useRef, useState } from 'react'
+import { t } from '../lib/lang'
 import { useWorld } from './WorldContext'
 import { Counter } from './somia/Counter'
 import { Facade } from './somia/Facade'
@@ -64,7 +65,12 @@ export default function SomiaWorld() {
 
   return (
     <div ref={rootRef} className="w-somia" data-ready={ready ? 'true' : 'false'}>
-      <h2 className="pm-sr">Somia: brand identity, logo and web layout for a sustainable-fashion online store</h2>
+      <h2 className="pm-sr">
+        {t(
+          'Somia: brand identity, logo and web layout for a sustainable-fashion online store',
+          'Somia: identidad de marca, logo y maquetación web para una tienda online de moda sostenible',
+        )}
+      </h2>
       <Facade ready={ready} paused={pictureOpen} />
       <Shelves />
       <Gallery onOpenChange={setPictureOpen} />

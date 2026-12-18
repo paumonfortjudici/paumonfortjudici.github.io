@@ -4,6 +4,7 @@
 // (sage and concrete are sampled from the photography and say so).
 
 import { asset } from '../../lib/asset'
+import { IS_ES, t } from '../../lib/lang'
 
 // The shop prints prices on its collection and product pages; this page shows none (ART_DIRECTION 12.1: no prices). The captures
 // below were re-saved with every price covered by a light grey bar (public/works/somia/web/masked/, the originals stay in web/).
@@ -41,11 +42,22 @@ export interface Chapter {
   at: number
 }
 
-/** what the section on show says, in English (the shop's own words are Spanish); `es` is the original where it is short and printed */
+/**
+ * What the section on show says. The shop's own words are Spanish, so:
+ *  - English page: `text` is my English line, `es` the original where it is short and printed (set under it in italics)
+ *  - Spanish page: there is nothing to translate. `text` is the shop's phrase itself (`original`, set in italics like every original on
+ *    this page) or, where the section prints no phrase, my description of it. Never both: the same sentence is not printed twice.
+ */
 export interface Caption {
-  en: string
+  text: string
   es?: string
+  original?: boolean
 }
+
+/** a phrase the shop prints: my English translation and the Spanish original */
+const quote = (en: string, es: string): Caption => (IS_ES ? { text: es, original: true } : { text: en, es })
+/** my description of a section that prints no phrase */
+const say = (en: string, es: string): Caption => ({ text: t(en, es) })
 
 export interface Variant {
   slices: Slice[]
@@ -73,17 +85,17 @@ const PHONE_VIEW = { w: 390, h: 844 } as const
 export const TOUR: TourPage[] = [
   {
     id: 'home',
-    label: 'Home',
+    label: t('Home', 'Inicio'),
     es: 'Inicio',
     path: '',
     captions: {
-      hero: { en: 'Join sustainable fashion', es: 'únete a la moda ecológica' },
-      tiles: { en: 'Jackets, waistcoats, shirts and blouses, jumpers' },
-      film: { en: 'Discover sustainable clothes', es: 'descubre las prendas sostenibles' },
-      look: { en: 'Buy your sustainable look', es: 'compra tu look sostenible' },
-      story: { en: 'Sustainability and elegance in every garment', es: 'sostenibilidad y elegancia en cada prenda' },
-      values: { en: 'Sustainability, quality, proximity, solidarity' },
-      footer: { en: 'Newsletter, links and payment logos' },
+      hero: quote('Join sustainable fashion', 'únete a la moda ecológica'),
+      tiles: say('Jackets, waistcoats, shirts and blouses, jumpers', 'Chaquetas, chalecos, camisas y blusas, jerséis'),
+      film: quote('Discover sustainable clothes', 'descubre las prendas sostenibles'),
+      look: quote('Buy your sustainable look', 'compra tu look sostenible'),
+      story: quote('Sustainability and elegance in every garment', 'sostenibilidad y elegancia en cada prenda'),
+      values: say('Sustainability, quality, proximity, solidarity', 'Sostenibilidad, calidad, proximidad, solidaridad'),
+      footer: say('Newsletter, links and payment logos', 'Newsletter, enlaces y logos de pago'),
     },
     desktop: {
       view: DESKTOP_VIEW,
@@ -92,116 +104,116 @@ export const TOUR: TourPage[] = [
           file: 'home-desktop-fullpage.webp',
           w: 1440,
           h: 8496,
-          alt: 'The whole Somia home page as one long screenshot: a hero film with the motto painted on a wall, category tiles, a film of a knitting machine, a shoppable look, the brand story in three steps, four values, questions, the newsletter block with the ring stamp and the footer.',
+          alt: t('The whole Somia home page as one long screenshot: a hero film with the motto painted on a wall, category tiles, a film of a knitting machine, a shoppable look, the brand story in three steps, four values, questions, the newsletter block with the ring stamp and the footer.', 'La página de inicio de Somia entera, en una sola captura larga: un vídeo de cabecera con el lema pintado en una pared, las categorías, un vídeo de una máquina de tejer, un look que se puede comprar, la historia de la marca en tres pasos, cuatro valores, preguntas, el bloque de newsletter con el sello circular y el pie.'),
         },
       ],
       chapters: [
-        { id: 'hero', label: 'Hero', at: 0 },
-        { id: 'tiles', label: 'Tiles', at: 900 },
-        { id: 'film', label: 'Film', at: 2058 },
+        { id: 'hero', label: t('Hero', 'Cabecera'), at: 0 },
+        { id: 'tiles', label: t('Tiles', 'Categorías'), at: 900 },
+        { id: 'film', label: t('Film', 'Vídeo'), at: 2058 },
         { id: 'look', label: 'Look', at: 2832 },
-        { id: 'story', label: 'Story', at: 3868 },
-        { id: 'values', label: 'Values', at: 5868 },
-        { id: 'footer', label: 'Footer', at: 7596 },
+        { id: 'story', label: t('Story', 'Historia'), at: 3868 },
+        { id: 'values', label: t('Values', 'Valores'), at: 5868 },
+        { id: 'footer', label: t('Footer', 'Pie'), at: 7596 },
       ],
     },
     mobile: {
       view: PHONE_VIEW,
       slices: [
-        { file: 'home-mobile-01.webp', w: 780, h: 1688, alt: 'Somia home on a phone: the header, the hero film with the headline "tienda de ropa de mujer sostenible" and an outlined button.' },
-        { file: 'home-mobile-02.webp', w: 780, h: 1604, alt: 'Home on a phone: two category tiles, jackets and shirts.' },
-        { file: 'home-mobile-03.webp', w: 780, h: 1596, alt: 'Home on a phone: two category tiles, waistcoats and jumpers.' },
-        { file: 'home-mobile-04.webp', w: 780, h: 1562, alt: 'Home on a phone: a film of the knitting machine with a link to the sustainable garments.' },
-        { file: 'home-mobile-05.webp', w: 780, h: 1482, alt: 'Home on a phone: "compra tu look sostenible", a shoppable look with hotspots and a black button.' },
-        { file: 'home-mobile-06.webp', w: 780, h: 1960, alt: 'Home on a phone: the story carousel and the first of four value icons.' },
-        { file: 'home-mobile-07.webp', w: 780, h: 1974, alt: 'Home on a phone: frequently asked questions, the Instagram handle and the motto running as a marquee.' },
-        { file: 'home-mobile-08.webp', w: 780, h: 1978, alt: 'Home on a phone: the newsletter block with the ring stamp, the wordmark and the first footer links.' },
-        { file: 'home-mobile-09.webp', w: 780, h: 1218, alt: 'Home on a phone: the footer links and the payment logos.' },
+        { file: 'home-mobile-01.webp', w: 780, h: 1688, alt: t('Somia home on a phone: the header, the hero film with the headline "tienda de ropa de mujer sostenible" and an outlined button.', 'La página de inicio de Somia en un móvil: la cabecera, el vídeo principal con el titular "tienda de ropa de mujer sostenible" y un botón con contorno.') },
+        { file: 'home-mobile-02.webp', w: 780, h: 1604, alt: t('Home on a phone: two category tiles, jackets and shirts.', 'Inicio en un móvil: dos categorías, chaquetas y camisas.') },
+        { file: 'home-mobile-03.webp', w: 780, h: 1596, alt: t('Home on a phone: two category tiles, waistcoats and jumpers.', 'Inicio en un móvil: dos categorías, chalecos y jerséis.') },
+        { file: 'home-mobile-04.webp', w: 780, h: 1562, alt: t('Home on a phone: a film of the knitting machine with a link to the sustainable garments.', 'Inicio en un móvil: un vídeo de la máquina de tejer con un enlace a las prendas sostenibles.') },
+        { file: 'home-mobile-05.webp', w: 780, h: 1482, alt: t('Home on a phone: "compra tu look sostenible", a shoppable look with hotspots and a black button.', 'Inicio en un móvil: "compra tu look sostenible", un look con puntos de compra y un botón negro.') },
+        { file: 'home-mobile-06.webp', w: 780, h: 1960, alt: t('Home on a phone: the story carousel and the first of four value icons.', 'Inicio en un móvil: el carrusel de la historia y el primero de los cuatro iconos de valores.') },
+        { file: 'home-mobile-07.webp', w: 780, h: 1974, alt: t('Home on a phone: frequently asked questions, the Instagram handle and the motto running as a marquee.', 'Inicio en un móvil: las preguntas frecuentes, la cuenta de Instagram y el lema pasando en una marquesina.') },
+        { file: 'home-mobile-08.webp', w: 780, h: 1978, alt: t('Home on a phone: the newsletter block with the ring stamp, the wordmark and the first footer links.', 'Inicio en un móvil: el bloque de newsletter con el sello circular, el logotipo y los primeros enlaces del pie.') },
+        { file: 'home-mobile-09.webp', w: 780, h: 1218, alt: t('Home on a phone: the footer links and the payment logos.', 'Inicio en un móvil: los enlaces del pie y los logos de pago.') },
       ],
       chapters: [
-        { id: 'hero', label: 'Hero', at: 0 },
-        { id: 'tiles', label: 'Tiles', at: 844 },
-        { id: 'film', label: 'Film', at: 2444 },
+        { id: 'hero', label: t('Hero', 'Cabecera'), at: 0 },
+        { id: 'tiles', label: t('Tiles', 'Categorías'), at: 844 },
+        { id: 'film', label: t('Film', 'Vídeo'), at: 2444 },
         { id: 'look', label: 'Look', at: 3225 },
-        { id: 'story', label: 'Story', at: 3966 },
-        { id: 'values', label: 'Values', at: 4640 },
-        { id: 'footer', label: 'Footer', at: 5933 },
+        { id: 'story', label: t('Story', 'Historia'), at: 3966 },
+        { id: 'values', label: t('Values', 'Valores'), at: 4640 },
+        { id: 'footer', label: t('Footer', 'Pie'), at: 5933 },
       ],
     },
   },
   {
     id: 'collection',
-    label: 'Collection',
+    label: t('Collection', 'Colección'),
     es: 'Vincles',
     path: '/collections/vincles',
     captions: {
-      grid: { en: 'The Vincles collection, four to a row' },
-      more: { en: 'More rows of bags and accessories' },
+      grid: say('The Vincles collection, four to a row', 'La colección Vincles, de cuatro en cuatro'),
+      more: say('More rows of bags and accessories', 'Más filas de bolsos y accesorios'),
     },
     desktop: {
       view: DESKTOP_VIEW,
       slices: [
-        { file: 'collection-vincles-desktop-01.webp', w: 1440, h: 1555, alt: 'The Vincles collection page: breadcrumb, serif title, filter bar and a four-column grid of product cards with NEW badges and colour dots.' },
-        { file: 'collection-vincles-desktop-02.webp', w: 1440, h: 1727, alt: 'The Vincles collection page, further rows of bags and accessories.' },
+        { file: 'collection-vincles-desktop-01.webp', w: 1440, h: 1555, alt: t('The Vincles collection page: breadcrumb, serif title, filter bar and a four-column grid of product cards with NEW badges and colour dots.', 'La página de la colección Vincles: migas de pan, título en serif, barra de filtros y una parrilla de cuatro columnas de tarjetas de producto con etiquetas NEW y puntos de color.') },
+        { file: 'collection-vincles-desktop-02.webp', w: 1440, h: 1727, alt: t('The Vincles collection page, further rows of bags and accessories.', 'La página de la colección Vincles, más filas de bolsos y accesorios.') },
       ],
       chapters: [
-        { id: 'grid', label: 'Grid', at: 0 },
-        { id: 'more', label: 'More rows', at: 1555 },
+        { id: 'grid', label: t('Grid', 'Productos'), at: 0 },
+        { id: 'more', label: t('More rows', 'Más filas'), at: 1555 },
       ],
     },
     mobile: {
       view: PHONE_VIEW,
       slices: [
-        { file: 'collection-vincles-mobile-01.webp', w: 780, h: 1994, alt: 'The Vincles collection on a phone: header, title, filter and the first product cards in two columns.' },
-        { file: 'collection-vincles-mobile-02.webp', w: 780, h: 1590, alt: 'The Vincles collection on a phone: second block of the product grid.' },
-        { file: 'collection-vincles-mobile-03.webp', w: 780, h: 1492, alt: 'The Vincles collection on a phone: third block of the product grid.' },
-        { file: 'collection-vincles-mobile-04.webp', w: 780, h: 746, alt: 'The Vincles collection on a phone: fourth block of the product grid.' },
+        { file: 'collection-vincles-mobile-01.webp', w: 780, h: 1994, alt: t('The Vincles collection on a phone: header, title, filter and the first product cards in two columns.', 'La colección Vincles en un móvil: cabecera, título, filtro y las primeras tarjetas de producto en dos columnas.') },
+        { file: 'collection-vincles-mobile-02.webp', w: 780, h: 1590, alt: t('The Vincles collection on a phone: second block of the product grid.', 'La colección Vincles en un móvil: segundo bloque de la parrilla de productos.') },
+        { file: 'collection-vincles-mobile-03.webp', w: 780, h: 1492, alt: t('The Vincles collection on a phone: third block of the product grid.', 'La colección Vincles en un móvil: tercer bloque de la parrilla de productos.') },
+        { file: 'collection-vincles-mobile-04.webp', w: 780, h: 746, alt: t('The Vincles collection on a phone: fourth block of the product grid.', 'La colección Vincles en un móvil: cuarto bloque de la parrilla de productos.') },
       ],
       chapters: [
-        { id: 'grid', label: 'Grid', at: 0 },
-        { id: 'more', label: 'More rows', at: 997 },
+        { id: 'grid', label: t('Grid', 'Productos'), at: 0 },
+        { id: 'more', label: t('More rows', 'Más filas'), at: 997 },
       ],
     },
   },
   {
     id: 'product',
-    label: 'Product',
+    label: t('Product', 'Producto'),
     es: 'Producto',
     path: '/products/chaqueta-xivitona-gris',
     captions: {
-      gallery: { en: 'Add to basket', es: 'añadir a la cesta' },
-      related: { en: 'Related products', es: 'productos relacionados' },
-      reviews: { en: 'What do our customers think?', es: '¿qué opinan nuestras clientas?' },
-      footer: { en: 'Newsletter and footer' },
+      gallery: quote('Add to basket', 'añadir a la cesta'),
+      related: quote('Related products', 'productos relacionados'),
+      reviews: quote('What do our customers think?', '¿qué opinan nuestras clientas?'),
+      footer: say('Newsletter and footer', 'Newsletter y pie de página'),
     },
     desktop: {
       view: DESKTOP_VIEW,
       slices: [
-        { file: 'product-desktop-01.webp', w: 1440, h: 1970, alt: 'A Somia product page: breadcrumb, a two-column photo gallery, title, a grey bar where the price is printed, description, size and colour pickers, a black add-to-basket button and an accordion.' },
-        { file: 'product-desktop-02.webp', w: 1440, h: 1782, alt: 'The product page continued: the last gallery photo, a carousel of related products and the reviews block.' },
-        { file: 'product-desktop-03.webp', w: 1440, h: 1084, alt: 'The product page continued: the newsletter block with the ring stamp and the footer.' },
+        { file: 'product-desktop-01.webp', w: 1440, h: 1970, alt: t('A Somia product page: breadcrumb, a two-column photo gallery, title, a grey bar where the price is printed, description, size and colour pickers, a black add-to-basket button and an accordion.', 'Una página de producto de Somia: migas de pan, una galería de fotos a dos columnas, el título, una barra gris donde va impreso el precio, la descripción, los selectores de talla y color, un botón negro de añadir a la cesta y un acordeón.') },
+        { file: 'product-desktop-02.webp', w: 1440, h: 1782, alt: t('The product page continued: the last gallery photo, a carousel of related products and the reviews block.', 'La página de producto, más abajo: la última foto de la galería, un carrusel de productos relacionados y el bloque de opiniones.') },
+        { file: 'product-desktop-03.webp', w: 1440, h: 1084, alt: t('The product page continued: the newsletter block with the ring stamp and the footer.', 'La página de producto, más abajo: el bloque de newsletter con el sello circular y el pie.') },
       ],
       chapters: [
-        { id: 'gallery', label: 'Gallery', at: 0 },
-        { id: 'related', label: 'Related', at: 2480 },
-        { id: 'reviews', label: 'Reviews', at: 3300 },
-        { id: 'footer', label: 'Footer', at: 3936 },
+        { id: 'gallery', label: t('Gallery', 'Galería'), at: 0 },
+        { id: 'related', label: t('Related', 'Relacionados'), at: 2480 },
+        { id: 'reviews', label: t('Reviews', 'Opiniones'), at: 3300 },
+        { id: 'footer', label: t('Footer', 'Pie'), at: 3936 },
       ],
     },
     mobile: {
       view: PHONE_VIEW,
       slices: [
-        { file: 'product-mobile-01.webp', w: 780, h: 1904, alt: 'A product page on a phone: breadcrumb, a swipe gallery with dots and a sticky add-to-basket bar.' },
-        { file: 'product-mobile-02.webp', w: 780, h: 1752, alt: 'The product page on a phone: title, description, size and colour pickers, quantity and accordions.' },
-        { file: 'product-mobile-03.webp', w: 780, h: 1404, alt: 'The product page on a phone: the last accordion rows and a horizontal carousel of related products.' },
-        { file: 'product-mobile-04.webp', w: 780, h: 1858, alt: 'The product page on a phone: the reviews block, the newsletter block and the start of the footer.' },
-        { file: 'product-mobile-05.webp', w: 780, h: 1984, alt: 'The product page on a phone: the footer links and the payment logos.' },
+        { file: 'product-mobile-01.webp', w: 780, h: 1904, alt: t('A product page on a phone: breadcrumb, a swipe gallery with dots and a sticky add-to-basket bar.', 'Una página de producto en un móvil: migas de pan, una galería deslizable con puntos y una barra fija de añadir a la cesta.') },
+        { file: 'product-mobile-02.webp', w: 780, h: 1752, alt: t('The product page on a phone: title, description, size and colour pickers, quantity and accordions.', 'La página de producto en un móvil: título, descripción, selectores de talla y color, cantidad y acordeones.') },
+        { file: 'product-mobile-03.webp', w: 780, h: 1404, alt: t('The product page on a phone: the last accordion rows and a horizontal carousel of related products.', 'La página de producto en un móvil: las últimas filas del acordeón y un carrusel horizontal de productos relacionados.') },
+        { file: 'product-mobile-04.webp', w: 780, h: 1858, alt: t('The product page on a phone: the reviews block, the newsletter block and the start of the footer.', 'La página de producto en un móvil: el bloque de opiniones, el bloque de newsletter y el arranque del pie.') },
+        { file: 'product-mobile-05.webp', w: 780, h: 1984, alt: t('The product page on a phone: the footer links and the payment logos.', 'La página de producto en un móvil: los enlaces del pie y los logos de pago.') },
       ],
       chapters: [
-        { id: 'gallery', label: 'Gallery', at: 0 },
-        { id: 'related', label: 'Related', at: 1828 },
-        { id: 'reviews', label: 'Reviews', at: 2530 },
-        { id: 'footer', label: 'Footer', at: 3607 },
+        { id: 'gallery', label: t('Gallery', 'Galería'), at: 0 },
+        { id: 'related', label: t('Related', 'Relacionados'), at: 1828 },
+        { id: 'reviews', label: t('Reviews', 'Opiniones'), at: 2530 },
+        { id: 'footer', label: t('Footer', 'Pie'), at: 3607 },
       ],
     },
   },
@@ -219,23 +231,24 @@ export interface Swatch {
 }
 
 export const PALETTE: Swatch[] = [
-  { id: 'ink', name: 'Ink', hex: '#1C1C1C', role: 'Text and the main button' },
-  { id: 'black', name: 'Black', hex: '#040404', role: 'The wordmark' },
-  { id: 'paper', name: 'Paper', hex: '#F5F4F1', role: 'Announcement bar and story band' },
-  { id: 'grey', name: 'Light grey', hex: '#EFEFEF', role: 'Review and placeholder blocks' },
-  { id: 'white', name: 'White', hex: '#FFFFFF', role: 'Header and pages' },
-  { id: 'peri', name: 'Periwinkle', hex: '#BFD2E8', role: 'The NEW badge' },
-  { id: 'sage', name: 'Sage', hex: '#A9AA98', role: 'The painted wall', sampled: true },
-  { id: 'concrete', name: 'Concrete', hex: '#8D8780', role: 'The plaster wall', sampled: true },
+  { id: 'ink', name: t('Ink', 'Tinta'), hex: '#1C1C1C', role: t('Text and the main button', 'Texto y el botón principal') },
+  { id: 'black', name: t('Black', 'Negro'), hex: '#040404', role: t('The wordmark', 'El logotipo') },
+  { id: 'paper', name: t('Paper', 'Papel'), hex: '#F5F4F1', role: t('Announcement bar and story band', 'Barra de avisos y banda de la historia') },
+  { id: 'grey', name: t('Light grey', 'Gris claro'), hex: '#EFEFEF', role: t('Review and placeholder blocks', 'Bloques de opiniones y de relleno') },
+  { id: 'white', name: t('White', 'Blanco'), hex: '#FFFFFF', role: t('Header and pages', 'Cabecera y páginas') },
+  { id: 'peri', name: t('Periwinkle', 'Azul lavanda'), hex: '#BFD2E8', role: t('The NEW badge', 'La etiqueta NEW') },
+  { id: 'sage', name: t('Sage', 'Salvia'), hex: '#A9AA98', role: t('The painted wall', 'La pared pintada'), sampled: true },
+  { id: 'concrete', name: t('Concrete', 'Hormigón'), hex: '#8D8780', role: t('The plaster wall', 'La pared enlucida'), sampled: true },
 ]
 
 export interface ValueTag {
   id: string
   es: string
+  /** my English word for it; '' on the Spanish page (the shop's own word is already there) */
   en: string
   icon: string
   alt: string
-  /** my English reading of the Spanish line the shop prints under each icon */
+  /** the line the shop prints under each icon: my English reading of it, or (Spanish page) the shop's own sentence */
   note: string
 }
 
@@ -243,34 +256,34 @@ export const VALUES: ValueTag[] = [
   {
     id: 'sostenibilidad',
     es: 'Sostenibilidad',
-    en: 'Sustainability',
+    en: t('Sustainability', ''),
     icon: 'brand/icon-sostenibilidad.png',
-    alt: 'Line icon of a hanger with recycling arrows',
-    note: 'Designed for you with the planet in mind: local production and responsible fashion.',
+    alt: t('Line icon of a hanger with recycling arrows', 'Icono de línea de una percha con flechas de reciclaje'),
+    note: t('Designed for you with the planet in mind: local production and responsible fashion.', 'Diseñamos para ti, pensando en el planeta: producción local y moda responsable.'),
   },
   {
     id: 'calidad',
     es: 'Calidad',
-    en: 'Quality',
+    en: t('Quality', ''),
     icon: 'brand/icon-calidad.png',
-    alt: 'Line icon of three buttons',
-    note: 'Every garment is made to last, with first-rate materials and careful finishes.',
+    alt: t('Line icon of three buttons', 'Icono de línea de tres botones'),
+    note: t('Every garment is made to last, with first-rate materials and careful finishes.', 'Cada prenda está diseñada para durar, con materiales de primera y acabados que garantizan estilo en tu día a día.'),
   },
   {
     id: 'proximidad',
     es: 'Proximidad',
-    en: 'Proximity',
+    en: t('Proximity', ''),
     icon: 'brand/icon-proximidad.png',
-    alt: 'Line icon of a needle, a thread and a leaf',
-    note: 'Everything is made in nearby workshops and factories.',
+    alt: t('Line icon of a needle, a thread and a leaf', 'Icono de línea de una aguja, un hilo y una hoja'),
+    note: t('Everything is made in nearby workshops and factories.', 'Todos nuestros artículos están elaborados en talleres y fábricas de proximidad.'),
   },
   {
     id: 'solidaridad',
     es: 'Solidaridad',
-    en: 'Solidarity',
+    en: t('Solidarity', ''),
     icon: 'brand/icon-solidaridad.png',
-    alt: 'Line icon of two hands',
-    note: 'Much of the collection is made in social-inclusion workshops.',
+    alt: t('Line icon of two hands', 'Icono de línea de dos manos'),
+    note: t('Much of the collection is made in social-inclusion workshops.', 'Gran parte de nuestra colección está elaborada en talleres de inserción social.'),
   },
 ]
 
@@ -289,13 +302,13 @@ export interface Framed {
   file: string
   w: number
   h: number
-  /** short English title under the frame */
+  /** short title under the frame (mine) */
   title: string
   /** the Spanish original visible in the picture, when there is one */
   es?: string
-  /** its English translation (not for place names or collection names) */
+  /** its English translation (not for place names or collection names); undefined on the Spanish page */
   tr?: string
-  /** one line for the lightbox */
+  /** one line for the lightbox (mine) */
   note: string
   alt: string
   frame: 'black' | 'white' | 'sage'
@@ -309,11 +322,11 @@ export const FRAMED: Framed[] = [
     file: 'home-desktop-hero@2x.webp',
     w: 2880,
     h: 1800,
-    title: 'Home, first screen',
+    title: t('Home, first screen', 'Inicio, primera pantalla'),
     es: 'tienda de ropa de mujer sostenible',
-    tr: 'sustainable women’s clothing shop',
-    note: 'A campaign film behind a centred headline and an outlined button, with the motto painted on the wall.',
-    alt: 'The Somia home page, first screen: two women leaning on a concrete and a sage wall, the headline "tienda de ropa de mujer sostenible", an outlined button and the motto "visto como pienso" lettered in chalk.',
+    tr: IS_ES ? undefined : 'sustainable women’s clothing shop',
+    note: t('A campaign film behind a centred headline and an outlined button, with the motto painted on the wall.', 'Un vídeo de campaña detrás de un titular centrado y un botón con contorno, con el lema pintado en la pared.'),
+    alt: t('The Somia home page, first screen: two women leaning on a concrete and a sage wall, the headline "tienda de ropa de mujer sostenible", an outlined button and the motto "visto como pienso" lettered in chalk.', 'La página de inicio de Somia, primera pantalla: dos mujeres apoyadas en una pared de hormigón y otra color salvia, el titular "tienda de ropa de mujer sostenible", un botón con contorno y el lema "visto como pienso" rotulado con tiza.'),
     frame: 'black',
     crop: { x: 0, y: 0, w: 1, h: 1, ratio: 1.6 },
   },
@@ -322,9 +335,9 @@ export const FRAMED: Framed[] = [
     file: 'product-desktop-hero@2x.webp',
     w: 2880,
     h: 1800,
-    title: 'Product page',
-    note: 'A two-column photo gallery on the left; title, size and colour pickers and a black button on the right.',
-    alt: 'A Somia product page: a two-column gallery of photographs on the left, and on the right the title, a grey bar over the price, size and colour pickers and a black add-to-basket button.',
+    title: t('Product page', 'Producto'),
+    note: t('A two-column photo gallery on the left; title, size and colour pickers and a black button on the right.', 'Una galería de fotos a dos columnas a la izquierda; título, selectores de talla y color y un botón negro a la derecha.'),
+    alt: t('A Somia product page: a two-column gallery of photographs on the left, and on the right the title, a grey bar over the price, size and colour pickers and a black add-to-basket button.', 'Una página de producto de Somia: a la izquierda, una galería de fotografías a dos columnas; a la derecha, el título, una barra gris sobre el precio, los selectores de talla y color y un botón negro de añadir a la cesta.'),
     frame: 'white',
     crop: { x: 0.598, y: 0.17, w: 0.3735, h: 0.83, ratio: 0.72 },
   },
@@ -333,11 +346,11 @@ export const FRAMED: Framed[] = [
     file: 'menu-mujer-desktop.webp',
     w: 1440,
     h: 900,
-    title: 'Mega menu',
+    title: t('Mega menu', 'Megamenú'),
     es: 'Mujer',
-    tr: 'Women',
-    note: 'Hover the navigation and a white panel opens with the sub-categories and two campaign photographs.',
-    alt: 'The Mujer mega menu open over the home hero: a white panel with a list of sub-categories and two campaign photographs.',
+    tr: IS_ES ? undefined : 'Women',
+    note: t('Hover the navigation and a white panel opens with the sub-categories and two campaign photographs.', 'Pasa el ratón por la navegación y se abre un panel blanco con las subcategorías y dos fotos de campaña.'),
+    alt: t('The Mujer mega menu open over the home hero: a white panel with a list of sub-categories and two campaign photographs.', 'El megamenú Mujer abierto sobre la cabecera de inicio: un panel blanco con una lista de subcategorías y dos fotografías de campaña.'),
     frame: 'sage',
     crop: { x: 0.15, y: 0.12, w: 0.55, h: 0.6, ratio: 1.5 },
   },
@@ -346,10 +359,10 @@ export const FRAMED: Framed[] = [
     file: 'collection-vincles-desktop-hero@2x.webp',
     w: 2880,
     h: 1800,
-    title: 'Collection page',
+    title: t('Collection page', 'Colección'),
     es: 'Vincles',
-    note: 'Breadcrumb, a serif title, a filter bar and a four-column grid with NEW badges and colour dots.',
-    alt: 'The Vincles collection page: breadcrumb, a serif title, a filter bar and the start of a four-column product grid with NEW badges.',
+    note: t('Breadcrumb, a serif title, a filter bar and a four-column grid with NEW badges and colour dots.', 'Migas de pan, un título en serif, una barra de filtros y una parrilla de cuatro columnas con etiquetas NEW y puntos de color.'),
+    alt: t('The Vincles collection page: breadcrumb, a serif title, a filter bar and the start of a four-column product grid with NEW badges.', 'La página de la colección Vincles: migas de pan, un título en serif, una barra de filtros y el arranque de una parrilla de productos de cuatro columnas con etiquetas NEW.'),
     frame: 'black',
     crop: { x: 0.02, y: 0.42, w: 0.56, h: 0.58, ratio: 1.5 },
   },
@@ -358,11 +371,11 @@ export const FRAMED: Framed[] = [
     file: 'materials-desktop-02.webp',
     w: 1440,
     h: 900,
-    title: 'Materials',
+    title: t('Materials', 'Materiales'),
     es: 'Algodón 100%',
-    tr: '100% cotton',
-    note: 'A scroll story: a round fabric swatch and a single line about each of ten materials.',
-    alt: 'The Materiales page: a round photograph of a twisted brown fabric on white, next to the title "Algodón 100%" and a short description.',
+    tr: IS_ES ? undefined : '100% cotton',
+    note: t('A scroll story: a round fabric swatch and a single line about each of ten materials.', 'Una historia que avanza con el scroll: una muestra redonda de tejido y una sola línea sobre cada uno de los diez materiales.'),
+    alt: t('The Materiales page: a round photograph of a twisted brown fabric on white, next to the title "Algodón 100%" and a short description.', 'La página Materiales: una fotografía redonda de un tejido marrón retorcido sobre blanco, junto al título "Algodón 100%" y una descripción breve.'),
     frame: 'white',
     crop: { x: 0.1, y: 0.1, w: 0.74, h: 0.789, ratio: 1.5 },
   },
@@ -371,10 +384,10 @@ export const FRAMED: Framed[] = [
     file: 'editorial-cap-de-creus-desktop-hero@2x.webp',
     w: 2880,
     h: 1800,
-    title: 'Editorial lookbook',
+    title: t('Editorial lookbook', 'Lookbook editorial'),
     es: 'Cap de Creus 2026',
-    note: 'A full-bleed photograph on the Catalan coast with a small white title card.',
-    alt: 'The Cap de Creus 2026 editorial: a woman in a cream suit sitting by the sea under a blue sky, with a small white title card.',
+    note: t('A full-bleed photograph on the Catalan coast with a small white title card.', 'Una fotografía a sangre en la costa catalana con una pequeña tarjeta blanca de título.'),
+    alt: t('The Cap de Creus 2026 editorial: a woman in a cream suit sitting by the sea under a blue sky, with a small white title card.', 'El editorial Cap de Creus 2026: una mujer con un traje color crema sentada junto al mar bajo un cielo azul, con una pequeña tarjeta blanca de título.'),
     frame: 'black',
     crop: { x: 0, y: 0.04, w: 1, h: 0.92, ratio: 1.6 },
   },
@@ -383,11 +396,11 @@ export const FRAMED: Framed[] = [
     file: 'home-desktop-05.webp',
     w: 1440,
     h: 900,
-    title: 'Story scene',
+    title: t('Story scene', 'Escena de la historia'),
     es: 'ropa sostenible y ecológica para vivir con estilo y consciencia',
-    tr: 'sustainable, ecological clothes to live with style and awareness',
-    note: 'A sticky scroll story: workshop photographs collaged next to the text, with the ring stamp on top.',
-    alt: 'A scene of the home page story: the headline "ropa sostenible y ecológica para vivir con estilo y consciencia", a black button and a collage of workshop photographs with the ring stamp.',
+    tr: IS_ES ? undefined : 'sustainable, ecological clothes to live with style and awareness',
+    note: t('A sticky scroll story: workshop photographs collaged next to the text, with the ring stamp on top.', 'Una historia fija que avanza con el scroll: fotos del taller en collage junto al texto, con el sello circular encima.'),
+    alt: t('A scene of the home page story: the headline "ropa sostenible y ecológica para vivir con estilo y consciencia", a black button and a collage of workshop photographs with the ring stamp.', 'Una escena de la historia de la página de inicio: el titular "ropa sostenible y ecológica para vivir con estilo y consciencia", un botón negro y un collage de fotografías del taller con el sello circular.'),
     frame: 'sage',
     crop: { x: 0.5, y: 0.05, w: 0.38, h: 0.895, ratio: 0.68 },
   },
@@ -396,11 +409,11 @@ export const FRAMED: Framed[] = [
     file: 'cart-desktop-01.webp',
     w: 1440,
     h: 900,
-    title: 'The empty basket',
+    title: t('The empty basket', 'La cesta vacía'),
     es: 'Tu compra apoya la inserción laboral de mujeres en Barcelona.',
-    tr: 'Your purchase supports the job placement of women in Barcelona.',
-    note: 'The basket drawer slides over the page: an empty basket, a few short reassurances and the motto at the bottom.',
-    alt: 'The empty basket drawer sliding over a dimmed page, with a line of trust messages and a green line about supporting the job placement of women in Barcelona.',
+    tr: IS_ES ? undefined : 'Your purchase supports the job placement of women in Barcelona.',
+    note: t('The basket drawer slides over the page: an empty basket, a few short reassurances and the motto at the bottom.', 'El cajón de la cesta se desliza sobre la página: una cesta vacía, unas pocas frases de confianza y el lema al final.'),
+    alt: t('The empty basket drawer sliding over a dimmed page, with a line of trust messages and a green line about supporting the job placement of women in Barcelona.', 'El cajón de la cesta vacía deslizándose sobre una página oscurecida, con una línea de mensajes de confianza y una línea en verde sobre el apoyo a la inserción laboral de mujeres en Barcelona.'),
     frame: 'white',
     crop: { x: 0.73, y: 0.02, w: 0.27, h: 0.635, ratio: 0.68 },
   },

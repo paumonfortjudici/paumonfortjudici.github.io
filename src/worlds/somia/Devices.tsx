@@ -4,6 +4,7 @@
 // each slice reserves its exact aspect ratio first, so nothing shifts and nothing is fetched that nobody will see.
 
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { t } from '../../lib/lang'
 import { cap, type Variant } from './data'
 import type { Tour } from './tour'
 
@@ -130,7 +131,7 @@ function Screen({ id, variant, tour, label, shown }: ScreenProps) {
       data-device={id}
       tabIndex={0}
       role="group"
-      aria-roledescription="scrolling preview"
+      aria-roledescription={t('scrolling preview', 'vista previa desplazable')}
       aria-label={label}
       data-cursor="Drag"
       onPointerDown={onPointerDown}
@@ -191,7 +192,7 @@ export function Laptop({ tour, variant, shown, label }: DeviceProps) {
         <div className="w-somia-base" aria-hidden="true" />
       </div>
       <p className="w-somia-tent">
-        <span>Desktop</span> 1440&nbsp;px
+        <span>{t('Desktop', 'Escritorio')}</span> 1440&nbsp;px
       </p>
     </div>
   )
@@ -207,7 +208,7 @@ export function Phone({ tour, variant, shown, label }: DeviceProps) {
         </div>
       </div>
       <p className="w-somia-tent">
-        <span>Phone</span> 390&nbsp;px
+        <span>{t('Phone', 'Móvil')}</span> 390&nbsp;px
       </p>
     </div>
   )

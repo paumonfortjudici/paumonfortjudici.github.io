@@ -4,15 +4,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { Scribble } from '../../components/primitives'
 import { copyToClipboard } from '../../lib/hooks'
+import { IS_ES, t } from '../../lib/lang'
 import { PLATES, SWATCHES, contrast, type Swatch } from './data'
 import { Plate } from './Plate'
 import { notify } from './notify'
 import './colour.css'
 
 function verdict(ratio: number): { key: 'ok' | 'large' | 'no'; label: string } {
-  if (ratio >= 4.5) return { key: 'ok', label: 'Any size' }
-  if (ratio >= 3) return { key: 'large', label: 'Large type only' }
-  return { key: 'no', label: 'Avoid' }
+  if (ratio >= 4.5) return { key: 'ok', label: t('Any size', 'Cualquier tamaño') }
+  if (ratio >= 3) return { key: 'large', label: t('Large type only', 'Solo texto grande') }
+  return { key: 'no', label: t('Avoid', 'Evitar') }
 }
 
 /** The specimen "Aa" is large type, so it must reach 3:1 itself. A pairing the manual forbids (ratio under 3) is still printed with its real
@@ -42,23 +43,29 @@ export default function Colour() {
     window.clearTimeout(timer.current)
     if (ok) {
       setCopied(swatch.id)
-      notify(`${swatch.name} ${swatch.hex}`, { swatch: swatch.hex, label: 'Copied' })
+      notify(`${swatch.name} ${swatch.hex}`, { swatch: swatch.hex, label: t('Copied', 'Copiado') })
       timer.current = window.setTimeout(() => setCopied(null), 1800)
     } else {
-      notify(`${swatch.name} is ${swatch.hex}`)
+      notify(t(`${swatch.name} is ${swatch.hex}`, `${swatch.name} es ${swatch.hex}`))
     }
   }
 
   return (
     <Plate
       info={PLATES[2]}
-      caption="“The colours of the Vallès in June”: poppies among the wheat, holm oaks, paper and ink. The bar shows how much of each goes on a page; click a chip for its numbers and its contrast."
+      caption={t(
+        '“The colours of the Vallès in June”: poppies among the wheat, holm oaks, paper and ink. The bar shows how much of each goes on a page; click a chip for its numbers and its contrast.',
+        '“Los colores del Vallès en junio”: amapolas entre el trigo, encinas, papel y tinta. La barra enseña cuánto de cada uno va en una página; haz clic en una muestra para ver sus números y su contraste.',
+      )}
     >
       <div className="w-plana-frame w-plana-colour">
         <div
           className="w-plana-bar"
           role="img"
-          aria-label={`Proportion of use: ${SWATCHES.map((s) => `${s.name} ${s.share} percent`).join(', ')}`}
+          aria-label={t(
+            `Proportion of use: ${SWATCHES.map((s) => `${s.name} ${s.share} percent`).join(', ')}`,
+            `Proporción de uso: ${SWATCHES.map((s) => `${s.name} ${s.share} por ciento`).join(', ')}`,
+          )}
         >
           {SWATCHES.map((s) => (
             <div key={s.id} className="w-plana-bar__seg" data-id={s.id} data-on={s.id === selected ? 'true' : 'false'} style={{ flexGrow: s.share }} aria-hidden="true">
@@ -69,7 +76,7 @@ export default function Colour() {
         </div>
 
         <div className="w-plana-colour__lower">
-          <ul className="w-plana-chips" aria-label="Palette: click a chip to copy its hex">
+          <ul className="w-plana-chips" aria-label={t('Palette: click a chip to copy its hex', 'Paleta: haz clic en una muestra para copiar su hex')}>
             {SWATCHES.map((s) => (
               <li key={s.id}>
                 <button
@@ -77,19 +84,19 @@ export default function Colour() {
                   className="w-plana-chip"
                   data-id={s.id}
                   aria-pressed={s.id === selected}
-                  aria-label={`${s.name}, ${s.hex}. Copy the hex.`}
+                  aria-label={t(`${s.name}, ${s.hex}. Copy the hex.`, `${s.name}, ${s.hex}. Copiar el hex.`)}
                   data-cursor="Copy"
                   onClick={() => void pick(s)}
                 >
                   <span className="w-plana-chip__tile" aria-hidden="true" />
                   <span className="w-plana-chip__body">
                     <span className="w-plana-chip__name">{s.name}</span>
-                    <span className="w-plana-chip__local">{s.local}</span>
+                    {s.local && <span className="w-plana-chip__local">{s.local}</span>}
                     <span className="w-plana-chip__hex">{s.hex}</span>
                     <span className="w-plana-chip__val">RGB {s.rgb}</span>
                     <span className="w-plana-chip__val">CMYK {s.cmyk}</span>
                     <span className="w-plana-chip__copy" aria-hidden="true">
-                      {copied === s.id ? 'Copied' : 'Copy hex'}
+                      {copied === s.id ? t('Copied', 'Copiado') : t('Copy hex', 'Copiar hex')}
                     </span>
                   </span>
                 </button>
@@ -100,11 +107,11 @@ export default function Colour() {
           <div className="w-plana-pairs" aria-live="polite">
             <div className="w-plana-pairs__head">
               <p className="w-plana-pairs__title">
-                <span className="w-plana-pairs__lead">{current.name}</span> as a text colour
+                <span className="w-plana-pairs__lead">{current.name}</span> {t('as a text colour', 'como color de texto')}
               </p>
               <p className="w-plana-pairs__role">{current.role}</p>
               <p className="w-plana-pairs__note" aria-hidden="true">
-                <span>no corporate blue. on purpose.</span>
+                <span>{t('no corporate blue. on purpose.', 'sin azul corporativo. a propósito.')}</span>
                 <Scribble kind="underline" w="8.5rem" color="var(--poppy)" seed="plana-blue" draw={600} />
               </p>
             </div>
@@ -118,9 +125,9 @@ export default function Colour() {
                       Aa
                     </span>
                     <span className="w-plana-pair__line">
-                      <span className="w-plana-pair__ratio">{ratio.toFixed(1)} : 1</span>
+                      <span className="w-plana-pair__ratio">{IS_ES ? ratio.toFixed(1).replace('.', ',') : ratio.toFixed(1)} : 1</span>
                       <span className="w-plana-pair__verdict">
-                        on {bg.name}: {v.label}
+                        {t('on', 'sobre')} {bg.name}: {v.label}
                       </span>
                     </span>
                   </li>

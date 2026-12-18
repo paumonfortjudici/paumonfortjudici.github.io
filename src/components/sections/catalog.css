@@ -1149,6 +1149,11 @@ html.js .pm-cat-stack[data-in] .pm-cat-item { transition-delay: calc(var(--i, 0)
   /* the filter tabs take the compact size so all four share one row */
   .pm-cat-shelf { padding-inline: 0; }
   .pm-cat-shelf .pm-tabbtn.pm-cat-shelf__tab { padding: 0 12px; letter-spacing: 0.05em; }
+  /* Spanish labels are longer (TRABAJO PUBLICADO, PRIMEROS PASOS): a little less air keeps them on one row here and on two rows on a phone, as in English */
+  html[lang='es'] .pm-cat-shelf .pm-tabbtn.pm-cat-shelf__tab { padding: 0 8px; letter-spacing: 0.01em; }
+}
+@media (max-width: 380px) {
+  html[lang='es'] .pm-cat-shelf .pm-tabbtn.pm-cat-shelf__tab { padding: 0 4px; letter-spacing: 0; }
 }
 /* a wide screen (1600 and up): the print grows and the blurb takes more of the row, so the open band has no hole beside its text */
 @media (min-width: 1600px) {
@@ -1216,6 +1221,12 @@ html.js .pm-cat-stack[data-in] .pm-cat-item { transition-delay: calc(var(--i, 0)
   /* the tape on the index card hangs over the sheet, not over the edge of the screen; the TRY label stands clear of it */
   .pm-cat-card > .pm-tape { margin: 0.5rem 0 0 0.9rem; }
   .pm-cat-card__try-k { margin-left: 3.4rem; }
+  /* Spanish: PRUEBA is longer than TRY; tighter gaps keep the three examples on one line at 390px, as in English */
+  html[lang='es'] .pm-cat-card__try-k { margin-right: 0.4rem; }
+  html[lang='es'] .pm-cat-card__try-w > [aria-hidden] { margin-right: 0.3rem; }
+  /* the strip of a folder that does not match: TRABAJO PUBLICADO is longer than PUBLISHED WORK, so it is set tighter and the title keeps its room */
+  html[lang='es'] .pm-cat-small__in { gap: 0.6rem; }
+  html[lang='es'] .pm-cat-small__g { letter-spacing: 0.02em; }
   /* the count of files stands above the word's last letter instead of beside it (there is no room beside it) */
   .pm-cat-sup { left: auto; right: 0; top: -1.45rem; transform: rotate(6deg); }
 }

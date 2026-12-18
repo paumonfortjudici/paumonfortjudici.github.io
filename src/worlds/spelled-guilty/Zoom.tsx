@@ -23,8 +23,8 @@ export interface ZoomPage {
 /** every page of the sample, in reading order: front cover, the 16 pages, back cover */
 export const ZOOM_PAGES: ZoomPage[] = [
   { src: asset(`${BASE}/${COVER.front.file}`), alt: SG.poster.frontAlt, w: COVER.front.w, h: COVER.front.h, caption: SG.reader.covers.front },
-  ...FLIP_PAGES.map((p) => ({ src: asset(`${BASE}/${p.file}`), alt: p.alt, w: p.w, h: p.h, caption: `Page ${p.n} of 214 · ${p.label}` })),
-  { src: asset(`${BASE}/${COVER.back.file}`), alt: 'Back cover of Spelled Guilty.', w: COVER.back.w, h: COVER.back.h, caption: SG.reader.covers.back },
+  ...FLIP_PAGES.map((p) => ({ src: asset(`${BASE}/${p.file}`), alt: p.alt, w: p.w, h: p.h, caption: SG.reader.zoomCaption(p.n, p.label) })),
+  { src: asset(`${BASE}/${COVER.back.file}`), alt: SG.poster.backAlt, w: COVER.back.w, h: COVER.back.h, caption: SG.reader.covers.back },
 ]
 
 /** the spread of the book that holds page index i of ZOOM_PAGES */

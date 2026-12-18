@@ -2,6 +2,7 @@
 // Pure TypeScript, no React: React renders the stickers once and hands their wrapper elements to the board, which writes
 // transforms directly (nothing re-renders while a sticker moves). One requestAnimationFrame loop runs only while something
 // moves (a held sticker, a glide, a tween, a settling spring, the tilting lid, falling stickers) and stops when all is quiet.
+import { t } from '../../lib/lang'
 import { ARRANGE, CANVAS_RATIO, CANVAS_W, INITIAL_LID, SLOTS, SLOT_UNIT, stickerInfo, type LidPose } from './data'
 import { CORNERS, DEG, clamp, extentsOf, foldFor, rotateAbout, wrap180 } from './math'
 import { GravityWorld, loadMatter, type MatterLib, type PhysInput } from './physics'
@@ -1034,7 +1035,7 @@ export class Board {
     L.corner = lx < 0 ? (ly < 0 ? 0 : 3) : ly < 0 ? 1 : 2
     L.curlT = this.still ? 0 : 1
     this.setUi({ selected: null, held: L.n })
-    this.say(`Picked up ${stickerInfo(L.n).caption}.`)
+    this.say(t(`Picked up ${stickerInfo(L.n).caption}.`, `Has cogido “${stickerInfo(L.n).caption}”.`))
   }
 
   private clicked(n: number, e: PointerEvent): void {
@@ -1131,8 +1132,8 @@ export class Board {
     this.clampToLid(L)
     this.syncOnLid()
     this.tweenToRest(L, { slap: true })
-    if (cameFrom !== 'lid') this.say(`Stuck ${stickerInfo(L.n).caption} on the lid.`)
-    else this.say(`Stuck ${stickerInfo(L.n).caption} down.`)
+    if (cameFrom !== 'lid') this.say(t(`Stuck ${stickerInfo(L.n).caption} on the lid.`, `“${stickerInfo(L.n).caption}”, pegada en la tapa.`))
+    else this.say(t(`Stuck ${stickerInfo(L.n).caption} down.`, `“${stickerInfo(L.n).caption}”, pegada.`))
   }
 
   private dropOnSheet(L: Live): void {
@@ -1141,7 +1142,7 @@ export class Board {
     L.sc = 1
     this.syncOnLid()
     this.tweenToRest(L, { slap: true, stiff: 260, damp: 21 })
-    this.say(`${stickerInfo(L.n).caption} is back on the sheet.`)
+    this.say(t(`${stickerInfo(L.n).caption} is back on the sheet.`, `“${stickerInfo(L.n).caption}” ha vuelto a la hoja.`))
   }
 
   private goBack(L: Live, o: Origin): void {
@@ -1153,7 +1154,7 @@ export class Board {
     L.curlT = 0
     this.syncOnLid()
     this.tweenToRest(L, { slap: true })
-    this.say(`Put ${stickerInfo(L.n).caption} back.`)
+    this.say(t(`Put ${stickerInfo(L.n).caption} back.`, `“${stickerInfo(L.n).caption}”, devuelta a su sitio.`))
   }
 
   // ------------------------------------------------------------------------------------------------- glide
@@ -1364,13 +1365,13 @@ export class Board {
       case 'B':
         stop()
         if (L.place === 'lid') this.toSheet(n)
-        else this.say(`${stickerInfo(n).caption} is already on the sheet.`)
+        else this.say(t(`${stickerInfo(n).caption} is already on the sheet.`, `“${stickerInfo(n).caption}” ya está en la hoja.`))
         return
       case 'l':
       case 'L':
         stop()
         if (L.place === 'sheet') this.toLid(n)
-        else this.say(`${stickerInfo(n).caption} is already on the lid.`)
+        else this.say(t(`${stickerInfo(n).caption} is already on the lid.`, `“${stickerInfo(n).caption}” ya está en la tapa.`))
         return
       default:
     }
@@ -1378,7 +1379,7 @@ export class Board {
 
   private pickUp(L: Live): void {
     if (this.gravity || this.ui.busy) {
-      this.say('Switch gravity off to pick stickers up.')
+      this.say(t('Switch gravity off to pick stickers up.', 'Apaga la gravedad para coger las pegatinas.'))
       return
     }
     if (L.mode !== 'rest') this.finishNow(L)
@@ -1395,7 +1396,12 @@ export class Board {
     L.tilt = 0
     L.tiltV = 0
     this.setUi({ held: L.n, selected: L.n })
-    this.say(`Picked up ${stickerInfo(L.n).caption}. Arrow keys move it, Shift moves further, Space sticks it down, R rotates, Escape puts it back.`)
+    this.say(
+      t(
+        `Picked up ${stickerInfo(L.n).caption}. Arrow keys move it, Shift moves further, Space sticks it down, R rotates, Escape puts it back.`,
+        `Has cogido “${stickerInfo(L.n).caption}”. Las flechas la mueven, Mayúsculas la mueve más lejos, Espacio la pega, R la gira y Escape la devuelve.`,
+      ),
+    )
     this.wake()
   }
 
@@ -1481,7 +1487,7 @@ export class Board {
     const L = this.lives[n - 1]
     if (this.gravity) return
     if (L.place === 'sheet' && L.mode !== 'held') {
-      this.say('Stick it on the lid first, then rotate it.')
+      this.say(t('Stick it on the lid first, then rotate it.', 'Pégala primero en la tapa y luego gírala.'))
       return
     }
     if (L.mode === 'held') {
@@ -1494,14 +1500,14 @@ export class Board {
     this.clampToLid(L)
     if (L.z < this.zTop) L.z = ++this.zTop
     this.tweenToRest(L, { stiff: 210, damp: 14 })
-    this.say(`Rotated ${stickerInfo(n).caption}.`)
+    this.say(t(`Rotated ${stickerInfo(n).caption}.`, `“${stickerInfo(n).caption}”, girada.`))
   }
 
   scaleBy(n: number, factor: number): void {
     const L = this.lives[n - 1]
     if (this.gravity) return
     if (L.place === 'sheet' && L.mode !== 'held') {
-      this.say('Stick it on the lid first, then resize it.')
+      this.say(t('Stick it on the lid first, then resize it.', 'Pégala primero en la tapa y luego cámbiale el tamaño.'))
       return
     }
     const next = clamp(L.sc * factor, MIN_SC, MAX_SC)
@@ -1547,7 +1553,7 @@ export class Board {
     this.clampToLid(L)
     this.syncOnLid()
     this.tweenToRest(L, { flight: true, stiff: 150, damp: 19 })
-    this.say(`Peeled ${stickerInfo(n).caption} onto the lid.`)
+    this.say(t(`Peeled ${stickerInfo(n).caption} onto the lid.`, `“${stickerInfo(n).caption}”, despegada y en la tapa.`))
   }
 
   toSheet(n: number): void {
@@ -1560,7 +1566,7 @@ export class Board {
     L.sc = 1
     this.syncOnLid()
     this.tweenToRest(L, { flight: true, stiff: 170, damp: 20 })
-    this.say(`${stickerInfo(n).caption} is back on the sheet.`)
+    this.say(t(`${stickerInfo(n).caption} is back on the sheet.`, `“${stickerInfo(n).caption}” ha vuelto a la hoja.`))
   }
 
   /**
@@ -1617,7 +1623,7 @@ export class Board {
       this.tweenToRest(L, { flight: true, stiff: 120, damp: 17, delay: i * 0.07 })
     })
     this.syncOnLid()
-    this.say(`Peeled all ${rest.length} stickers onto the lid.`)
+    this.say(t(`Peeled all ${rest.length} stickers onto the lid.`, `Las ${rest.length} pegatinas, despegadas y en la tapa.`))
   }
 
   /** "Reset": everything flies back into its ghost on the sheet */
@@ -1634,7 +1640,7 @@ export class Board {
       this.tweenToRest(L, { flight: true, stiff: 130, damp: 18, delay: i * 0.05 })
     })
     this.syncOnLid()
-    this.say('Everything is back on the sheet.')
+    this.say(t('Everything is back on the sheet.', 'Todo ha vuelto a la hoja.'))
   }
 
   /** "Arrange": all nine on the lid in a composition with a rhythm of tilts */
@@ -1657,7 +1663,7 @@ export class Board {
     })
     this.zTop = 60
     this.syncOnLid()
-    this.say('Arranged all nine on the lid.')
+    this.say(t('Arranged all nine on the lid.', 'Las nueve, ordenadas en la tapa.'))
   }
 
   // ------------------------------------------------------------------------------------------------- gravity
@@ -1673,7 +1679,7 @@ export class Board {
         M = await loadMatter()
       } catch {
         this.setUi({ busy: false })
-        this.say('Gravity could not load. Try again.')
+        this.say(t('Gravity could not load. Try again.', 'No se ha podido cargar la gravedad. Inténtalo de nuevo.'))
         return
       }
       if (!this.mounted) return
@@ -1683,7 +1689,7 @@ export class Board {
       this.tiltT = this.still ? 0 : TILT_GRAVITY
       this.buildWorld(M)
       this.setUi({ gravity: true })
-      this.say('Gravity on. The lid tips and the stickers slide.')
+      this.say(t('Gravity on. The lid tips and the stickers slide.', 'Gravedad encendida. La tapa se inclina y las pegatinas resbalan.'))
       if (this.still && this.world) {
         this.world.settle()
         this.pullWorld()
@@ -1699,7 +1705,7 @@ export class Board {
       for (const L of this.lives) if (L.mode === 'phys') L.mode = 'rest'
       this.tiltT = 0
       this.setUi({ gravity: false })
-      this.say('Gravity off. You can pick the stickers up again.')
+      this.say(t('Gravity off. You can pick the stickers up again.', 'Gravedad apagada. Ya puedes volver a coger las pegatinas.'))
       this.wake()
       this.renderAll()
     }

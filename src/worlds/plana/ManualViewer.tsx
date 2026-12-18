@@ -5,6 +5,7 @@ import { useEffect, useRef, type KeyboardEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { TabButton } from '../../components/primitives'
 import { useKey } from '../../lib/hooks'
+import { t } from '../../lib/lang'
 import { useWorldEscape } from '../WorldContext'
 import { MANUAL, plana } from './data'
 
@@ -67,14 +68,14 @@ export function ManualViewer({ index, onIndex, onClose, container }: ViewerProps
   }
 
   return createPortal(
-    <div ref={root} className="w-plana-viewer" role="dialog" aria-modal="true" aria-label="Brand manual viewer" onKeyDown={trap}>
+    <div ref={root} className="w-plana-viewer" role="dialog" aria-modal="true" aria-label={t('Brand manual viewer', 'Visor del manual de marca')} onKeyDown={trap}>
       <button type="button" className="w-plana-viewer__scrim" tabIndex={-1} aria-hidden="true" onClick={onClose} data-cursor="Close" />
       <div className="w-plana-viewer__panel">
         <header className="w-plana-viewer__head">
           <p className="w-plana-viewer__count" aria-live="polite">
             <span className="w-plana-viewer__n">{String(page.n).padStart(2, '0')}</span>
             <span>
-              of {COUNT} · {page.title}
+              {t('of', 'de')} {COUNT} · {page.title}
             </span>
           </p>
           <TabButton
@@ -88,7 +89,7 @@ export function ManualViewer({ index, onIndex, onClose, container }: ViewerProps
             onClick={onClose}
             cursor="Close"
           >
-            Close
+            {t('Close', 'Cerrar')}
           </TabButton>
         </header>
 
@@ -99,11 +100,11 @@ export function ManualViewer({ index, onIndex, onClose, container }: ViewerProps
             color="var(--wheat)"
             ink="var(--night)"
             icon="arrow-left"
-            aria-label="Previous page"
+            aria-label={t('Previous page', 'Página anterior')}
             aria-disabled={index === 0 || undefined}
             onClick={() => index > 0 && go(index - 1)}
           >
-            <span className="pm-sr">Previous page</span>
+            <span className="pm-sr">{t('Previous page', 'Página anterior')}</span>
           </TabButton>
 
           <figure className="w-plana-viewer__figure">
@@ -116,29 +117,39 @@ export function ManualViewer({ index, onIndex, onClose, container }: ViewerProps
             color="var(--wheat)"
             ink="var(--night)"
             icon="arrow-right"
-            aria-label="Next page"
+            aria-label={t('Next page', 'Página siguiente')}
             aria-disabled={index === COUNT - 1 || undefined}
             onClick={() => index < COUNT - 1 && go(index + 1)}
           >
-            <span className="pm-sr">Next page</span>
+            <span className="pm-sr">{t('Next page', 'Página siguiente')}</span>
           </TabButton>
         </div>
 
         <div className="w-plana-viewer__foot">
           <p className="w-plana-viewer__caption">
             {page.caption}
-            {page.sample && <strong> Sample mockup: the contact details and numbers on this page are placeholders.</strong>}
+            {page.sample && (
+              <strong>
+                {' '}
+                {t(
+                  'Sample mockup: the contact details and numbers on this page are placeholders.',
+                  'Mockup de muestra: los datos de contacto y las cifras de esta página son inventados.',
+                )}
+              </strong>
+            )}
           </p>
-          <p className="w-plana-viewer__lang">The page’s own text is Spanish or Catalan; the caption is mine.</p>
+          <p className="w-plana-viewer__lang">
+            {t('The page’s own text is Spanish or Catalan; the caption is mine.', 'El texto de la página es el del manual, en castellano o en catalán; el pie es mío.')}
+          </p>
         </div>
 
-        <ol className="w-plana-viewer__thumbs" aria-label="Pages">
+        <ol className="w-plana-viewer__thumbs" aria-label={t('Pages', 'Páginas')}>
           {MANUAL.map((p, i) => (
             <li key={p.n}>
               <button
                 type="button"
                 className="w-plana-viewer__thumb"
-                aria-label={`Page ${p.n}: ${p.title}`}
+                aria-label={t(`Page ${p.n}: ${p.title}`, `Página ${p.n}: ${p.title}`)}
                 aria-current={i === index ? 'page' : undefined}
                 style={{ background: p.bg }}
                 onClick={() => onIndex(i)}

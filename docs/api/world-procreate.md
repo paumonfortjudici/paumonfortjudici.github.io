@@ -57,6 +57,8 @@ Nothing in the copy is a claim: no dates, no briefs, no clients, no tools beyond
 | `cards.mjs`, `cards.py` | the card art: `thumb.webp` (720 x 900, a page on the cutting mat) and `peek.webp` (484 x 632, the closed book with a cream die-cut edge) |
 | `../folders/procreate.mjs` | the Works card's "inside of the folder" picture (`inside.webp`), built with the folder kit from two real pages of the book |
 
+Two languages: the Spanish book is a second set of pictures (`public/works/procreate/book-es/`, words from `procreate/book.es.json`); `pageSrc` picks the folder from the page language (see `docs/I18N.md`). Build it with `SKETCH_LANG=es` on both commands below (`export.py` writes to `book-es/`). The English `book/` is never touched by a Spanish build.
+
 Rebuild: `node art-src/sketchbook/render.mjs`, `python -I -X utf8 art-src/sketchbook/export.py`, then `node art-src/sketchbook/cards.mjs` and `python -I -X utf8 art-src/sketchbook/cards.py`, then `node art-src/folders/render.mjs procreate` and `python -I -X utf8 art-src/folders/export.py procreate`. To swap a drawing for its original, replace the file in `sources/` (same name), check its crop in `pages.mjs` and rebuild.
 
 ## Files

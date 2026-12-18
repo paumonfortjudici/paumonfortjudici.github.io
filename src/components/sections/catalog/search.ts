@@ -2,12 +2,15 @@
 //
 //  - The query is split into words; a folder matches when EVERY word is found in some field (substring, accent- and case-insensitive).
 //  - Fields: title, keywords, categories, kind, roles, tools, group, years, blurb. Rank: title > keywords / categories > the rest > blurb.
+//  - Two languages: the registry's own fields arrive in the page's language (src/lib/lang.ts). On the Spanish page the index also holds
+//    a few spelling variants (SEARCH_ES below); the English category ids stay searchable in both.
 //  - `hint` says why a folder matched when the reason is not visible on a closed band (keywords, roles, tools, categories, blurb).
 //  - `splitMarks(text, words)` cuts a visible string into plain and matched parts, so the UI can underline the matched words.
 //
 // The functions are pure: the Catalog component keeps the state (query, group) and calls `searchWorks` on every change.
 
-import { CATEGORY_LABEL, WORKS, type WorkMeta } from '@/lib/works'
+import { IS_ES } from '@/lib/lang'
+import { CATEGORY_LABEL, GROUP_LABEL, WORKS, type WorkMeta } from '@/lib/works'
 import { INSIDE } from './contents'
 import { CAT_UI, type GroupFilter } from './strings'
 
@@ -32,6 +35,22 @@ const WEIGHT: Record<FieldKey, number> = {
 
 /** what a closed band says when the match is in a field its face does not show */
 const FOUND: Partial<Record<FieldKey, string>> = CAT_UI.found
+
+/**
+ * A few more Spanish words a visitor might type (search only: never printed except as the "found in keywords" hint). The registry's own
+ * keywords already carry the main ones in both languages; these are spelling variants and plurals. Synonyms of what the folder shows,
+ * not claims: nothing here says more than the registry does.
+ */
+const SEARCH_ES: Readonly<Record<string, readonly string[]>> = {
+  contract: ['interiores'],
+  plana: ['logotipo'],
+  'spelled-guilty': ['crimen', 'puzle', 'autoedición'],
+  'space-monkey': ['póster', 'sala de escape'],
+  somia: ['bolso'],
+  'concept-brand': ['mascotas', 'carteles', 'póster'],
+  'concept-portfolio': ['portafolio'],
+  illustration: ['pegatina'],
+}
 
 const isLetterOrDigit = (ch: string | undefined): boolean => !!ch && /[\p{L}\p{N}]/u.test(ch)
 
@@ -73,11 +92,12 @@ const INDEX: Indexed[] = WORKS.map((work) => ({
   entries: [
     entry('title', work.title),
     ...work.keywords.map((k) => entry('keywords', k)),
+    ...(IS_ES ? (SEARCH_ES[work.slug] ?? []).map((k) => entry('keywords', k)) : []),
     ...work.categories.flatMap((c) => [entry('categories', CATEGORY_LABEL[c]), entry('categories', c)]),
     entry('kind', work.kind),
     ...work.roles.map((r) => entry('roles', r)),
     ...work.tools.map((t) => entry('tools', t)),
-    entry('group', work.group),
+    entry('group', GROUP_LABEL[work.group]),
     ...(INSIDE[work.slug] ?? []).map((line) => entry('inside', line)),
     ...(work.years ? [entry('years', work.years)] : []),
     entry('blurb', work.blurb),

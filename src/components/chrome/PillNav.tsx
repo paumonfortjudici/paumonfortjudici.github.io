@@ -11,6 +11,7 @@ import { useEffect, useRef, type MouseEvent } from 'react'
 import { MAST, NAV, NAV_COUNTER } from '../../lib/copy'
 import { useMotion } from '../../lib/motion'
 import { scrollToSection, type SectionId } from '../../lib/router'
+import LangSwitch from './LangSwitch'
 import { Asterisk } from './marks'
 import MotionToggle from './MotionToggle'
 import { focusSection, lockToSection, readAccents, scrollToTop, subscribeScroll, useActiveIndex } from './sectionState'
@@ -164,7 +165,10 @@ export function PillNav() {
             <i className="pm-nav__pin" ref={pinRef} />
           </span>
         </div>
-        <MotionToggle variant="rail" />
+        <div className="pm-nav__tools">
+          <LangSwitch variant="rail" />
+          <MotionToggle variant="rail" />
+        </div>
       </div>
     </nav>
   )

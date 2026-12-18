@@ -36,7 +36,7 @@ function Loupe() {
 export function FindTab({ onFind, size = 'lg', className }: { onFind: () => void; size?: 'md' | 'lg'; className?: string }) {
   return (
     <TabButton size={size} tone="ink" icon={<Loupe />} iconPosition="before" cursor="Flip" className={className} onClick={onFind}>
-      {FIND.label}
+      {size === 'md' ? FIND.labelShort : FIND.label}
     </TabButton>
   )
 }
@@ -129,16 +129,14 @@ function ByLinePrint({ byline }: { byline: BylineDef }) {
         <Scribble kind="arrow" dir="down" rotate={-8} w="2.2rem" ratio={1.4} seed="note-arrow-2" color="var(--c-pencil)" stroke={3} draw={800} className="w-contract-print-arrow" />
       </p>
       <div className="w-contract-print-crop" style={vars}>
-        <img src={asset(`/works/contract/${byline.file}`)} width={byline.w} height={byline.h} alt={`Credit line on page ${byline.page}, ending “Textos: Pau Monfort.”`} decoding="async" />
+        <img src={asset(`/works/contract/${byline.file}`)} width={byline.w} height={byline.h} alt={EVIDENCE.bylineAlt(byline.page)} decoding="async" />
         <span className="w-contract-print-ring" data-for="byline" style={{ left: `${ringLeft}%`, width: `${ringWidth}%` }}>
           <Scribble kind="circle" at="around" ratio={2.9} seed={`byline-${byline.page}`} color="var(--c-pencil)" stroke={3.4} draw={450} />
         </span>
       </div>
       <figcaption className="w-contract-print-cap">
-        <span>
-          Page {byline.page}, {FEATURE_SHORT[byline.page]}
-        </span>
-        <span className="w-contract-print-where">{byline.inBook ? 'In the book' : EVIDENCE.notInBook}</span>
+        <span>{EVIDENCE.bylineCap(byline.page, FEATURE_SHORT[byline.page])}</span>
+        <span className="w-contract-print-where">{byline.inBook ? EVIDENCE.inBookShort : EVIDENCE.notInBook}</span>
       </figcaption>
     </figure>
   )

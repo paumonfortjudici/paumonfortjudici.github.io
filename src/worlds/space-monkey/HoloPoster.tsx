@@ -12,6 +12,7 @@ import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, ty
 import { motion } from 'framer-motion'
 import { Scribble, TabButton } from '@/components/primitives'
 import { useMediaQuery } from '@/lib/hooks'
+import { t } from '@/lib/lang'
 import { spring } from '@/lib/motion'
 import { useWorld } from '../WorldContext'
 import { SLEEVE_PATCH, type PosterData } from './data'
@@ -22,7 +23,10 @@ import { useStill } from './useStill'
 const STEP = 1 / 3
 
 /** what a screen reader says for the Tilt slider: "Level", or how far to which side */
-const tiltText = (v: number) => (Math.abs(v) < 5 ? 'Level' : `${Math.abs(v)} percent ${v < 0 ? 'left' : 'right'}`)
+const tiltText = (v: number) =>
+  Math.abs(v) < 5
+    ? t('Level', 'Nivelado')
+    : t(`${Math.abs(v)} percent ${v < 0 ? 'left' : 'right'}`, `${Math.abs(v)} por ciento a la ${v < 0 ? 'izquierda' : 'derecha'}`)
 
 function FlipIcon() {
   return (
@@ -177,8 +181,8 @@ export function HoloPoster({ data, index }: { data: PosterData; index: number })
           className="w-space-monkey-stage"
           role="group"
           tabIndex={0}
-          aria-roledescription="holographic poster"
-          aria-label={`Poster ${num} of 02: ${data.title}, ${flipped ? 'dossier side' : 'front'}`}
+          aria-roledescription={t('holographic poster', 'cartel holográfico')}
+          aria-label={t(`Poster ${num} of 02: ${data.title}, ${flipped ? 'dossier side' : 'front'}`, `Cartel ${num} de 02: ${data.title}, ${flipped ? 'lado de la ficha' : 'anverso'}`)}
           aria-describedby={`${uid}-hint`}
           onKeyDown={onKeyDown}
           onClick={onStageClick}
@@ -192,10 +196,14 @@ export function HoloPoster({ data, index }: { data: PosterData; index: number })
                 icon={<FlipIcon />}
                 iconPosition="before"
                 aria-controls={cardId}
-                aria-label={flipped ? `Flip ${data.title} back to the poster` : `Flip ${data.title} over to its dossier side`}
+                aria-label={
+                  flipped
+                    ? t(`Flip ${data.title} back to the poster`, `Girar ${data.title} para volver al cartel`)
+                    : t(`Flip ${data.title} over to its dossier side`, `Girar ${data.title} para ver su ficha`)
+                }
                 onClick={toggle}
               >
-                Flip
+                {t('Flip', 'Girar')}
               </TabButton>
             </div>
 
@@ -245,11 +253,11 @@ export function HoloPoster({ data, index }: { data: PosterData; index: number })
           </div>
         </div>
         <span id={`${uid}-hint`} className="pm-sr">
-          Arrow keys tilt the poster, Home levels it, Enter turns it over.
+          {t('Arrow keys tilt the poster, Home levels it, Enter turns it over.', 'Las flechas inclinan el cartel, Inicio lo nivela, Intro le da la vuelta.')}
         </span>
         <div className="w-space-monkey-strip">
           <label className="w-space-monkey-tiltctl" onKeyDown={onGaugeKeyDown}>
-            <span className="w-space-monkey-tiltctl-text">Tilt</span>
+            <span className="w-space-monkey-tiltctl-text">{t('Tilt', 'Inclinar')}</span>
             <span className="w-space-monkey-tiltscale">
               <input
                 ref={sliderRef}
@@ -258,8 +266,8 @@ export function HoloPoster({ data, index }: { data: PosterData; index: number })
                 max={100}
                 step={5}
                 defaultValue={0}
-                aria-label={`Tilt the ${data.title} poster`}
-                aria-valuetext="Level"
+                aria-label={t(`Tilt the ${data.title} poster`, `Inclinar el cartel ${data.title}`)}
+                aria-valuetext={tiltText(0)}
                 data-cursor="Drag"
                 onChange={(event) => {
                   const value = Number(event.currentTarget.value)
@@ -270,7 +278,7 @@ export function HoloPoster({ data, index }: { data: PosterData; index: number })
             </span>
           </label>
           <span className="pm-sr" role="status" aria-live="polite">
-            {flipped ? `${data.title}: dossier side showing` : `${data.title}: poster showing`}
+            {flipped ? t(`${data.title}: dossier side showing`, `${data.title}: se ve la ficha`) : t(`${data.title}: poster showing`, `${data.title}: se ve el cartel`)}
           </span>
         </div>
       </motion.div>

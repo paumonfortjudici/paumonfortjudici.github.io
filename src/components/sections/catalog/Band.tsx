@@ -9,7 +9,8 @@ import { Fragment, memo, useRef, type CSSProperties, type MouseEvent, type React
 import { motion } from 'framer-motion'
 import { CATALOG, CONCEPT, CONCEPT_LINE, pad2 } from '@/lib/copy'
 import { folderLayoutId, openWork, workHref } from '@/lib/router'
-import { CATEGORY_LABEL, type WorkMeta } from '@/lib/works'
+import { t } from '@/lib/lang'
+import { CATEGORY_LABEL, GROUP_LABEL, type WorkMeta } from '@/lib/works'
 import { prefetchWorld } from '@/worlds/registry'
 import { ArrowIcon, Folder, Polaroid, SlateLabel, Stamp, TabButton } from '../../primitives'
 import { luminance, parseHex } from '../../primitives/util'
@@ -34,9 +35,14 @@ const LINES: Readonly<Record<string, readonly string[]>> = {
   contract: ['Proyecto', 'Contract'],
   'spelled-guilty': ['Spelled', 'Guilty'],
   'space-monkey': ['Space', 'Monkey'],
-  procreate: ['Procreate', 'Sketchbook'],
-  'concept-portfolio': ['A Portfolio', 'for a Client'],
-  illustration: ['Sticker', 'Sheet'],
+  procreate: t(['Procreate', 'Sketchbook'], ['Cuaderno', 'de Procreate']),
+  'concept-portfolio': t(['A Portfolio', 'for a Client'], ['Un portfolio', 'para una clienta']),
+  illustration: t(['Sticker', 'Sheet'], ['Hoja de', 'pegatinas']),
+}
+/** the authored break is only used while it still spells the registry's title (a retitled folder falls back to a free wrap) */
+const linesOf = (work: WorkMeta): readonly string[] | undefined => {
+  const lines = LINES[work.slug]
+  return lines && lines.join(' ') === work.title ? lines : undefined
 }
 
 /** cream ink = a dark field (pine, oxblood, ultraviolet): its slate and button flip to paper */
@@ -89,7 +95,7 @@ function TitleText({ work, words }: { work: WorkMeta; words: string[] }) {
       </Hl>
     )
   }
-  const stacked = LINES[work.slug]
+  const stacked = linesOf(work)
   if (stacked) {
     // one block per line, with a real space between them (the accessible name and copy / paste read "Proyecto Contract")
     return (
@@ -143,7 +149,7 @@ function BandImpl({ work, index, state, words, hint, mounted, plays, inlineThumb
   const panelId = `pm-cat-p-${work.slug}`
   const dark = isDarkField(work.ink)
   /** one short spoken name for the header button (the visible text is a glued run of spans: title, kind, years, group, search hint) */
-  const spokenYears = work.years ? work.years.replace(/\s*[–—-]\s*/, ' to ') : ''
+  const spokenYears = work.years ? work.years.replace(/\s*[–—-]\s*/, ` ${CAT_UI.yearsTo} `) : ''
   const headLabel =
     [work.title, work.kind, spokenYears].filter(Boolean).join(', ') +
     (thin ? `. ${CAT_UI.noMatch}` : '') +
@@ -221,7 +227,7 @@ function BandImpl({ work, index, state, words, hint, mounted, plays, inlineThumb
                           </span>
                         )}
                         <span>
-                          <Marked text={work.group} words={words} />
+                          <Marked text={GROUP_LABEL[work.group]} words={words} />
                         </span>
                       </span>
                       {hint && (
@@ -241,7 +247,7 @@ function BandImpl({ work, index, state, words, hint, mounted, plays, inlineThumb
               <span className="pm-cat-small" aria-hidden="true">
                 <span className="pm-cat-small__in">
                   <span className="pm-cat-small__t">{work.title}</span>
-                  <span className="pm-cat-small__g">{work.group}</span>
+                  <span className="pm-cat-small__g">{GROUP_LABEL[work.group]}</span>
                 </span>
               </span>
             </span>
@@ -265,7 +271,7 @@ function BandImpl({ work, index, state, words, hint, mounted, plays, inlineThumb
                       items={[
                         { label: CAT_UI.slate.role, value: lines(work.roles, words) },
                         { label: CAT_UI.slate.tools, value: lines(work.tools, words) },
-                        { label: CAT_UI.slate.group, value: <Marked text={work.group} words={words} /> },
+                        { label: CAT_UI.slate.group, value: <Marked text={GROUP_LABEL[work.group]} words={words} /> },
                       ]}
                     />
                     <Inside key={`in${plays}`} slug={work.slug} words={words} tape={tape} />

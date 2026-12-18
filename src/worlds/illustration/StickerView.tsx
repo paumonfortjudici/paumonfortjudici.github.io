@@ -2,6 +2,7 @@
 // its tape buttons. Everything that moves is written by the Board; React only renders this once per state change.
 import { memo, useCallback, type CSSProperties } from 'react'
 import { CrossIcon, TabButton } from '../../components/primitives'
+import { t } from '../../lib/lang'
 import type { Board, TagMode } from './board'
 import { CANVAS_H, CANVAS_W, art, stickerInfo, STICKERS } from './data'
 import { MinusIcon, PlusIcon, TurnIcon } from './icons'
@@ -25,7 +26,10 @@ function StickerViewImpl({ n, board, selected, tagMode, held, onLid, locked, onD
   const shape = SHAPES[n]
   const attach = useCallback((el: HTMLDivElement | null) => board.attach(n, el), [board, n])
   const style = { '--accent': info.hex } as CSSProperties
-  const label = `${info.caption}. Sticker ${n} of ${STICKERS.length}, ${onLid ? 'on the lid' : 'on the sheet'}.`
+  const label = t(
+    `${info.caption}. Sticker ${n} of ${STICKERS.length}, ${onLid ? 'on the lid' : 'on the sheet'}.`,
+    `${info.caption}. Pegatina ${n} de ${STICKERS.length}, ${onLid ? 'en la tapa' : 'en la hoja'}.`,
+  )
 
   return (
     <div ref={attach} className="w-illustration-stk" data-stk={n} data-locked={locked ? 'true' : undefined} style={style}>
@@ -105,25 +109,25 @@ function Caption({ n, held }: { n: number; held: boolean }) {
           {held ? (
             <>
               <span>
-                <kbd>Arrows</kbd> move
+                <kbd>{t('Arrows', 'Flechas')}</kbd> {t('move', 'mover')}
               </span>
               <span>
-                <kbd>Space</kbd> stick
+                <kbd>{t('Space', 'Espacio')}</kbd> {t('stick', 'pegar')}
               </span>
               <span>
-                <kbd>Esc</kbd> put back
+                <kbd>Esc</kbd> {t('put back', 'devolver')}
               </span>
             </>
           ) : (
             <>
               <span>
-                <kbd>Space</kbd> pick up
+                <kbd>{t('Space', 'Espacio')}</kbd> {t('pick up', 'coger')}
               </span>
               <span>
-                <kbd>R</kbd> turn
+                <kbd>R</kbd> {t('turn', 'girar')}
               </span>
               <span>
-                <kbd>D</kbd> details
+                <kbd>D</kbd> {t('details', 'detalles')}
               </span>
             </>
           )}
@@ -140,31 +144,31 @@ function Adorn({ n, board, onLid, onDetails }: { n: number; board: Board; onLid:
     <div className="w-illustration-adorn" data-adorn="">
       {onLid && (
         <>
-          <button type="button" className="w-illustration-tape w-illustration-tape--left" aria-label={`Rotate ${info.caption} to the left`} onClick={() => board.rotateBy(n, -20)}>
+          <button type="button" className="w-illustration-tape w-illustration-tape--left" aria-label={t(`Rotate ${info.caption} to the left`, `Girar “${info.caption}” a la izquierda`)} onClick={() => board.rotateBy(n, -20)}>
             <TurnIcon dir="left" />
           </button>
-          <button type="button" className="w-illustration-tape w-illustration-tape--right" aria-label={`Rotate ${info.caption} to the right`} onClick={() => board.rotateBy(n, 20)}>
+          <button type="button" className="w-illustration-tape w-illustration-tape--right" aria-label={t(`Rotate ${info.caption} to the right`, `Girar “${info.caption}” a la derecha`)} onClick={() => board.rotateBy(n, 20)}>
             <TurnIcon dir="right" />
           </button>
         </>
       )}
-      <div className="w-illustration-tag" role="group" aria-label={`Caption tag: ${info.caption}`}>
+      <div className="w-illustration-tag" role="group" aria-label={t(`Caption tag: ${info.caption}`, `Etiqueta: ${info.caption}`)}>
         <span className="w-illustration-tag-hole" aria-hidden="true" />
-        <button type="button" className="w-illustration-tag-close" aria-label="Close the tag" onClick={() => board.select(null)}>
+        <button type="button" className="w-illustration-tag-close" aria-label={t('Close the tag', 'Cerrar la etiqueta')} onClick={() => board.select(null)}>
           <CrossIcon />
         </button>
         <p className="w-illustration-tag-caption">{info.caption}</p>
         <div className="w-illustration-tag-row">
           <span className="w-illustration-tag-swatch" aria-hidden="true" />
           <span className="w-illustration-tag-meta">
-            No. {String(n).padStart(2, '0')} of {String(STICKERS.length).padStart(2, '0')}
+            {t('No.', 'N.º')} {String(n).padStart(2, '0')} {t('of', 'de')} {String(STICKERS.length).padStart(2, '0')}
           </span>
           {onLid && (
             <span className="w-illustration-tag-size">
-              <button type="button" aria-label={`Make ${info.caption} smaller`} onClick={() => board.scaleBy(n, 1 / 1.12)}>
+              <button type="button" aria-label={t(`Make ${info.caption} smaller`, `Hacer más pequeña “${info.caption}”`)} onClick={() => board.scaleBy(n, 1 / 1.12)}>
                 <MinusIcon />
               </button>
-              <button type="button" aria-label={`Make ${info.caption} bigger`} onClick={() => board.scaleBy(n, 1.12)}>
+              <button type="button" aria-label={t(`Make ${info.caption} bigger`, `Hacer más grande “${info.caption}”`)} onClick={() => board.scaleBy(n, 1.12)}>
                 <PlusIcon />
               </button>
             </span>
@@ -172,15 +176,15 @@ function Adorn({ n, board, onLid, onDetails }: { n: number; board: Board; onLid:
         </div>
         <div className="w-illustration-tag-actions">
           <TabButton size="sm" tone="ink" onClick={() => onDetails(n)}>
-            Details
+            {t('Details', 'Detalles')}
           </TabButton>
           {onLid ? (
             <TabButton size="sm" tone="cream" onClick={() => board.toSheet(n)}>
-              Back to sheet
+              {t('Back to sheet', 'A la hoja')}
             </TabButton>
           ) : (
             <TabButton size="sm" tone="cream" onClick={() => board.toLid(n)}>
-              Stick on lid
+              {t('Stick on lid', 'A la tapa')}
             </TabButton>
           )}
         </div>

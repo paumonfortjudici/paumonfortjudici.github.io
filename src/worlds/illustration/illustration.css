@@ -679,3 +679,17 @@
   font-size: var(--fs-lead);
   line-height: 1.45;
 }
+
+/* ---- Spanish: the title is HOJA DE / PEGATINAS, nine letters on its long line where the English one has seven (STICKER). The
+   narrow layouts, where the title takes the whole width of the column, set it smaller so the last letter stays on the page. ----- */
+@media (max-width: 899px) {
+  html[lang='es'] .w-illustration-head .w-illustration-title {
+    font-size: min(9.6cqw, 5.6rem);
+  }
+}
+
+@media (max-width: 520px) {
+  html[lang='es'] .w-illustration-head .w-illustration-title {
+    font-size: min(13.4cqw, 5.6rem);
+  }
+}

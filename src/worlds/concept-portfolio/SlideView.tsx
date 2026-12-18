@@ -2,6 +2,7 @@
 // Used by the lane (five mounts) and by the presenter (the slide on show). Everything is positioned in percent of the frame,
 // so it follows the slide at any size. Only the slide in the middle is interactive; the others are inert.
 import { memo, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react'
+import { IS_ES } from '@/lib/lang'
 import { COPY } from './copy'
 import { SLIDE_W, type Pin, type Slide } from './data'
 import { clamp, useDeck, useInert } from './deck'
@@ -33,7 +34,7 @@ function Loupe({ frameRef, src, active }: { frameRef: RefObject<HTMLDivElement>;
     geo.current = { w, h, z, d: lens.offsetWidth }
     img.style.width = `${w * z}px`
     img.style.height = `${h * z}px`
-    if (tagRef.current) tagRef.current.textContent = `×${z.toFixed(1)}`
+    if (tagRef.current) tagRef.current.textContent = `×${IS_ES ? z.toFixed(1).replace('.', ',') : z.toFixed(1)}`
   }, [frameRef])
 
   const place = useCallback((x: number, y: number) => {

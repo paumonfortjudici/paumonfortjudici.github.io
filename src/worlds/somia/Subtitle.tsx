@@ -1,5 +1,7 @@
 // The translation card of the window. The shop speaks Spanish, so whatever section is on show gets its English line (and the
 // Spanish original in italics where the page prints a short phrase), like film subtitles for a foreign picture.
+// On the Spanish page there is nothing to translate: the card shows the shop's phrase alone, in italics (data-original), or a
+// plain description of the section. See Caption in data.ts.
 // It follows the tour's master progress: it is lettered on the glass when the window is wide, and sits under the tape when the
 // window is narrow. The text changes only when the section changes (a handful of times per pass), so React state is fine here.
 
@@ -41,7 +43,9 @@ export function Subtitle({ tour, chapters, captions, marks, where }: SubtitlePro
     <p className="w-somia-sub" data-where={where}>
       <span key={`${key}-${chapter.id}`} className="w-somia-sub__line">
         <span className="w-somia-sub__label">{chapter.label}</span>
-        <span className="w-somia-sub__en">{caption.en}</span>
+        <span className="w-somia-sub__en" data-original={caption.original ? 'true' : undefined}>
+          {caption.text}
+        </span>
         {caption.es && (
           <span className="w-somia-sub__es" lang="es">
             {caption.es}

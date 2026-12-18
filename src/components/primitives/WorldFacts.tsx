@@ -4,6 +4,7 @@
 // Nothing here is invented: every cell comes from the registry.
 
 import type { HTMLAttributes, ReactNode } from 'react'
+import { t } from '../../lib/lang'
 import { CONCEPT_LINE, type WorkMeta } from '../../lib/works'
 import { Stamp } from './Stamp'
 import { SlateLabel } from './Slate'
@@ -20,14 +21,14 @@ export function WorldFacts({ work, tone = 'ink', className, children, ...rest }:
   const links = work.links ?? []
   const darkFolder = work.ink.toLowerCase() === '#fff2da'
   return (
-    <section className={cx('pm-wf', className)} aria-label={`${work.title}: project facts`} {...rest}>
+    <section className={cx('pm-wf', className)} aria-label={t(`${work.title}: project facts`, `${work.title}: ficha del proyecto`)} {...rest}>
       <SlateLabel
         className="pm-wf__slate"
         tone={tone}
         items={[
-          { label: 'Role', value: work.roles.length ? work.roles.map((r) => <span className="pm-slate__line" key={r}>{r}</span>) : '' },
-          { label: 'Year', value: work.years },
-          { label: 'Tools', value: work.tools.join(', ') },
+          { label: t('Role', 'Rol'), value: work.roles.length ? work.roles.map((r) => <span className="pm-slate__line" key={r}>{r}</span>) : '' },
+          { label: t('Year', 'Año'), value: work.years },
+          { label: t('Tools', 'Herramientas'), value: work.tools.join(', ') },
         ]}
       />
       {links.length > 0 && (
@@ -39,7 +40,7 @@ export function WorldFacts({ work, tone = 'ink', className, children, ...rest }:
       )}
       {work.concept && (
         <div className="pm-wf__concept">
-          <Stamp text="Concept" rotate={-6} color={work.ink} blend={darkFolder ? 'normal' : 'multiply'} size="1.7rem" />
+          <Stamp text={t('Concept', 'Concepto')} rotate={-6} color={work.ink} blend={darkFolder ? 'normal' : 'multiply'} size="1.7rem" />
           <p className="pm-wf__line t-caption">{CONCEPT_LINE}</p>
         </div>
       )}

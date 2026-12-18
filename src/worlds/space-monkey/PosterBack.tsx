@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react'
 import { Stamp } from '@/components/primitives'
 import { copyToClipboard } from '@/lib/hooks'
+import { t } from '@/lib/lang'
 import { notifyCopied } from './notify'
 import type { PosterData } from './data'
 
@@ -35,11 +36,11 @@ export function PosterBack({ data, flipped, sheenRef }: PosterBackProps) {
     <div className="w-space-monkey-back-sheet">
       <header className="w-space-monkey-back-head">
         <p className="w-space-monkey-back-no">
-          Poster {String(data.n).padStart(2, '0')} / 02
+          {t('Poster', 'Cartel')} {String(data.n).padStart(2, '0')} / 02
         </p>
         {flipped && (
           <span className="w-space-monkey-back-stamp">
-            <Stamp text="Filed" sub="File 05" tone="ultraviolet" rotate={-9} size="1.25rem" rough={2} />
+            <Stamp text={t('Filed', 'Archivado')} sub={t('File 05', 'Ficha 05')} tone="ultraviolet" rotate={-9} size={t('1.25rem', '0.9rem')} rough={2} />
           </span>
         )}
       </header>
@@ -49,25 +50,25 @@ export function PosterBack({ data, flipped, sheenRef }: PosterBackProps) {
 
       <dl className="w-space-monkey-back-fields">
         <div>
-          <dt>File</dt>
+          <dt>{t('File', 'Archivo')}</dt>
           <dd>{data.file}</dd>
         </div>
         <div>
-          <dt>Created</dt>
+          <dt>{t('Created', 'Creado')}</dt>
           <dd>{data.created}</dd>
         </div>
         <div>
-          <dt>Saved</dt>
+          <dt>{t('Saved', 'Guardado')}</dt>
           <dd>{data.saved}</dd>
         </div>
         <div>
-          <dt>Made in</dt>
+          <dt>{t('Made in', 'Hecho en')}</dt>
           <dd>Photoshop CS6</dd>
         </div>
       </dl>
 
       <div className="w-space-monkey-back-palette">
-        <p className="w-space-monkey-back-label">Palette</p>
+        <p className="w-space-monkey-back-label">{t('Palette', 'Paleta')}</p>
         <ul className="w-space-monkey-back-chips">
           {data.palette.map((s, i) => {
             const isCopied = readout?.hex === s.hex && readout.copied
@@ -77,14 +78,14 @@ export function PosterBack({ data, flipped, sheenRef }: PosterBackProps) {
                   type="button"
                   className="w-space-monkey-chip"
                   style={{ '--sw': s.hex, '--tilt': `${i % 2 ? 1.1 : -0.9}deg` } as CSSProperties}
-                  aria-label={`Copy ${s.hex}, ${s.name}`}
+                  aria-label={t(`Copy ${s.hex}, ${s.name}`, `Copiar ${s.hex}, ${s.name}`)}
                   data-copied={isCopied ? 'true' : undefined}
                   data-cursor="Copy"
                   onClick={() => void copy(s.hex, s.name)}
                 >
                   <span className="w-space-monkey-chip-color" aria-hidden="true" />
                   <span className="w-space-monkey-chip-hex" aria-hidden="true">
-                    {isCopied ? 'Copied' : s.hex}
+                    {isCopied ? t('Copied', 'Copiado') : s.hex}
                   </span>
                   <span className="w-space-monkey-chip-name" aria-hidden="true">
                     {s.name}
@@ -95,12 +96,12 @@ export function PosterBack({ data, flipped, sheenRef }: PosterBackProps) {
           })}
         </ul>
         <p className="pm-sr" role="status" aria-live="polite">
-          {readout?.copied ? `Copied ${readout.hex}, ${readout.name}` : ''}
+          {readout?.copied ? t(`Copied ${readout.hex}, ${readout.name}`, `Copiado ${readout.hex}, ${readout.name}`) : ''}
         </p>
       </div>
 
       <p className="w-space-monkey-back-note">
-        <span className="w-space-monkey-back-label">Pau’s note</span>
+        <span className="w-space-monkey-back-label">{t('Pau’s note', 'Nota de Pau')}</span>
         <span className="w-space-monkey-back-hand">{data.note}</span>
       </p>
 

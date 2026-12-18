@@ -4,6 +4,7 @@
 import { animate, motion, useMotionValue, useMotionValueEvent } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { TabButton } from '../../components/primitives'
+import { t } from '../../lib/lang'
 import { useWorld } from '../WorldContext'
 import { MOCKUPS, PLATES, plana } from './data'
 import { Plate } from './Plate'
@@ -61,7 +62,7 @@ export default function Mockups() {
     setIndex(nearest(x.get()))
   }, [min, nearest, x])
 
-  const announce = (i: number) => setLive(`Mockup ${i + 1} of ${MOCKUPS.length}: ${MOCKUPS[i].title}`)
+  const announce = (i: number) => setLive(t(`Mockup ${i + 1} of ${MOCKUPS.length}: ${MOCKUPS[i].title}`, `Mockup ${i + 1} de ${MOCKUPS.length}: ${MOCKUPS[i].title}`))
 
   const goTo = (i: number) => {
     const slot = Math.max(0, Math.min(MOCKUPS.length - 1, i))
@@ -86,15 +87,18 @@ export default function Mockups() {
   return (
     <Plate
       info={PLATES[4]}
-      caption="Six applications of the system. All six are sample mockups: the contact details, the bakery and the Instagram numbers inside them are placeholders, not clients."
+      caption={t(
+        'Six applications of the system. All six are sample mockups: the contact details, the bakery and the Instagram numbers inside them are placeholders, not clients.',
+        'Seis aplicaciones del sistema. Las seis son mockups de muestra: los datos de contacto, la panadería y las cifras de Instagram que aparecen son inventados, no clientes.',
+      )}
     >
       <div className="w-plana-frame w-plana-rail">
         <div
           ref={viewport}
           className="w-plana-rail__viewport"
           role="group"
-          aria-roledescription="carousel"
-          aria-label="Six sample mockups. Use the left and right arrow keys, or drag."
+          aria-roledescription={t('carousel', 'carrusel')}
+          aria-label={t('Six sample mockups. Use the left and right arrow keys, or drag.', 'Seis mockups de muestra. Usa las flechas izquierda y derecha, o arrastra.')}
           tabIndex={0}
           onKeyDown={onKeyDown}
           data-cursor="Drag"
@@ -122,10 +126,10 @@ export default function Mockups() {
             }}
           >
             {MOCKUPS.map((m, i) => (
-              <figure key={m.id} className="w-plana-shot" data-tilt={i % 2 === 0 ? 'a' : 'b'} data-here={i === index ? 'true' : 'false'} aria-label={`${i + 1} of ${MOCKUPS.length}: ${m.title}`}>
+              <figure key={m.id} className="w-plana-shot" data-tilt={i % 2 === 0 ? 'a' : 'b'} data-here={i === index ? 'true' : 'false'} aria-label={`${i + 1} ${t('of', 'de')} ${MOCKUPS.length}: ${m.title}`}>
                 <div className="w-plana-shot__print">
                   <img src={plana(m.file)} width={m.w} height={m.h} alt={m.alt} loading="lazy" decoding="async" draggable={false} />
-                  <span className="w-plana-shot__tag">Sample mockup</span>
+                  <span className="w-plana-shot__tag">{t('Sample mockup', 'Mockup de muestra')}</span>
                 </div>
                 <figcaption className="w-plana-shot__label">
                   <strong>{m.title}</strong>
@@ -144,10 +148,10 @@ export default function Mockups() {
             icon="arrow-left"
             iconPosition="before"
             aria-disabled={atStart || undefined}
-            aria-label="Previous mockup"
+            aria-label={t('Previous mockup', 'Mockup anterior')}
             onClick={() => !atStart && step(-1)}
           >
-            Prev
+            {t('Prev', 'Anterior')}
           </TabButton>
           <p className="w-plana-rail__count" aria-hidden="true">
             <span>{String(index + 1).padStart(2, '0')}</span> / {String(MOCKUPS.length).padStart(2, '0')}
@@ -158,10 +162,10 @@ export default function Mockups() {
             tone={{ color: 'var(--night)', ink: 'var(--paper)' }}
             icon="arrow-right"
             aria-disabled={atEnd || undefined}
-            aria-label="Next mockup"
+            aria-label={t('Next mockup', 'Mockup siguiente')}
             onClick={() => !atEnd && step(1)}
           >
-            Next
+            {t('Next', 'Siguiente')}
           </TabButton>
           <p className="pm-sr" role="status" aria-live="polite">
             {live}

@@ -10,6 +10,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExtern
 import { animate, motion, motionValue, type AnimationPlaybackControls } from 'framer-motion'
 import { Stamp, TabButton } from '../../components/primitives'
 import { asset } from '../../lib/asset'
+import { t } from '../../lib/lang'
 import { useWorld } from '../WorldContext'
 import Clip from './Clip'
 import { stampText, longDate } from './format'
@@ -165,7 +166,7 @@ export default function Ring({ post, eyelet }: RingProps) {
       data-kind="carousel"
       role="group"
       aria-roledescription="carousel"
-      aria-label={`${post.title}, ${longDate(post.date)}: ${n} slides`}
+      aria-label={t(`${post.title}, ${longDate(post.date)}: ${n} slides`, `${post.title}, ${longDate(post.date)}: ${n} fotos`)}
       onKeyDown={onKeyDown}
     >
       <span className="w-fortyfour-lab-anchor" data-ffl-anchor="knot" aria-hidden="true" />
@@ -183,7 +184,7 @@ export default function Ring({ post, eyelet }: RingProps) {
               className="w-fortyfour-lab-card"
               style={{ rotate: rots[i], y: ys[i], zIndex: z }}
               aria-hidden={top ? undefined : true}
-              {...(top ? { role: 'group', 'aria-roledescription': 'slide', 'aria-label': `${slide.n} of ${n}` } : null)}
+              {...(top ? { role: 'group', 'aria-roledescription': t('slide', 'foto'), 'aria-label': t(`${slide.n} of ${n}`, `${slide.n} de ${n}`) } : null)}
             >
               <span className="w-fortyfour-lab-card-shadow" aria-hidden="true" />
               <span className="w-fortyfour-lab-card-edge" aria-hidden="true" />
@@ -210,18 +211,18 @@ export default function Ring({ post, eyelet }: RingProps) {
         </div>
         <span className="w-fortyfour-lab-eyelet" aria-hidden="true" />
         <div className="w-fortyfour-lab-tagui-foot">
-          <span className="w-fortyfour-lab-kind t-label">{post.slides.some((s) => s.kind === 'video') ? 'Photos + clip' : 'Photos'}</span>
+          <span className="w-fortyfour-lab-kind t-label">{post.slides.some((s) => s.kind === 'video') ? t('Photos + clip', 'Fotos + clip') : t('Photos', 'Fotos')}</span>
           <div className="w-fortyfour-lab-pager">
-            <TabButton tone="marigold" size="sm" icon="arrow-left" aria-label={`${post.title}: previous slide`} onClick={() => move(-1)} cursor="Flip" />
+            <TabButton tone="marigold" size="sm" icon="arrow-left" aria-label={t(`${post.title}: previous slide`, `${post.title}: foto anterior`)} onClick={() => move(-1)} cursor="Flip" />
             <span className="w-fortyfour-lab-count t-label" aria-hidden="true">
               {String(index + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
             </span>
-            <TabButton tone="marigold" size="sm" icon="arrow-right" aria-label={`${post.title}: next slide`} onClick={() => move(1)} cursor="Flip" />
+            <TabButton tone="marigold" size="sm" icon="arrow-right" aria-label={t(`${post.title}: next slide`, `${post.title}: foto siguiente`)} onClick={() => move(1)} cursor="Flip" />
           </div>
         </div>
       </div>
       <p className="pm-sr" aria-live="polite">
-        {speaking && flipped ? `Photo ${index + 1} of ${n}: ${current.alt}` : ''}
+        {speaking && flipped ? t(`Photo ${index + 1} of ${n}: ${current.alt}`, `Foto ${index + 1} de ${n}: ${current.alt}`) : ''}
       </p>
     </div>
   )

@@ -44,8 +44,8 @@ export default function Closed() {
             {SG.credit.samplePages}
           </WorldFacts>
           <div className="w-sg-closed__stamp">
-            <button type="button" className="w-sg-stampbtn" aria-label={SG.credit.stampButton} data-cursor="Stamp" onClick={() => setPresses((n) => n + 1)}>
-              <Stamp key={presses} decorative text={SG.credit.stamp} sub="Volume 1" tone="tomato" rotate={ANGLES[presses % ANGLES.length]} size="clamp(1.5rem, 0.6rem + 2.2vw, 2.8rem)" />
+            <button type="button" className="w-sg-stampbtn" aria-label={SG.credit.stampButton} data-cursor={SG.credit.stampCursor} onClick={() => setPresses((n) => n + 1)}>
+              <Stamp key={presses} decorative text={SG.credit.stamp} sub={SG.credit.stampSub} tone="tomato" rotate={ANGLES[presses % ANGLES.length]} size="clamp(1.5rem, 0.6rem + 2.2vw, 2.8rem)" />
             </button>
             <span className="w-sg-stamphint w-sg-hand" aria-hidden="true">
               {SG.credit.stampHint}

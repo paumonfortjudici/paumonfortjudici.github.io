@@ -6,6 +6,7 @@ import type { CSSProperties } from 'react'
 import { ABOUT } from '../../../lib/copy'
 import { Reveal, Scribble } from '../../primitives'
 import { BraceScribble, BracketsIcon, NibIcon, PencilIcon } from './marks'
+import { CREDENTIALS } from './text'
 import './skills.css'
 
 const FAN = ['tomato', 'lagoon', 'ultraviolet', 'pine', 'bubblegum'] as const
@@ -15,7 +16,7 @@ const tab = (color: string, on: string): CSSProperties => ({ '--c': `var(--${col
 export default function Skills() {
   const [design, draw, code] = ABOUT.columns
   return (
-    <ul className="pm-ab-skills" aria-label="What I do">
+    <ul className="pm-ab-skills" aria-label={CREDENTIALS.skills}>
       <Reveal as="li" kind="pop" className="pm-ab-skill">
         <div className="pm-ab-skill__in pm-ab-skill__in--design">
           <span className="pm-ab-fan" aria-hidden="true">

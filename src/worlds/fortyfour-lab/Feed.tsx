@@ -3,6 +3,7 @@
 // them, where the thread runs); every box is placed by `pack()` from its measured height, on a grid of 8px rows (see pack.ts).
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import { Scribble } from '../../components/primitives'
+import { t } from '../../lib/lang'
 import { LAST_DATE, daysBetween, groupByMonth, longDate, type MonthGroup } from './format'
 import { PlayIcon } from './icons'
 import { pack, type Col, type Slot } from './pack'
@@ -13,15 +14,15 @@ import Yarns from './Yarns'
 
 /** one line of hand-writing under each month: counts and facts that come straight from the captions */
 const MONTH_NOTES: Record<string, string> = {
-  '2023-03': 'eight posts, and the first drop on the 14th',
-  '2023-04': 'one post',
-  '2023-05': 'two reels',
-  '2023-06': 'two posts on the 30th: Drop 3',
+  '2023-03': t('eight posts, and the first drop on the 14th', 'ocho publicaciones, y el primer drop el día 14'),
+  '2023-04': t('one post', 'una publicación'),
+  '2023-05': t('two reels', 'dos reels'),
+  '2023-06': t('two posts on the 30th: Drop 3', 'dos publicaciones el día 30: Drop 3'),
 }
 
 /** a number worth a patch of its own, hung under the first post of its month (it is in that post's caption) */
 const MONTH_FACTS: Record<string, { big: string; text: string }> = {
-  '2023-04': { big: '30+', text: 'hours of work on this one rug' },
+  '2023-04': { big: '30+', text: t('hours of work on this one rug', 'horas de trabajo solo en esta alfombra') },
 }
 
 /** the size chart hangs under this post, in its column */
@@ -97,7 +98,7 @@ function MonthBanner({ item }: { item: MonthItem }) {
     <section className="w-fortyfour-lab-month" data-pack="" data-mode={mode} data-col={col} data-month={group.key.slice(5)} aria-labelledby={`ffl-m-${group.key}`}>
       {/* the note hangs under the end of the name that is away from the spine, where the thread and the devil cross the letters */}
       <div className="w-fortyfour-lab-month-head">
-        <h3 id={`ffl-m-${group.key}`} className="w-fortyfour-lab-month-name" aria-label={`${group.month} ${group.year}`}>
+        <h3 id={`ffl-m-${group.key}`} className="w-fortyfour-lab-month-name" aria-label={t(`${group.month} ${group.year}`, `${group.month} de ${group.year}`)}>
           <span aria-hidden="true" data-text={group.month}>
             {group.month}
           </span>
@@ -128,34 +129,38 @@ function Fact({ col, monthKey }: { col: Col; monthKey: string }) {
 
 function Key() {
   return (
-    <aside className="w-fortyfour-lab-key" data-pack="" aria-label="Key to the wall">
-      <p className="w-fortyfour-lab-key-label t-label">Key to the wall</p>
+    <aside className="w-fortyfour-lab-key" data-pack="" aria-label={t('Key to the wall', 'Leyenda de la pared')}>
+      <p className="w-fortyfour-lab-key-label t-label">{t('Key to the wall', 'Leyenda de la pared')}</p>
       <ul className="w-fortyfour-lab-key-list">
         <li>
           <span className="w-fortyfour-lab-key-tag" aria-hidden="true" />
-          <span>A photo carousel: flip it with its arrows, a swipe or the arrow keys.</span>
+          <span>{t('A photo carousel: flip it with its arrows, a swipe or the arrow keys.', 'Un carrusel de fotos: pásalo con sus flechas, deslizando o con el teclado.')}</span>
         </li>
         <li>
           <span className="w-fortyfour-lab-key-film" aria-hidden="true" />
-          <span>A reel, on dark film.</span>
+          <span>{t('A reel, on dark film.', 'Un reel, sobre película oscura.')}</span>
         </li>
         <li>
           <PlayIcon className="w-fortyfour-lab-key-play" />
-          <span>Four clips play here, muted, while they are on screen.</span>
+          <span>{t('Four clips play here, muted, while they are on screen.', 'Cuatro clips se reproducen aquí, sin sonido, mientras están en pantalla.')}</span>
         </li>
         <li>
           <span className="w-fortyfour-lab-key-still t-label" aria-hidden="true">
-            Still
+            {t('Still', 'Fotograma')}
           </span>
-          <span>The video stays on Instagram.</span>
+          <span>{t('The video stays on Instagram.', 'El vídeo se queda en Instagram.')}</span>
         </li>
       </ul>
     </aside>
   )
 }
 
-const numberWords = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen']
+const numberWords = t(
+  ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen'],
+  ['cero', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece'],
+)
 const word = (n: number) => numberWords[n] ?? String(n)
+const capital = (s: string) => `${s[0].toUpperCase()}${s.slice(1)}`
 
 /** the last thing on the rug, beside the needle: what the wall holds, and the honest note about the grid going quiet */
 function EndCard() {
@@ -163,11 +168,16 @@ function EndCard() {
   const reels = POSTS.filter((p) => p.type === 'reel').length
   const clips = POSTS.reduce((sum, p) => sum + p.slides.filter((slide) => slide.kind === 'video').length, 0)
   return (
-    <aside className="w-fortyfour-lab-endcard" aria-label="The end of the thread">
-      <h3 className="w-fortyfour-lab-endcard-title">The last stitch</h3>
-      <p className="w-fortyfour-lab-endcard-note">The last post is from {longDate(LAST_DATE)}. The grid has been quiet since.</p>
+    <aside className="w-fortyfour-lab-endcard" aria-label={t('The end of the thread', 'El final del hilo')}>
+      <h3 className="w-fortyfour-lab-endcard-title">{t('The last stitch', 'La última puntada')}</h3>
+      <p className="w-fortyfour-lab-endcard-note">
+        {t(`The last post is from ${longDate(LAST_DATE)}. The grid has been quiet since.`, `La última publicación es del ${longDate(LAST_DATE)}. Desde entonces el muro está en silencio.`)}
+      </p>
       <p className="w-fortyfour-lab-endcard-count">
-        {`${word(POSTS.length)[0].toUpperCase()}${word(POSTS.length).slice(1)} posts in all: ${word(carousels)} photo carousels, ${word(reels)} reels, and ${word(clips)} clips you can play here.`}
+        {t(
+          `${capital(word(POSTS.length))} posts in all: ${word(carousels)} photo carousels, ${word(reels)} reels, and ${word(clips)} clips you can play here.`,
+          `${capital(word(POSTS.length))} publicaciones en total: ${word(carousels)} carruseles de fotos, ${word(reels)} reels y ${word(clips)} clips que puedes reproducir aquí.`,
+        )}
       </p>
     </aside>
   )

@@ -479,3 +479,10 @@
   text-decoration-color: var(--poppy);
   text-decoration-thickness: 2px;
 }
+
+/* Spanish page: "Amapola" is longer than "Poppy", so the upright names need a taller bar on a narrow plate */
+@container w-plana-colour (max-width: 700px) {
+  html[lang='es'] .w-plana-bar {
+    height: 7.25rem;
+  }
+}

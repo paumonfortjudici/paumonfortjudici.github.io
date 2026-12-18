@@ -1,0 +1,143 @@
+{
+  "_": "Spanish content of the sketchbook: same shape and same ids as book.json. Read by src/worlds/procreate/data.ts when the page is in Spanish and by art-src/sketchbook/pages.mjs when the Spanish page pictures are printed (SKETCH_LANG=es). The alt texts describe the Spanish page pictures (public/works/procreate/book-es/).",
+  "pages": [
+    {
+      "id": "cover",
+      "kind": "cover",
+      "alt": "El cuaderno cerrado: una tapa de tela negra rozada, con cinta roja en el lomo, una etiqueta de papel pegada con celo que dice CUADERNO, procreate, por gusto, ¡no es trabajo!, una pegatina redonda, un cerco de café y unos garabatos en boli blanco."
+    },
+    {
+      "id": "p-02",
+      "n": 2,
+      "alt": "Página 2: la etiqueta del dueño. Este cuaderno es de Pau. Si lo encuentras, devuélvelo, por favor. Recompensa: un café. Un cerco de café y una huella marcan el papel."
+    },
+    {
+      "id": "p-03",
+      "n": 3,
+      "alt": "Página 3: una lista escrita a mano de lo que hay dentro: doce dibujos con su número de página y una casilla cada uno, y una nota en rojo: hecho en Procreate, impreso y pegado, sin encargo y sin cliente."
+    },
+    {
+      "id": "p-04",
+      "n": 4,
+      "no": 1,
+      "short": "Colinas",
+      "title": "Colinas y una casita",
+      "line": "colinas azules, un tejado rojo, un camino que se pierde.",
+      "alt": "Página 4: una ilustración impresa y pegada con celo en el cuaderno. Capas de colinas azules se funden con un cielo pálido de nubes con grano, laderas verdes delante, una casita blanca de tejado rojo y un camino crema que serpentea, todo dentro de una forma alta de píldora. Título a mano: Colinas y una casita; una flecha roja señala la casa."
+    },
+    {
+      "id": "p-05",
+      "n": 5,
+      "no": 2,
+      "short": "Casas",
+      "title": "Casas, apiladas",
+      "line": "solo cuadrados y triángulos. curvas prohibidas.",
+      "alt": "Página 5: una ilustración impresa, alta, de casas planas y geométricas amontonadas unas sobre otras en morado, naranja, amarillo, rosa, verde azulado y menta, cada una con tejado oscuro y ventanas cuadradas, sobre un cielo gris verdoso. Título a mano: Casas, apiladas."
+    },
+    {
+      "id": "p-06",
+      "n": 6,
+      "no": 3,
+      "short": "Pueblo en la ladera",
+      "title": "Pueblo en la ladera",
+      "line": "un pueblo entero subido a una colina, cada pared de su color.",
+      "alt": "Página 6: una ilustración impresa, cuadrada, de un pueblo en una ladera hecho de cientos de bloques de color plano en naranja, amarillo, menta, lila, rojo y crema, con ventanas diminutas, bajo un cielo azul intenso. Título a mano: Pueblo en la ladera, con una nota y una flecha."
+    },
+    {
+      "id": "p-07",
+      "n": 7,
+      "no": 4,
+      "short": "Gafas redondas",
+      "title": "Cara rápida",
+      "line": "gafas redondas, pelo rizado, gran sonrisa. una línea y listo.",
+      "alt": "Página 7: un dibujo a línea en tinta negra, directo sobre el papel: la cara sonriente de un hombre de pelo rizado, gafas redondas, bigote y barbita, con tenues líneas guía a lápiz. Título a mano: Cara rápida, y una nota sobre las gafas."
+    },
+    {
+      "id": "p-08",
+      "n": 8,
+      "no": 5,
+      "short": "Cinco caras",
+      "title": "Cinco caras en círculos",
+      "line": "cinco personajillos: gorro, gafas de sol, sudadera, barba.",
+      "alt": "Página 8: una lámina negra pegada con cinco retratos redondos a línea color crema sobre negro: un hombre con gorro de rayas, un barbudo con gafas de sol, un hombre con bigote y gafas redondas oscuras, un hombre con sudadera de capucha y un barbudo con el ceño fruncido. Etiquetas a mano con flechas nombran a cada uno."
+    },
+    {
+      "id": "p-09",
+      "n": 9,
+      "no": 6,
+      "short": "Gorra amarilla",
+      "title": "Gorra amarilla",
+      "line": "gorra, gafas grandes, pelo ondulado. toda la página es amarilla.",
+      "alt": "Página 9: una ilustración impresa, cuadrada, de un hombre con barba, gorra y gafas cuadradas de pasta, pelo ondulado y camisa oscura, dibujado con contorno negro sobre fondo amarillo. Título a mano: Gorra amarilla."
+    },
+    {
+      "id": "p-10",
+      "n": 10,
+      "no": 7,
+      "short": "Cuatro colores",
+      "title": "Solo cuatro colores",
+      "line": "un barbudo con gorra, cuatro tonos cálidos. ni uno más.",
+      "alt": "Página 10: un retrato a color plano de un barbudo con gorra que mira hacia arriba, hecho con cuatro tonos cálidos y pegado en la página como una pegatina, con cuatro muestras de color al lado y una nota amarilla: ¿muy naranja? se queda."
+    },
+    {
+      "id": "p-11",
+      "n": 11,
+      "no": 8,
+      "short": "Los mismos cuatro",
+      "title": "Los mismos cuatro",
+      "line": "otra cara, los mismos cuatro colores.",
+      "alt": "Página 11: un segundo retrato a color plano con los mismos cuatro tonos cálidos, de un joven con un tupé alto y un pendiente, pegado en la página como una pegatina, con las cuatro muestras de color marcadas con un visto."
+    },
+    {
+      "id": "p-12",
+      "n": 12,
+      "no": 9,
+      "short": "Hombre serio",
+      "title": "Un hombre muy serio",
+      "line": "tipo rotulador. una cara muy seria en una pared muy naranja.",
+      "alt": "Página 12: un dibujo impreso de un hombre mayor con el ceño fruncido y orejas grandes, en gruesas líneas negras de rotulador y tramas, piel amarilla y camisa verde, sobre un fondo naranja vivo. Título a mano: Un hombre muy serio, y una tira de pruebas de color a rotulador."
+    },
+    {
+      "id": "p-13",
+      "n": 13,
+      "no": 10,
+      "short": "Ojo de líneas",
+      "title": "Un ojo hecho de líneas",
+      "line": "un ojo, una oreja, un rizo. solo rayitas.",
+      "alt": "Página 13: un recorte rasgado de un dibujo en blanco y negro, en primer plano, hecho solo con finas líneas de trama: un mechón rizado, una oreja y un ojo de pupila oscura. Título a mano: Un ojo hecho de líneas, y una pequeña prueba de tramado a lápiz."
+    },
+    {
+      "id": "p-14",
+      "n": 14,
+      "no": 11,
+      "short": "Tramado, un cuerpo",
+      "title": "Tramado, un cuerpo",
+      "line": "el mismo juego, pero un cuerpo: costillas, barriga, pliegues de tela.",
+      "alt": "Página 14: un pequeño recorte rasgado de un dibujo en blanco y negro, con tramas y tramas cruzadas, de un torso con costillas, barriga y un pliegue de tela. Título a mano: Tramado, un cuerpo."
+    },
+    {
+      "id": "p-15",
+      "n": 15,
+      "no": 12,
+      "short": "Cítricos",
+      "title": "Cítricos y hojas",
+      "line": "dos frutas, un gajo y unas hojas. todo rayitas.",
+      "alt": "Página 15: un dibujo en tinta negra, directo sobre el papel, de dos cítricos en una rama con hojas y un gajo suelto delante, sombreados con rayitas. Título a mano: Cítricos y hojas."
+    },
+    {
+      "id": "p-16",
+      "n": 16,
+      "alt": "Página 16: pruebas de color: muestras garabateadas con los colores de los dibujos, pruebas de boli y una lista corta titulada próximos dibujos: más colinas, más líneas, una mano (qué miedo)."
+    },
+    {
+      "id": "p-17",
+      "n": 17,
+      "alt": "Página 17: la última página. Un gran eso es todo, por ahora escrito a mano, unos garabatos pequeños, un borrón de tinta y una nota que dice gracias por pasar las páginas."
+    },
+    {
+      "id": "back",
+      "kind": "back",
+      "alt": "La contratapa: tela negra rozada con una pegatina blanca que dice NO SE VENDE en rotulador rojo y, a lápiz, es un cuaderno."
+    }
+  ]
+}

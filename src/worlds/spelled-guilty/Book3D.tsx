@@ -140,7 +140,7 @@ export default function Book3D({ still, hoverRoot, stageRef, onOpen }: Book3DPro
         data-dragging={dragging ? '' : undefined}
         data-cursor="Drag"
         role="group"
-        aria-roledescription="3D book"
+        aria-roledescription={SG.poster.stageRole}
         aria-label={SG.poster.stage}
         tabIndex={0}
         onPointerDown={onPointerDown}

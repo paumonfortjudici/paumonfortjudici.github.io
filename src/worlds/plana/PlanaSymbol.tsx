@@ -9,6 +9,7 @@
 //   reversed the sticker version with a paper edge, for dark grounds
 import { useId, type CSSProperties } from 'react'
 import { cx } from '../../components/primitives'
+import { t } from '../../lib/lang'
 
 export interface PlanaSymbolProps {
   sun?: number
@@ -44,7 +45,7 @@ export function PlanaSymbol({ sun = 0, dots = 3, pressed = false, reversed = fal
       width={reversed ? 151.5 : 141.5}
       height={reversed ? 139.52 : 129.52}
       role={decorative ? undefined : 'img'}
-      aria-label={decorative ? undefined : (label ?? 'Plana Digital symbol: a sun rising over a green field inside a browser window, with a cursor')}
+      aria-label={decorative ? undefined : (label ?? t('Plana Digital symbol: a sun rising over a green field inside a browser window, with a cursor', 'Símbolo de Plana Digital: un sol que sale sobre un campo verde dentro de una ventana de navegador, con un cursor'))}
       aria-hidden={decorative || undefined}
       focusable="false"
       data-pressed={pressed ? 'true' : undefined}

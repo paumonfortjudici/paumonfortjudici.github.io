@@ -6,6 +6,7 @@
 // displayed). Reduced or paused motion: no rise, no count, the symbol stands at day 3.
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import { Scribble } from '../../components/primitives'
+import { IS_ES, t } from '../../lib/lang'
 import { PlanaSymbol } from './PlanaSymbol'
 import { Plate } from './Plate'
 import { DAYS, HOURS, PLATES, dayOf, dotsOf, sunOffset } from './data'
@@ -13,6 +14,10 @@ import { useWorld } from '../WorldContext'
 import './sunrise.css'
 
 type Phase = 'pre' | 'rise' | 'count' | 'done'
+
+const DAY = t('Day', 'Día')
+// the brand's promise on the sticker: the English page translates it, the Spanish page prints the original (Catalan)
+const PROMISE = t('Websites ready in 72 hours', 'Webs llestes en 72 hores')
 
 const INTRO_RISE_AT = 140
 const INTRO_COUNT_AT = 1050
@@ -106,16 +111,23 @@ export default function Sunrise() {
     <Plate
       info={PLATES[0]}
       className="w-plana-sunrise"
-      caption="The symbol, rebuilt from its own geometry so every part can move. Arrow keys work on the slider too."
+      caption={t(
+        'The symbol, rebuilt from its own geometry so every part can move. Arrow keys work on the slider too.',
+        'El símbolo, reconstruido a partir de su propia geometría para que cada parte pueda moverse. El deslizador también funciona con las flechas del teclado.',
+      )}
     >
       <div className="w-plana-frame w-plana-p1" data-phase={phase}>
         {/* the story sits over the sky on a wide plate and under the slider on a phone (so the symbol and the slider share the first screen) */}
         <div className="w-plana-sky__text">
           <h4 className="w-plana-p1__headline">
-            A sunrise inside the browser<span className="w-plana-dot">.</span>
+            {t('A sunrise inside the browser', 'Un amanecer dentro del navegador')}
+            <span className="w-plana-dot">.</span>
           </h4>
           <p className="w-plana-p1__lede">
-            The three dots in the title bar are the three days, painted in sunrise colours: 72 hours, three sunrises.
+            {t(
+              'The three dots in the title bar are the three days, painted in sunrise colours: 72 hours, three sunrises.',
+              'Los tres puntos de la barra de título son los tres días, pintados con los colores del amanecer: 72 horas, tres amaneceres.',
+            )}
           </p>
         </div>
 
@@ -130,7 +142,7 @@ export default function Sunrise() {
         <div className="w-plana-deck">
           <div className="w-plana-deck__track">
             <label className="pm-sr" htmlFor={sliderId}>
-              Hours since you got in touch, from 0 to 72
+              {t('Hours since you got in touch, from 0 to 72', 'Horas desde que nos escribiste, de 0 a 72')}
             </label>
             <input
               id={sliderId}
@@ -141,7 +153,7 @@ export default function Sunrise() {
               step={1}
               value={hour}
               style={{ '--p': `${pct}%` } as CSSProperties}
-              aria-valuetext={`${hour} hours. Day ${step.day}: ${step.title}`}
+              aria-valuetext={t(`${hour} hours. Day ${step.day}: ${step.title}`, `${hour} horas. Día ${step.day}: ${step.title}`)}
               data-cursor="Drag"
               onPointerDown={take}
               onKeyDown={take}
@@ -166,7 +178,7 @@ export default function Sunrise() {
               {DAYS.map((d, i) => (
                 <div key={d.day} className="w-plana-step__in" data-on={i === day ? 'true' : 'false'}>
                   <p className="w-plana-step__when">
-                    Day {d.day} · {d.when}
+                    {DAY} {d.day} · {d.when}
                   </p>
                   <p className="w-plana-step__title">{d.title}</p>
                   <p className="w-plana-step__text">{d.text}</p>
@@ -174,14 +186,14 @@ export default function Sunrise() {
               ))}
             </div>
             <p className="pm-sr" aria-live={done ? 'polite' : 'off'} aria-atomic="true">
-              Day {step.day}, {step.when}: {step.title}. {step.text}
+              {DAY} {step.day}, {step.when}: {step.title}. {step.text}
             </p>
 
             <Days className="w-plana-days w-plana-days--deck" day={day} onPick={goDay} />
 
             <p className="w-plana-note" data-gone={touched || !done ? 'true' : 'false'} aria-hidden="true">
               <Scribble className="w-plana-note__arrow" kind="arrow" dir="up-right" w="3.6rem" color="var(--wheat)" seed="plana-sun" draw={1400} />
-              <span className="w-plana-note__t">pull the sun</span>
+              <span className="w-plana-note__t">{t('pull the sun', 'tira del sol')}</span>
             </p>
           </div>
         </div>
@@ -196,19 +208,21 @@ export default function Sunrise() {
 /** The manual's three windows (page 3) as buttons that jump to a day: the sun and the lit dots are the ones the manual measured. */
 function Days({ className, day, onPick }: { className: string; day: 0 | 1 | 2; onPick: (i: number) => void }) {
   return (
-    <div className={className} role="group" aria-label="Jump to a day">
+    <div className={className} role="group" aria-label={t('Jump to a day', 'Ir a un día')}>
       {DAYS.map((d, i) => (
         <button
           key={d.day}
           type="button"
           className="w-plana-day"
           aria-pressed={day === i}
-          aria-label={`Day ${d.day}, ${d.when}: ${d.title}`}
+          aria-label={`${DAY} ${d.day}, ${d.when}: ${d.title}`}
           onClick={() => onPick(i)}
           data-cursor="Open"
         >
           <PlanaSymbol className="w-plana-day__sym" decorative reversed sun={[16.7, 7.6, 0][i]} dots={(i + 1) as 1 | 2 | 3} />
-          <span className="w-plana-day__t">Day {d.day}</span>
+          <span className="w-plana-day__t">
+            {DAY} {d.day}
+          </span>
         </button>
       ))}
     </div>
@@ -220,16 +234,16 @@ function Sticker72({ shown }: { shown: boolean }) {
   const ringId = `pd-ring-${useId().replace(/:/g, '')}`
   return (
     <div className="w-plana-sticker" data-in={shown ? 'true' : 'false'}>
-      <svg viewBox="0 0 200 200" role="img" aria-label="Sticker: Websites ready in 72 hours" focusable="false">
+      <svg viewBox="0 0 200 200" role="img" aria-label={t(`Sticker: ${PROMISE}`, `Pegatina: ${PROMISE}`)} focusable="false">
         <defs>
           <path id={ringId} d="M100 100m-69 0a69 69 0 1 1 138 0a69 69 0 1 1 -138 0" />
         </defs>
         <circle className="w-plana-sticker__shadow" cx="107" cy="108" r="94" />
         <circle className="w-plana-sticker__disc" cx="100" cy="100" r="94" />
         <circle className="w-plana-sticker__line" cx="100" cy="100" r="55" />
-        <text className="w-plana-sticker__ring">
+        <text className="w-plana-sticker__ring" lang={IS_ES ? 'ca' : undefined}>
           <textPath href={`#${ringId}`} startOffset="0" textLength="424" lengthAdjust="spacing">
-            WEBSITES READY IN 72 HOURS ·
+            {`${PROMISE.toUpperCase()} ·`}
           </textPath>
         </text>
         <text className="w-plana-sticker__num" x="100" y="117" textAnchor="middle">

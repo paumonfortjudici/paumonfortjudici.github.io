@@ -9,23 +9,27 @@ import '@fontsource-variable/figtree/wght.css'
 import { useEffect, useId, useRef, useState } from 'react'
 import { Scribble, Tape, useRevealOnce } from '../../primitives'
 import { CONTACT } from '../../../lib/copy'
+import { t } from '../../../lib/lang'
 import { useMotion } from '../../../lib/motion'
 import { loadHandFonts, whenFontsLoaded } from '../../../styles/fonts'
 import { LOCKUP, LOCKUP_VIEWBOX } from './planaMark'
 
 // Words that are not in COPY.md (the original signature is Catalan: "Webs llestes en 72 hores." / "ESTUDI WEB · CARDEDEU").
-const TAGLINE = { first: 'Websites ready', second: 'in', hot: '72 hours.' } as const
-const BAND = 'Web studio · Cardedeu'
+const TAGLINE = t({ first: 'Websites ready', second: 'in', hot: '72 hours.' }, { first: 'Webs listas', second: 'en', hot: '72 horas.' })
+const BAND = t('Web studio · Cardedeu', 'Estudio web · Cardedeu')
 // the original signature styles WhatsApp like a link after the number (it has no target there: here it is only a word)
 const WHATSAPP = 'WhatsApp'
-const THANKS = { one: 'Thanks for scrolling', two: 'this far.', three: 'Let’s make something.' } as const
+const THANKS = t(
+  { one: 'Thanks for scrolling', two: 'this far.', three: 'Let’s make something.' },
+  { one: 'Gracias por llegar', two: 'hasta aquí.', three: 'Hagamos algo juntos.' },
+)
 const LABELS = {
-  group: 'Business card of Pau Monfort',
-  flip: 'Flip the business card',
-  tape: 'flip me',
-  tapeBack: 'flip back',
-  received: 'Received',
-} as const
+  group: t('Business card of Pau Monfort', 'Tarjeta de visita de Pau Monfort'),
+  flip: t('Flip the business card', 'Dar la vuelta a la tarjeta de visita'),
+  tape: t('flip me', 'gírame'),
+  tapeBack: t('flip back', 'otra vez'),
+  received: t('Received', 'Recibido'),
+}
 
 /** Plana Digital's horizontal lockup: the brand's own paths, coloured by class from contact.css. The sun is its own shape so it can rise. */
 function Lockup({ className }: { className?: string }) {
@@ -103,12 +107,13 @@ export default function SignatureCard() {
               <p className="pm-ct-name">{card.name}</p>
               <p className="pm-ct-role">{card.role}</p>
               <dl className="pm-ct-rows">
-                {card.rows.map((row) => (
+                {card.rows.map((row, i) => (
                   <div className="pm-ct-row" key={row.label}>
                     <dt>{row.label}</dt>
                     <dd>
                       {row.value}
-                      {row.label === 'TEL' && <span className="pm-ct-row__wa">{WHATSAPP}</span>}
+                      {/* the first row is the phone (its label may be translated in copy.ts) */}
+                      {i === 0 && <span className="pm-ct-row__wa">{WHATSAPP}</span>}
                     </dd>
                   </div>
                 ))}

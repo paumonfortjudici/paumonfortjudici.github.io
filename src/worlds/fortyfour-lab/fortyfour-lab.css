@@ -614,6 +614,16 @@
   height: 20px;
   color: var(--ffl-outline);
 }
+/* Spanish: the sample chip says FOTOGRAMA, not STILL, and needs a wider first column (docs/I18N.md) */
+html[lang='es'] .w-fortyfour-lab-key-list li {
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+}
+@media (max-width: 699px) {
+  html[lang='es'] .w-fortyfour-lab-key-list li {
+    grid-template-columns: 5.9rem minmax(0, 1fr);
+    gap: 8px;
+  }
+}
 .w-fortyfour-lab-key-still {
   justify-self: center;
   padding: 1px 6px;
@@ -1778,6 +1788,16 @@ html.js .w-fortyfour-lab-intro {
   }
   .w-fortyfour-lab-month[data-mode='side'][data-month='06'] .w-fortyfour-lab-month-name {
     font-size: calc(100cqw / 3.75);
+  }
+  /* Spanish (docs/I18N.md): ABRIL is 4.42em, MAYO 4.24em and JUNIO 4.15em wide, so the same cells take a smaller word */
+  html[lang='es'] .w-fortyfour-lab-month[data-mode='side'] .w-fortyfour-lab-month-name {
+    font-size: calc(100cqw / 4.9);
+  }
+  html[lang='es'] .w-fortyfour-lab-month[data-mode='side'][data-month='05'] .w-fortyfour-lab-month-name {
+    font-size: calc(100cqw / 4.72);
+  }
+  html[lang='es'] .w-fortyfour-lab-month[data-mode='side'][data-month='06'] .w-fortyfour-lab-month-name {
+    font-size: calc(100cqw / 4.6);
   }
   /* the thread crosses a banner at the end that touches the spine (the right end of a left banner, the left end of a right one):
      the note hangs under the other end */

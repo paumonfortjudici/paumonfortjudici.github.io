@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { Stamp, Tape, WorldFacts } from '../components/primitives'
 import { useMediaQuery } from '../lib/hooks'
+import { t } from '../lib/lang'
 import { Board } from './illustration/board'
 import { Cast } from './illustration/Cast'
 import { Controls, SaveTab } from './illustration/Controls'
@@ -124,10 +125,11 @@ export default function IllustrationWorld() {
     setSaveMsg('')
     try {
       const blob = await renderLaptopPng(board.snapshot())
-      downloadBlob(blob, 'my-sticker-laptop.png')
-      setSaveMsg('Saved my-sticker-laptop.png to your downloads.')
+      const file = t('my-sticker-laptop.png', 'mi-portatil-con-pegatinas.png')
+      downloadBlob(blob, file)
+      setSaveMsg(t(`Saved ${file} to your downloads.`, `${file} guardado en tus descargas.`))
     } catch {
-      setSaveMsg('Sorry, the picture could not be made. Try again.')
+      setSaveMsg(t('Sorry, the picture could not be made. Try again.', 'Vaya, no se ha podido crear la imagen. Inténtalo de nuevo.'))
     } finally {
       setSaving(false)
     }
@@ -142,7 +144,7 @@ export default function IllustrationWorld() {
           className="w-illustration-stage"
           ref={stageRef}
           data-gravity={ui.gravity ? 'true' : undefined}
-          aria-label="Sticker board"
+          aria-label={t('Sticker board', 'Tablero de pegatinas')}
           onPointerDown={(e) => {
             if (!(e.target as Element).closest('[data-stk], [data-adorn]')) board.select(null)
           }}
@@ -152,25 +154,29 @@ export default function IllustrationWorld() {
               <Title />
               <div className="w-illustration-headtext">
                 <p className="w-illustration-lede">
-                  <strong>Peel, throw, stick.</strong> Drag a sticker off the sheet and let go: it glides across the lid, then holds.
+                  <strong>{t('Peel, throw, stick.', 'Despega, lanza, pega.')}</strong>{' '}
+                  {t('Drag a sticker off the sheet and let go: it glides across the lid, then holds.', 'Arrastra una pegatina fuera de la hoja y suéltala: se desliza por la tapa y se queda pegada.')}
                 </p>
                 {/* a recap strip for wide screens, where the head has room: three little labels (the how-to below says it all again) */}
                 <ol className="w-illustration-steps" aria-hidden="true">
                   <li style={{ '--c': 'var(--wi-tangerine)', '--t': '-2deg' } as CSSProperties}>
-                    <b>1</b>Peel it off
+                    <b>1</b>
+                    {t('Peel it off', 'Despégala')}
                   </li>
                   <li style={{ '--c': 'var(--wi-sky)', '--t': '1.6deg' } as CSSProperties}>
-                    <b>2</b>Throw it
+                    <b>2</b>
+                    {t('Throw it', 'Lánzala')}
                   </li>
                   <li style={{ '--c': 'var(--wi-mint)', '--t': '-1deg' } as CSSProperties}>
-                    <b>3</b>Stick it down
+                    <b>3</b>
+                    {t('Stick it down', 'Pégala')}
                   </li>
                 </ol>
               </div>
             </header>
             <Lid
               ref={lidRef}
-              badge={<Stamp text="Concept" rotate={-3} color="var(--ink)" size="0.95rem" thump={false} />}
+              badge={<Stamp text={t('Concept', 'Concepto')} rotate={-3} color="var(--ink)" size="0.95rem" thump={false} />}
               tabs={narrow ? undefined : <SaveTab ui={ui} saving={saving} onSave={() => void save()} />}
               footer={<Controls board={board} ui={ui}>{narrow && <SaveTab ui={ui} saving={saving} onSave={() => void save()} short />}</Controls>}
             />
@@ -178,7 +184,7 @@ export default function IllustrationWorld() {
           <div className="w-illustration-sheetcol">
             <Sheet />
           </div>
-          <div className="w-illustration-layer" role="group" aria-label="The nine stickers" aria-describedby="w-illustration-help">
+          <div className="w-illustration-layer" role="group" aria-label={t('The nine stickers', 'Las nueve pegatinas')} aria-describedby="w-illustration-help">
             {STICKERS.map((s) => (
               <StickerView
                 key={s.n}
@@ -198,20 +204,35 @@ export default function IllustrationWorld() {
         <aside className="w-illustration-how" aria-labelledby="w-illustration-how-h">
           <Tape at="top" color="butter" pattern="stripes" w="7rem" rotate={-2} />
           <h3 className="w-illustration-how-title" id="w-illustration-how-h">
-            How it works
+            {t('How it works', 'Cómo funciona')}
           </h3>
           <dl className="w-illustration-how-list">
             <div>
-              <dt>Mouse</dt>
-              <dd>Drag a sticker off the sheet and throw it. Double-click turns it (on the sheet it peels it off). Alt and the wheel resize it. A click opens its tag.</dd>
+              <dt>{t('Mouse', 'Ratón')}</dt>
+              <dd>
+                {t(
+                  'Drag a sticker off the sheet and throw it. Double-click turns it (on the sheet it peels it off). Alt and the wheel resize it. A click opens its tag.',
+                  'Arrastra una pegatina fuera de la hoja y lánzala. El doble clic la gira (en la hoja, la despega). Alt y la rueda le cambian el tamaño. Un clic abre su etiqueta.',
+                )}
+              </dd>
             </div>
             <div>
-              <dt>Keyboard</dt>
-              <dd>Tab to a sticker, Space picks it up, arrows move it, Space sticks it down. R turns it, plus and minus resize it, D opens its details, L and B send it to the lid or the sheet.</dd>
+              <dt>{t('Keyboard', 'Teclado')}</dt>
+              <dd>
+                {t(
+                  'Tab to a sticker, Space picks it up, arrows move it, Space sticks it down. R turns it, plus and minus resize it, D opens its details, L and B send it to the lid or the sheet.',
+                  'Ve con Tab hasta una pegatina: Espacio la coge, las flechas la mueven y Espacio la pega. R la gira, más y menos le cambian el tamaño, D abre sus detalles, y L y B la mandan a la tapa o a la hoja.',
+                )}
+              </dd>
             </div>
             <div>
-              <dt>Touch</dt>
-              <dd>Press and hold a sticker for a moment, then drag it (or just drag it sideways). A swipe up or down that starts on a sticker still scrolls the page. Or tap it and choose Stick on lid. Double-tap turns it.</dd>
+              <dt>{t('Touch', 'Táctil')}</dt>
+              <dd>
+                {t(
+                  'Press and hold a sticker for a moment, then drag it (or just drag it sideways). A swipe up or down that starts on a sticker still scrolls the page. Or tap it and choose Stick on lid. Double-tap turns it.',
+                  'Mantén pulsada una pegatina un momento y arrástrala (o arrástrala directamente hacia un lado). Si deslizas hacia arriba o hacia abajo sobre una pegatina, la página se sigue desplazando. También puedes tocarla y elegir A la tapa. Con dos toques, gira.',
+                )}
+              </dd>
             </div>
           </dl>
         </aside>
@@ -223,10 +244,13 @@ export default function IllustrationWorld() {
             <Tape at="tl" color="bubblegum" pattern="dots" w="6rem" />
             <Tape at="tr" color="marigold" pattern="stripes" w="5.5rem" />
             <h3 className="w-illustration-why-title" id="w-illustration-why-h">
-              One outline, one halo, one colour each.
+              {t('One outline, one halo, one colour each.', 'Un contorno, un halo y un color para cada una.')}
             </h3>
             <p className="w-illustration-why-text">
-              I art-directed all nine so they read as one set: a single outline weight, a single white halo, a single flat accent per character. They are invented characters, not clients or real people.
+              {t(
+                'I art-directed all nine so they read as one set: a single outline weight, a single white halo, a single flat accent per character. They are invented characters, not clients or real people.',
+                'Hice la dirección de arte de las nueve para que se lean como un solo conjunto: un único grosor de contorno, un único halo blanco y un único acento plano por personaje. Son personajes inventados, no clientes ni personas reales.',
+              )}
             </p>
           </section>
           <WorldFacts work={work} tone={work.ink.toLowerCase() === '#fff2da' ? 'paper' : 'ink'} />
@@ -236,7 +260,10 @@ export default function IllustrationWorld() {
       {details !== null && <Lightbox n={details} onClose={closeDetails} onStep={stepDetails} />}
 
       <p id="w-illustration-help" className="pm-sr">
-        Space picks it up. Arrows move it, Shift for bigger steps. Space sticks it down. R turns it, D opens details, Escape puts it back.
+        {t(
+          'Space picks it up. Arrows move it, Shift for bigger steps. Space sticks it down. R turns it, D opens details, Escape puts it back.',
+          'Espacio la coge. Las flechas la mueven, con Mayúsculas a pasos más grandes. Espacio la pega. R la gira, D abre los detalles y Escape la devuelve.',
+        )}
       </p>
       <div className="pm-sr" role="status" aria-live="polite" aria-atomic="true">
         <span key={ui.seq}>{ui.message}</span>

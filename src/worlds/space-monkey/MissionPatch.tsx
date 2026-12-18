@@ -6,6 +6,7 @@
 // Legibility: the lettering is 19 units of a 240-unit drawing, so it renders at 13 px or more from a patch width of 11 rem up
 // (every layout keeps the patch at least that wide).
 import { useId } from 'react'
+import { t } from '@/lib/lang'
 import { PATCH_SRC } from './data'
 
 // The cut-out is fetched and decoded as soon as the world's code arrives (not when the SVG is first painted), so the patch is whole
@@ -26,7 +27,10 @@ export function MissionPatch({ className }: { className?: string }) {
   const twill = `${uid}-twill`
   const thread = `${uid}-thread`
   const puff = `${uid}-puff`
-  const label = `Mission patch reading "My first project, age 13". The monkey astronaut in the middle is the room’s own badge, cut out of the SMITH poster.`
+  const label = t(
+    `Mission patch reading "My first project, age 13". The monkey astronaut in the middle is the room’s own badge, cut out of the SMITH poster.`,
+    'Parche de misión en el que se lee “Mi primer proyecto, 13 años”. El mono astronauta del centro es la insignia de la propia sala, recortada del cartel SMITH.',
+  )
 
   return (
     <svg className={className} viewBox="0 0 240 240" role="img" aria-label={label} focusable="false">
@@ -64,12 +68,12 @@ export function MissionPatch({ className }: { className?: string }) {
         <g className="w-space-monkey-patch-type" fill="#e1de0a">
           <text>
             <textPath href={`#${top}`} startOffset="50%" textAnchor="middle">
-              MY FIRST PROJECT
+              {t('MY FIRST PROJECT', 'MI PRIMER PROYECTO')}
             </textPath>
           </text>
           <text>
             <textPath href={`#${bottom}`} startOffset="50%" textAnchor="middle">
-              AGE 13
+              {t('AGE 13', '13 AÑOS')}
             </textPath>
           </text>
         </g>

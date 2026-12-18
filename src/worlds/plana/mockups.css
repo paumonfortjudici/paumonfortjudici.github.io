@@ -175,3 +175,11 @@
     rotate: 0deg;
   }
 }
+
+/* Spanish page: "Anterior" and "Siguiente" leave no room for the counter on a phone, so the two tabs keep their arrows only
+   (each still carries its aria-label) */
+@container w-plana-rail (max-width: 400px) {
+  html[lang='es'] .w-plana-rail__bar .pm-tabbtn__label {
+    display: none;
+  }
+}

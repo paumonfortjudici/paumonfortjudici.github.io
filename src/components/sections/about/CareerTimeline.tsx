@@ -71,7 +71,7 @@ function JobRow({ job, index }: { job: Job; index: number }) {
           <span className="pm-ab-job__when">
             <time dateTime={job.fromIso}>{job.fromLabel}</time>
             <span aria-hidden="true"> – </span>
-            <span className="pm-sr"> to </span>
+            <span className="pm-sr">{TIMELINE.to}</span>
             {job.toIso ? <time dateTime={job.toIso}>{job.toLabel}</time> : <span>{job.toLabel}</span>}
           </span>
         </p>
@@ -141,7 +141,7 @@ function PinItem({ pin, index }: { pin: Pin; index: number }) {
     '--drop': `${DROP}px`,
     '--k': index,
   } as CSSProperties
-  const label = `Open folder ${pad2(work.n)}: ${work.title}, ${pin.year}. ${pin.note}`
+  const label = `${TIMELINE.open(pad2(work.n), work.title)}, ${pin.year}. ${pin.note}`
   return (
     <li className="pm-ab-pin" style={style}>
       <span className="pm-ab-pin__stem" aria-hidden="true" />
@@ -246,7 +246,7 @@ function AlsoChip({ work }: { work: WorkMeta }) {
         style={style}
         data-concept={work.concept ? '' : undefined}
         data-cursor="Open"
-        aria-label={`Open folder ${pad2(work.n)}: ${work.title}${work.concept ? ' (concept project)' : ''}`}
+        aria-label={`${TIMELINE.open(pad2(work.n), work.title)}${work.concept ? TIMELINE.conceptAria : ''}`}
         onClick={opener(work.slug, 'about')}
         onPointerEnter={() => prefetchWorld(work.slug)}
         onFocus={() => prefetchWorld(work.slug)}

@@ -2,6 +2,7 @@
 // (file metadata of the two Photoshop exports), docs/ART_DIRECTION.md section 12.1 and Pau's own words ("my first project, at 13").
 // Not stated on purpose: the room's duration, the rank of Tyler (sources disagree), who made the monkey patch (author unknown).
 import { asset } from '@/lib/asset'
+import { t } from '@/lib/lang'
 
 export interface Swatch {
   hex: string
@@ -39,20 +40,23 @@ export const POSTERS: readonly PosterData[] = [
     thumb: asset('/works/space-monkey/tyler-thumb.webp'),
     width: 1005,
     height: 1500,
-    alt: 'Space Monkey escape-room poster "TYLER": a line-drawn astronaut floating in front of the Earth on a starfield, title in brushed-metal condensed capitals.',
-    caption: 'An astronaut drifts in front of the Earth.',
+    alt: t(
+      'Space Monkey escape-room poster "TYLER": a line-drawn astronaut floating in front of the Earth on a starfield, title in brushed-metal condensed capitals.',
+      'Cartel del escape room Space Monkey, “TYLER”: un astronauta dibujado a línea flota delante de la Tierra sobre un campo de estrellas; el título, en mayúsculas condensadas de metal cepillado.',
+    ),
+    caption: t('An astronaut drifts in front of the Earth.', 'Un astronauta flota a la deriva delante de la Tierra.'),
     file: 'TYLER.jpg',
-    created: 'DEC 2013',
-    saved: 'DEC 2013',
+    created: t('DEC 2013', 'DIC 2013'),
+    saved: t('DEC 2013', 'DIC 2013'),
     palette: [
-      { hex: '#020308', name: 'Space black' },
-      { hex: '#0C152F', name: 'Midnight' },
-      { hex: '#7F8388', name: 'Steel grey' },
-      { hex: '#DEDEDE', name: 'Suit silver' },
-      { hex: '#065D8C', name: 'Earth blue' },
-      { hex: '#4C7DA2', name: 'Haze blue' },
+      { hex: '#020308', name: t('Space black', 'Negro vacío') },
+      { hex: '#0C152F', name: t('Midnight', 'Medianoche') },
+      { hex: '#7F8388', name: t('Steel grey', 'Gris acero') },
+      { hex: '#DEDEDE', name: t('Suit silver', 'Plata traje') },
+      { hex: '#065D8C', name: t('Earth blue', 'Azul Tierra') },
+      { hex: '#4C7DA2', name: t('Haze blue', 'Azul bruma') },
     ],
-    note: 'My first project, at 13.',
+    note: t('My first project, at 13.', 'Mi primer proyecto, con 13 años.'),
   },
   {
     id: 'smith',
@@ -62,20 +66,23 @@ export const POSTERS: readonly PosterData[] = [
     thumb: asset('/works/space-monkey/smith-thumb.webp'),
     width: 1017,
     height: 1500,
-    alt: 'Space Monkey escape-room poster "SMITH": a stern cartoon officer in a royal-blue uniform with yellow epaulettes in front of a space-shuttle launch hangar, title in chrome capitals.',
-    caption: 'A stern officer, medals on, in the shuttle hangar.',
+    alt: t(
+      'Space Monkey escape-room poster "SMITH": a stern cartoon officer in a royal-blue uniform with yellow epaulettes in front of a space-shuttle launch hangar, title in chrome capitals.',
+      'Cartel del escape room Space Monkey, “SMITH”: un oficial de dibujos animados, muy serio, con uniforme azul real y charreteras amarillas, delante del hangar de lanzamiento de una lanzadera espacial; el título, en mayúsculas cromadas.',
+    ),
+    caption: t('A stern officer, medals on, in the shuttle hangar.', 'Un oficial muy serio, con sus medallas, en el hangar de la lanzadera.'),
     file: 'SMITH 2.jpg',
-    created: 'DEC 2013',
-    saved: 'DEC 2013',
+    created: t('DEC 2013', 'DIC 2013'),
+    saved: t('DEC 2013', 'DIC 2013'),
     palette: [
-      { hex: '#1961D0', name: 'Royal blue' },
-      { hex: '#0D2655', name: 'Deep navy' },
+      { hex: '#1961D0', name: t('Royal blue', 'Azul real') },
+      { hex: '#0D2655', name: t('Deep navy', 'Azul marino') },
       { hex: '#8B5E2F', name: 'Hangar' },
-      { hex: '#C89231', name: 'Gold' },
-      { hex: '#E1DE0A', name: 'Epaulette' },
-      { hex: '#E9F5FB', name: 'Pale sky' },
+      { hex: '#C89231', name: t('Gold', 'Oro') },
+      { hex: '#E1DE0A', name: t('Epaulette', 'Charretera') },
+      { hex: '#E9F5FB', name: t('Pale sky', 'Cielo claro') },
     ],
-    note: 'The second poster of the pair.',
+    note: t('The second poster of the pair.', 'El segundo cartel de la pareja.'),
   },
 ]
 
@@ -83,11 +90,16 @@ export const POSTERS: readonly PosterData[] = [
 export const SLEEVE_PATCH = { x: 0.708, y: 0.405, r: 0.062 }
 
 export const PATCH_SRC = asset('/works/space-monkey/logo-monkey-patch.png')
-export const PATCH_ALT =
-  'Round badge: a tan-and-white cartoon monkey head with big eyes and an open smile, wearing a headset with microphone, inside a black helmet ring.'
+export const PATCH_ALT = t(
+  'Round badge: a tan-and-white cartoon monkey head with big eyes and an open smile, wearing a headset with microphone, inside a black helmet ring.',
+  'Insignia redonda: una cabeza de mono de dibujos animados, en marrón claro y blanco, con ojos grandes y sonrisa abierta, que lleva auriculares con micrófono dentro del aro negro de un casco.',
+)
 
 // ---- the typed cover sheet and the mission log ---------------------------------------------------------------------------
-export const LEAD = 'Two character posters for an escape room in Granollers, made in Photoshop before the room opened.'
+export const LEAD = t(
+  'Two character posters for an escape room in Granollers, made in Photoshop before the room opened.',
+  'Dos carteles de personajes para un escape room de Granollers, hechos en Photoshop antes de que la sala abriera.',
+)
 
 export interface LogLine {
   k: string
@@ -96,12 +108,30 @@ export interface LogLine {
 
 /** The one line of story is paraphrased from the room's own pages (booking listing + archived site). */
 export const LOG: readonly LogLine[] = [
-  { k: 'What', v: 'The artwork for the room: TYLER, an astronaut over the Earth, and SMITH, a uniformed officer in a shuttle hangar.' },
-  { k: 'Story', v: 'A crew flies the shuttle Icarus to the station Helios, where contact has been lost.' },
-  { k: 'Where', v: 'Near Barcelona, in a room built for two to six players.' },
-  { k: 'When', v: 'Both posters are from December 2013. The room opened in May 2014.' },
-  { k: 'Who', v: 'Me, at 13. It was my first project.' },
-  { k: 'Now', v: 'The room’s own website no longer exists, so there is nothing to link to. The posters stay.' },
+  {
+    k: t('What', 'Qué'),
+    v: t(
+      'The artwork for the room: TYLER, an astronaut over the Earth, and SMITH, a uniformed officer in a shuttle hangar.',
+      'El arte de la sala: TYLER, un astronauta sobre la Tierra, y SMITH, un oficial de uniforme en el hangar de una lanzadera.',
+    ),
+  },
+  {
+    k: t('Story', 'Historia'),
+    v: t(
+      'A crew flies the shuttle Icarus to the station Helios, where contact has been lost.',
+      'Una tripulación vuela en la lanzadera Icarus hasta la estación Helios, con la que se ha perdido el contacto.',
+    ),
+  },
+  { k: t('Where', 'Dónde'), v: t('Near Barcelona, in a room built for two to six players.', 'Cerca de Barcelona, en una sala pensada para entre dos y seis jugadores.') },
+  { k: t('When', 'Cuándo'), v: t('Both posters are from December 2013. The room opened in May 2014.', 'Los dos carteles son de diciembre de 2013. La sala abrió en mayo de 2014.') },
+  { k: t('Who', 'Quién'), v: t('Me, at 13. It was my first project.', 'Yo, con 13 años. Fue mi primer proyecto.') },
+  {
+    k: t('Now', 'Ahora'),
+    v: t(
+      'The room’s own website no longer exists, so there is nothing to link to. The posters stay.',
+      'La web de la sala ya no existe, así que no hay nada que enlazar. Los carteles se quedan.',
+    ),
+  },
 ]
 
 // ---- the mission tape (day-accurate: 1 Dec 2013 = 0, 31 May 2014 = 181) -------------------------------------------------------
@@ -118,19 +148,19 @@ export interface TapeMark {
 
 /** only what Pau states: both posters are from December 2013, the room opened in May 2014 (no day of the month is claimed) */
 export const TAPE_MARKS: readonly TapeMark[] = [
-  { day: 15, date: 'DEC 2013', text: 'TYLER and SMITH are made', side: 'up' },
-  { day: 165, date: 'MAY 2014', text: 'Space Monkey opens in Granollers', side: 'up', strong: true },
+  { day: 15, date: t('DEC 2013', 'DIC 2013'), text: t('TYLER and SMITH are made', 'Se hacen TYLER y SMITH'), side: 'up' },
+  { day: 165, date: 'MAY 2014', text: t('Space Monkey opens in Granollers', 'Space Monkey abre en Granollers'), side: 'up', strong: true },
 ]
 
 /** month boundaries on the tape: label + first day index */
 export const TAPE_MONTHS: readonly { label: string; day: number }[] = [
-  { label: 'DEC 2013', day: 0 },
-  { label: 'JAN 2014', day: 31 },
+  { label: t('DEC 2013', 'DIC 2013'), day: 0 },
+  { label: t('JAN 2014', 'ENE 2014'), day: 31 },
   { label: 'FEB 2014', day: 62 },
   { label: 'MAR 2014', day: 90 },
-  { label: 'APR 2014', day: 121 },
+  { label: t('APR 2014', 'ABR 2014'), day: 121 },
   { label: 'MAY 2014', day: 151 },
 ]
 
 /** from the posters (December) to opening day (May) */
-export const TAPE_GAP_LABEL = 'about five months'
+export const TAPE_GAP_LABEL = t('about five months', 'unos cinco meses')

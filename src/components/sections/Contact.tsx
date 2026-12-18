@@ -9,7 +9,8 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type ErrorInfo, type ReactNode, type RefObject } from 'react'
 import { Folder, Reveal, Scribble, Sheet, StrokeWord, TabButton, Ticket, type ToneName } from '../primitives'
 import { toast } from '../chrome/toast'
-import { CONTACT } from '../../lib/copy'
+import { CONTACT, SHEET_META } from '../../lib/copy'
+import { t } from '../../lib/lang'
 import { useCopy, useInView, useMediaQuery } from '../../lib/hooks'
 import { layoutLetters, UNITS_PER_EM } from '../../lib/lettering/layout'
 import { Glyph, type GlyphName } from './contact/glyphs'
@@ -22,21 +23,31 @@ const SignatureCard = lazy(loadCard)
 // Words that are not in COPY.md (added for this section).
 const TEXT = {
   /** the Works sheet ends with "Next folder: yours?": this is that folder (a middle dot, not a dash) */
-  tabTalk: 'Folder 11 · yours',
-  tabMail: 'Email',
-  tabElse: 'Elsewhere',
-  phraseLabel: 'Let’s talk',
+  tabTalk: t('Folder 11 · yours', 'Carpeta 11 · la tuya'),
+  tabMail: t('Email', 'Email'),
+  tabElse: t('Elsewhere', 'En otros sitios'),
+  phraseLabel: t('Let’s talk', '¿Hablamos?'),
   /** handwritten note beside the paragraph: two beats, so it can stack on narrow folders */
-  note: ['no forms,', 'just write'],
-  mailHeading: 'Email addresses',
-  elseHeading: 'Other places to find me',
-  second: 'At Plana Digital',
-  copyFailed: 'Couldn’t copy it automatically. The address is selected, so copy it from your keyboard.',
-} as const
+  note: t(['no forms,', 'just write'], ['sin formularios,', 'escríbeme']),
+  mailHeading: t('Email addresses', 'Direcciones de email'),
+  elseHeading: t('Other places to find me', 'Otros sitios donde encontrarme'),
+  second: t('At Plana Digital', 'En Plana Digital'),
+  copyFailed: t(
+    'Couldn’t copy it automatically. The address is selected, so copy it from your keyboard.',
+    'No se ha podido copiar automáticamente. La dirección está seleccionada: cópiala con el teclado.',
+  ),
+  copyAria: (address: string): string => t(`Copy ${address}`, `Copiar ${address}`),
+  writeAria: (address: string): string => t(`Write an email to ${address}`, `Escribir un email a ${address}`),
+  /** the slate card that slides out after a copy: "Take 2 · Copied" */
+  take: (n: number, copied: string): string => t(`Take ${n} · ${copied}`, `Toma ${n} · ${copied}`),
+  newTab: t('opens in a new tab', 'se abre en una pestaña nueva'),
+}
 
 // LET'S / TALK :) on two lines. The word is sized to a share of the folder (--ct-word, a container-query length set in
 // contact.css): its width in em is measured from the same layout StrokeWord uses, so it fills exactly that share at any width.
-const PHRASE = CONTACT.phrase.replace(' ', '\n')
+// A phrase of two words and a smiley breaks after the first word; a single word with its smiley ("¿HABLAMOS? :)") stays on one line,
+// so the smiley never sits alone on a line of its own.
+const PHRASE = CONTACT.phrase.trim().split(/\s+/).length > 2 ? CONTACT.phrase.replace(' ', '\n') : CONTACT.phrase
 const K_PHRASE = layoutLetters(PHRASE, { tracking: 0.03 }).vb.w / UNITS_PER_EM
 const PHRASE_SIZE = `calc(var(--ct-word) / ${K_PHRASE.toFixed(3)})`
 
@@ -113,7 +124,7 @@ function CopyTab({ text, size, tone, target }: CopyTabProps) {
   }
   return (
     <span className="pm-ct-copy">
-      <TabButton tone={tone} size={size} cursor="Copy" aria-label={`Copy ${text}`} onClick={onClick}>
+      <TabButton tone={tone} size={size} cursor="Copy" aria-label={TEXT.copyAria(text)} onClick={onClick}>
         <span className="pm-ct-swap">
           <span data-on={copied ? undefined : ''}>{CONTACT.emailActions.copy}</span>
           <span data-on={copied ? '' : undefined} aria-hidden="true">
@@ -125,7 +136,7 @@ function CopyTab({ text, size, tone, target }: CopyTabProps) {
       {copied && takes > 0 && (
         <span className="pm-ct-take" key={takes} aria-hidden="true">
           <span className="pm-ct-take__bar" />
-          Take {takes} · {CONTACT.emailActions.copied}
+          {TEXT.take(takes, CONTACT.emailActions.copied)}
         </span>
       )}
     </span>
@@ -149,7 +160,7 @@ function MailRow({ address, main }: { address: string; main?: boolean }) {
       </div>
       <div className="pm-ct-mail__acts">
         <CopyTab text={address} size={main ? 'md' : 'sm'} tone="ink" target={addr} />
-        <TabButton href={`mailto:${address}`} tone="paper" size={main ? 'md' : 'sm'} icon="arrow-up-right" cursor="Open" aria-label={`Write an email to ${address}`}>
+        <TabButton href={`mailto:${address}`} tone="paper" size={main ? 'md' : 'sm'} icon="arrow-up-right" cursor="Open" aria-label={TEXT.writeAria(address)}>
           {CONTACT.emailActions.write}
         </TabButton>
       </div>
@@ -183,7 +194,7 @@ export function Contact() {
   )
 
   return (
-    <Sheet ref={sectionRef} id="contact" tone="tomato" page="Contact" n={6} className="pm-ct" aria-labelledby="contact-title">
+    <Sheet ref={sectionRef} id="contact" tone="tomato" page={SHEET_META.pages.contact} n={6} className="pm-ct" aria-labelledby="contact-title">
       <div className="pm-ct-stage">
         <header className="pm-ct-head">
           <div className="pm-ct-head__word">
@@ -254,7 +265,7 @@ export function Contact() {
                           tone={t.tone}
                           stub={t.stub}
                           translate="no"
-                          aria-label={`${link.label}: ${link.value} (opens in a new tab)`}
+                          aria-label={`${link.label}: ${link.value} (${TEXT.newTab})`}
                         />
                       </Reveal>
                     </li>

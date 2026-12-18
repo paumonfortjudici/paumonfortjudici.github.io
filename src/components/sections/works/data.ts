@@ -2,6 +2,7 @@
 // (tab position, peek, print tilt, tape), alt texts and the local fallbacks used while a card's art file is missing.
 // Nothing here is a claim about Pau: titles, kinds, years and blurbs all come from the registry (src/lib/works.ts).
 
+import { t } from '@/lib/lang'
 import type { Category } from '@/lib/works'
 
 export type FilterId = Category | 'all'
@@ -128,45 +129,75 @@ export interface Art {
 /** The files' real sizes (measured): contract 481x640, plana 695x640, 44 Lab 511x633, Spelled Guilty 428x640, Space Monkey 433x640, Procreate 484x632, Somia 336x519. */
 export const ART: Record<string, Art> = {
   contract: {
-    alt: 'The inside of a grey proofing folder for Proyecto Contract: the issue cover as a press proof with crop marks, a PROOF stamp and a colour bar, tear sheets, a contact sheet under a loupe and red-pencil marks.',
+    alt: t(
+      'The inside of a grey proofing folder for Proyecto Contract: the issue cover as a press proof with crop marks, a PROOF stamp and a colour bar, tear sheets, a contact sheet under a loupe and red-pencil marks.',
+      'El interior de una carpeta gris de pruebas de Proyecto Contract: la portada del número como prueba de imprenta con marcas de corte, un sello PROOF y una barra de color, páginas arrancadas, una hoja de contactos bajo un cuentahílos y marcas a lápiz rojo.',
+    ),
     peek: { w: 481, h: 640, x: 70, rot: 3 },
     tape: [{ at: 'top', x: 78, color: 'lagoon', pattern: 'stripes', rotate: 3 }],
   },
   plana: {
-    alt: 'The inside of a Plana Digital brand-manual binder: pages with the sunrise-over-a-browser symbol and the lockup, a website printout, colour chips, business cards and a 72 h sticker.',
+    alt: t(
+      'The inside of a Plana Digital brand-manual binder: pages with the sunrise-over-a-browser symbol and the lockup, a website printout, colour chips, business cards and a 72 h sticker.',
+      'El interior de un archivador con el manual de marca de Plana Digital: páginas con el símbolo del amanecer sobre un navegador y el logotipo, una página web impresa, muestras de color, tarjetas de visita y una pegatina de 72 h.',
+    ),
     peek: { w: 695, h: 640, x: 27, rot: -3, k: 0.8 },
   },
   'fortyfour-lab': {
-    alt: 'The inside of a 44 Lab job envelope: a pencil sketch of a smiley rug, a photo print of the finished rug, the hand-drawn devil as a sticker, yarn swatches and a work order.',
+    alt: t(
+      'The inside of a 44 Lab job envelope: a pencil sketch of a smiley rug, a photo print of the finished rug, the hand-drawn devil as a sticker, yarn swatches and a work order.',
+      'El interior de un sobre de encargo de 44 Lab: el boceto a lápiz de una alfombra con una cara sonriente, una foto de la alfombra terminada, el diablo dibujado a mano en forma de pegatina, muestras de lana y una orden de trabajo.',
+    ),
     peek: { w: 511, h: 633, x: 72, rot: 4 },
     tape: [{ at: 'top', color: 'bubblegum', pattern: 'dots', rotate: -2 }],
   },
   'spelled-guilty': {
-    alt: 'The inside of a Spelled Guilty case file: the book cover as a proof, a case page with a red GUILTY stamp, a word search under a magnifying glass, index cards and red string.',
+    alt: t(
+      'The inside of a Spelled Guilty case file: the book cover as a proof, a case page with a red GUILTY stamp, a word search under a magnifying glass, index cards and red string.',
+      'El interior de un expediente de Spelled Guilty: la cubierta del libro como prueba, una página de un caso con un sello rojo GUILTY, una sopa de letras bajo una lupa, fichas y hilo rojo.',
+    ),
     peek: { w: 388, h: 640, x: 21, rot: -3 },
   },
   'space-monkey': {
-    alt: 'The inside of a TOP SECRET dossier for Space Monkey: the TYLER and SMITH escape-room posters as proofs with the monkey patch, a blueprint star chart, keys on tags and a cipher wheel.',
+    alt: t(
+      'The inside of a TOP SECRET dossier for Space Monkey: the TYLER and SMITH escape-room posters as proofs with the monkey patch, a blueprint star chart, keys on tags and a cipher wheel.',
+      'El interior de un dosier TOP SECRET de Space Monkey: los carteles TYLER y SMITH del escape room como pruebas, con el parche del mono, una carta estelar en plano azul, llaves con etiqueta y una rueda de cifrado.',
+    ),
     peek: { w: 433, h: 640, x: 25, rot: -4 },
   },
   procreate: {
-    alt: 'The inside of a dusty-pink folder for Procreate Sketchbook: a battered sketchbook open across it, with the hills drawing and a stack of coloured houses glued in, a loose black print of five faces, a cap portrait sticker, a yellow sticky note, a pencil, an eraser, a ruler and a coffee ring.',
+    alt: t(
+      'The inside of a dusty-pink folder for Procreate Sketchbook: a battered sketchbook open across it, with the hills drawing and a stack of coloured houses glued in, a loose black print of five faces, a cap portrait sticker, a yellow sticky note, a pencil, an eraser, a ruler and a coffee ring.',
+      'El interior de una carpeta rosa empolvado del Cuaderno de Procreate: un cuaderno de bocetos gastado y abierto, con el dibujo de las colinas y una pila de casas de colores pegados, una lámina negra suelta con cinco caras, una pegatina de un retrato con gorra, una nota adhesiva amarilla, un lápiz, una goma, una regla y un cerco de café.',
+    ),
     peek: { w: 484, h: 632, x: 66, rot: 3, k: 0.92 },
   },
   somia: {
-    alt: 'The inside of a teal Somia packaging folder: tissue paper, the SOMIA hang tag, a printed web page, a red and blue wool bag, fabric swatches, a thank-you card with a wax seal and a ribbon.',
+    alt: t(
+      'The inside of a teal Somia packaging folder: tissue paper, the SOMIA hang tag, a printed web page, a red and blue wool bag, fabric swatches, a thank-you card with a wax seal and a ribbon.',
+      'El interior de una carpeta de packaging de Somia, de color verde azulado: papel de seda, la etiqueta colgante SOMIA, una página web impresa, un bolso de lana rojo y azul, muestras de tela, una tarjeta de agradecimiento con sello de lacre y una cinta.',
+    ),
     peek: { w: 336, h: 519, x: 22, rot: -3, k: 0.95 },
   },
   'concept-brand': {
-    alt: 'The inside of an olive-green Gotet back-office folder: menu cards, coasters, posters, the gotet wordmark with its mascots, a bar-tab receipt, bottle-label proofs, an order pad and a CONCEPT stamp.',
+    alt: t(
+      'The inside of an olive-green Gotet back-office folder: menu cards, coasters, posters, the gotet wordmark with its mascots, a bar-tab receipt, bottle-label proofs, an order pad and a CONCEPT stamp.',
+      'El interior de una carpeta verde oliva de la trastienda de Gotet: cartas, posavasos, carteles, el logotipo gotet con sus mascotas, un tique de bar, pruebas de etiquetas de botella, un bloc de comandas y un sello CONCEPT.',
+    ),
     peek: { w: 644, h: 633, x: 62, rot: 3, k: 0.9 },
   },
   'concept-portfolio': {
-    alt: 'The inside of a manila film-production folder: a call sheet, the slides of the Ona Ribas deck printed and fanned, film strips of the deck, a clapperboard and a sticky note.',
+    alt: t(
+      'The inside of a manila film-production folder: a call sheet, the slides of the Ona Ribas deck printed and fanned, film strips of the deck, a clapperboard and a sticky note.',
+      'El interior de una carpeta de cartulina de una producción de cine: una orden de rodaje, las diapositivas de la presentación de Ona Ribas impresas y en abanico, tiras de película de la presentación, una claqueta y una nota adhesiva.',
+    ),
     peek: { w: 561, h: 628, x: 30, rot: -3, k: 0.95 },
   },
   illustration: {
-    alt: 'The inside of a lilac sticker binder: five die-cut doodle stickers on a clear sleeve, one with a peeling corner, price labels, sticker sheets, a sticker pack and a CONCEPT stamp.',
+    alt: t(
+      'The inside of a lilac sticker binder: five die-cut doodle stickers on a clear sleeve, one with a peeling corner, price labels, sticker sheets, a sticker pack and a CONCEPT stamp.',
+      'El interior de un archivador lila de pegatinas: cinco pegatinas troqueladas de garabatos en una funda transparente, una con la esquina despegada, etiquetas de precio, hojas de pegatinas, un paquete de pegatinas y un sello CONCEPT.',
+    ),
     peek: { w: 430, h: 632, x: 76, rot: 4, k: 0.95 },
   },
 }
@@ -254,7 +285,7 @@ export function fileNumbers(nums: number[]): string {
     i = j + 1
   }
   // two or more groups: the last one is joined with an ampersand ("02 & 07"), so it reads as two folders, not as a range
-  return parts.length > 1 ? `${parts.slice(0, -1).join(' · ')} & ${parts[parts.length - 1]}` : parts[0] ?? ''
+  return parts.length > 1 ? `${parts.slice(0, -1).join(' · ')} ${t('&', 'y')} ${parts[parts.length - 1]}` : parts[0] ?? ''
 }
 
 /**

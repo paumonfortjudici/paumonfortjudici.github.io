@@ -2,7 +2,8 @@
 // folder, scrubbed by the pointer) on the right; then the career drawn from real dates on a ruler, and the small print
 // (education, certificates, links as tickets). All copy is from src/lib/copy.ts (ABOUT) and ./about/text.ts. Docs: docs/api/sections-about.md
 import type { ReactNode } from 'react'
-import { ABOUT } from '../../lib/copy'
+import { ABOUT, SHEET_META } from '../../lib/copy'
+import { IS_ES, t } from '../../lib/lang'
 import { Reveal, Scribble, Sheet, StrokeWord } from '../primitives'
 import CareerTimeline from './about/CareerTimeline'
 import Credentials, { Education } from './about/Credentials'
@@ -11,8 +12,11 @@ import Skills from './about/Skills'
 import { useNarrow } from './about/useNarrow'
 import './about.css'
 
-/** words of the paragraph set in the italic twin (each must exist in the copy, otherwise it is simply not styled) */
-const ITALICS = ['posters', 'Sydney', 'click, scroll and live in']
+/**
+ * words of the paragraph set in the italic twin (each must exist in the copy, otherwise it is simply not styled). The Spanish list has to
+ * follow the Spanish ABOUT.paragraph in src/lib/copy.ts: the same three ideas (the posters, Sydney, what people do with a design).
+ */
+const ITALICS = t(['posters', 'Sydney', 'click, scroll and live in'], ['carteles', 'Sídney', 'pulsa, recorre y habita'])
 
 /**
  * Typesetting: short words stay with the word that follows them and a few pairs never split, so no line ends on "a", "In" or "lay"
@@ -22,9 +26,16 @@ const NBSP = String.fromCharCode(160)
 /** zero-width and never a break: keeps a year range such as 2025–26 on one line (the en dash would otherwise allow a break after it) */
 const WORD_JOINER = String.fromCharCode(0x2060)
 const SHORT_WORD = /\b(a|A|I|In|in|as|to|of|on|at|by|or|so)\s+(?=\S)/g
+/**
+ * Spanish: the same rule for its own short words. No `\b` here (to JavaScript an accented letter is not a word character, so "día" would
+ * read as "dí" + "a"): the word has to follow a space or an opening mark. Two passes, because "de la casa" is two short words in a row and
+ * the first match swallows the space the second one needs.
+ */
+const SHORT_WORD_ES = /(^|[\s(“¿¡])(a|y|o|e|u|de|en|el|la|un|mi|me|se|lo|al|su|A|Y|O|De|En|El|La|Un|Mi|Me|Se|Lo|Al|Su)\s+(?=\S)/g
 const YEAR_RANGE = /(\d{4})–(\d{2})\s+/g
-const bind = (text: string): string =>
-  text.replace(SHORT_WORD, `$1${NBSP}`).replace(YEAR_RANGE, `$1–${WORD_JOINER}$2 `)
+const bindShort = (text: string): string =>
+  IS_ES ? text.replace(SHORT_WORD_ES, `$1$2${NBSP}`).replace(SHORT_WORD_ES, `$1$2${NBSP}`) : text.replace(SHORT_WORD, `$1${NBSP}`)
+const bind = (text: string): string => bindShort(text).replace(YEAR_RANGE, `$1–${WORD_JOINER}$2 `)
 
 function emphasise(text: string): ReactNode[] {
   let nodes: ReactNode[] = [text]
@@ -86,7 +97,7 @@ export function About() {
   const hiLast = ABOUT.greeting.slice(cut + 1)
 
   return (
-    <Sheet id="about" tone="marigold" page="About" n={3} aria-labelledby="about-title" className="pm-about">
+    <Sheet id="about" tone="marigold" page={SHEET_META.pages.about} n={3} aria-labelledby="about-title" className="pm-about">
       <div className="pm-ab-grid">
         <header className="pm-ab-head">
           <StrokeWord text={ABOUT.ghost} ghost size="clamp(2.8rem, 5.2vw, 6.8rem)" className="pm-ab-ghost" style={{ color: 'var(--on-sheet)' }} />

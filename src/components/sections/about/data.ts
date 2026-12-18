@@ -2,9 +2,10 @@
 // A date is a fraction of a year: a start is the START of its month (Oct 2019 = 2019.75), an end is the END of its month.
 
 import { ABOUT } from '../../../lib/copy'
+import { t } from '../../../lib/lang'
 import { workBySlug, WORKS, type WorkMeta } from '../../../lib/works'
 import type { ToneName } from '../../primitives'
-import { CV, PROJECT_NOTES } from './text'
+import { CV, PROJECT_NOTES, TIMELINE } from './text'
 
 export const AXIS_START = 2013
 
@@ -73,8 +74,8 @@ const JOB_DEFS: readonly JobDef[] = [
     to: monthEnd(2024, 11),
     fromIso: '2019-10',
     toIso: '2024-11',
-    fromLabel: 'Oct 2019',
-    toLabel: 'Nov 2024',
+    fromLabel: t('Oct 2019', 'oct 2019'),
+    toLabel: t('Nov 2024', 'nov 2024'),
     ongoing: false,
     tone: 'lagoon',
   },
@@ -87,11 +88,11 @@ const JOB_DEFS: readonly JobDef[] = [
     to: monthEnd(2024, 11),
     fromIso: '2022-05',
     toIso: '2024-11',
-    fromLabel: 'May 2022',
-    toLabel: 'Nov 2024',
+    fromLabel: t('May 2022', 'may 2022'),
+    toLabel: t('Nov 2024', 'nov 2024'),
     ongoing: false,
     tone: 'tomato',
-    folder: { slug: 'contract', label: 'Proyecto Contract', aria: 'Open the folder: Proyecto Contract, the magazine published by Casual Magazines' },
+    folder: { slug: 'contract', label: TIMELINE.seeIssue, aria: TIMELINE.seeIssueAria },
   },
   {
     id: 'fourmation',
@@ -102,8 +103,8 @@ const JOB_DEFS: readonly JobDef[] = [
     to: monthEnd(2026, 2),
     fromIso: '2025-07',
     toIso: '2026-02',
-    fromLabel: 'Jul 2025',
-    toLabel: 'Feb 2026',
+    fromLabel: t('Jul 2025', 'jul 2025'),
+    toLabel: t('Feb 2026', 'feb 2026'),
     ongoing: false,
     tone: 'ultraviolet',
     shortCompany: '4mation',
@@ -118,7 +119,7 @@ const JOB_DEFS: readonly JobDef[] = [
     fromIso: '2026',
     toIso: null,
     fromLabel: '2026',
-    toLabel: 'Now',
+    toLabel: TIMELINE.now,
     ongoing: true,
     tone: 'pine',
     shortCompany: 'Plana Digital',
@@ -189,7 +190,7 @@ interface PinDef extends Omit<Pin, 'work'> {
  * (CareerTimeline), so two folders of the same year hang from nearby strings and fan out.
  */
 const PIN_DEFS: readonly PinDef[] = [
-  { slug: 'space-monkey', year: 'Dec 2013', at: 2013.96, note: PROJECT_NOTES['space-monkey'], rot: -3 },
+  { slug: 'space-monkey', year: t('Dec 2013', 'dic 2013'), at: 2013.96, note: PROJECT_NOTES['space-monkey'], rot: -3 },
   { slug: 'fortyfour-lab', year: '2023', at: 2023.34, note: PROJECT_NOTES['fortyfour-lab'], rot: 2.5 },
   { slug: 'plana', year: '2026', at: 2026.1, note: PROJECT_NOTES.plana, rot: -3.5 },
   { slug: 'spelled-guilty', year: '2026', at: 2026.5, note: PROJECT_NOTES['spelled-guilty'], rot: 3 },
@@ -224,11 +225,11 @@ const CREDENTIAL_KIND: readonly { kind: CredentialKind; pdf?: string }[] = [
   { kind: 'certificate', pdf: '/certificates/cyber-security.pdf' },
 ]
 
-/** the CV gives a month for one of them (ART_DIRECTION section 9: NSW Government certificate, May 2026) */
-const DATE_LABEL: Record<string, string> = { 'NSW Government certificate': 'May 2026' }
+/** the CV gives a month for one of them (ART_DIRECTION section 9: NSW Government certificate, May 2026). Keyed by the index in ABOUT.education, so the title can be translated */
+const DATE_LABEL: Record<number, string> = { 2: t('May 2026', 'mayo 2026') }
 
 export const CREDENTIAL_LIST: readonly Credential[] = ABOUT.education.map((text, i) => {
   const match = /^(.*?)\s*\((\d{4})\)$/.exec(text)
   const title = match ? match[1] : text
-  return { title, year: match ? (DATE_LABEL[title] ?? match[2]) : null, ...(CREDENTIAL_KIND[i] ?? { kind: 'certificate' as const }) }
+  return { title, year: match ? (DATE_LABEL[i] ?? match[2]) : null, ...(CREDENTIAL_KIND[i] ?? { kind: 'certificate' as const }) }
 })

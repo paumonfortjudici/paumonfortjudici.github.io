@@ -20,6 +20,11 @@
   padding-inline: 13px;
 }
 
+/* the Spanish labels (Despegar, Ordenar, Recoger) are two letters longer in all: tighter tabs keep the row on one line with the lever */
+html[lang='es'] .w-illustration-controls .pm-tabbtn[data-size='sm'] {
+  padding-inline: 9px;
+}
+
 .w-illustration-controls .pm-tabbtn svg {
   font-size: 1.15em;
 }
@@ -49,6 +54,15 @@
   line-height: 1;
   letter-spacing: 0.005em;
   color: var(--ink);
+}
+
+/* "Gravedad" is a letter longer than "Gravity": set a size smaller it takes the same room on the same strip of tape */
+html[lang='es'] .w-illustration-lever-word {
+  font-size: 1.2rem;
+}
+
+html[lang='es'] .w-illustration-lever-face {
+  gap: 0.55rem;
 }
 
 /* the dial: OFF at the left foot, ON at the right foot, the stick pivots on a brass brad between them */

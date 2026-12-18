@@ -8,7 +8,7 @@ import { asset } from '../lib/asset'
 import { useMediaQuery } from '../lib/hooks'
 import { loadHandFonts } from '../styles/fonts'
 import './contract/contract.css'
-import { CREDIT_LINE, FIND, RAIL, READER } from './contract/copy'
+import { CREDIT_LINE, EVIDENCE, FIND, RAIL, READER, STAGE } from './contract/copy'
 import { CREDIT, PAGES, SPREADS, type BylineDef } from './contract/data'
 import Directory from './contract/Directory'
 import Reader from './contract/Reader'
@@ -150,7 +150,7 @@ export default function ContractWorld() {
       PAGES.map((p) => ({
         id: pageId(p.n),
         src: asset(`/works/contract/${p.file}`),
-        alt: `Magazine page ${p.n}. ${p.note}`,
+        alt: STAGE.pageAlt(p.n, p.note),
         width: p.w,
         height: p.h,
         kind: p.n === 1 ? 'cover' : p.n === 230 ? 'back' : 'page',
@@ -209,14 +209,14 @@ export default function ContractWorld() {
         reveal(
           { kind: 'byline', page: b.page },
           { page: b.page, ring: grow(b.name, 0.9, 0.5), seed: `byline-${b.page}`, lens: bylineLens(b) },
-          `Marked on page ${b.page}: my byline, Textos: Pau Monfort.`,
+          EVIDENCE.marked(b.page),
         )
         return
       }
       settle.current?.()
       setPick({ kind: 'byline', page: b.page })
       setRound((n) => n + 1)
-      setAnnounce(`Page ${b.page} is not in the book. Its credit line, Textos: Pau Monfort, is enlarged beside it.`)
+      setAnnounce(EVIDENCE.outside(b.page))
     },
     [reveal],
   )

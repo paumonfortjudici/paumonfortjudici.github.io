@@ -27,6 +27,10 @@
     <meta name="twitter:image" content="https://paumonfortjudici.github.io/og.jpg" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href="https://paumonfortjudici.github.io/" />
+    <!-- one page, two languages (src/lib/lang.ts): English is the default, ?lang=es is the Spanish version -->
+    <link rel="alternate" hreflang="en" href="https://paumonfortjudici.github.io/?lang=en" />
+    <link rel="alternate" hreflang="es" href="https://paumonfortjudici.github.io/?lang=es" />
+    <link rel="alternate" hreflang="x-default" href="https://paumonfortjudici.github.io/" />
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"Person","name":"Pau Monfort Judici","alternateName":"Pau Monfort","jobTitle":"Graphic designer, illustrator and front-end developer","url":"https://paumonfortjudici.github.io/","image":"https://paumonfortjudici.github.io/og.jpg","homeLocation":{"@type":"Place","name":"Cardedeu, Barcelona"},"worksFor":{"@type":"Organization","name":"Plana Digital","url":"https://planadigital.cat/"},"sameAs":["https://github.com/paumonfortjudici"]}
     </script>
@@ -51,7 +55,10 @@
   </head>
   <body>
     <div id="root"></div>
-    <noscript>Pau Monfort, graphic designer, illustrator and front-end developer. Please enable JavaScript to open the portfolio.</noscript>
+    <noscript>
+      Pau Monfort, graphic designer, illustrator and front-end developer. Please enable JavaScript to open the portfolio.
+      <span lang="es">Pau Monfort, diseñador gráfico, ilustrador y desarrollador front-end. Activa JavaScript para abrir el portfolio.</span>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

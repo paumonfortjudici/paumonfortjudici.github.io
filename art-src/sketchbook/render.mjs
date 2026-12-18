@@ -1,4 +1,5 @@
 // Prints the pages of the sketchbook: node art-src/sketchbook/render.mjs [id ...]   (no id = every page)
+// With SKETCH_LANG=es in the environment it prints the Spanish set into _build/es instead (see pages.mjs).
 // pages.mjs exports PAGES = [{ id, html }]; each is written to _build/<id>.png (1200 x 1600). export.py turns them into WebP.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -7,7 +8,7 @@ import { chromium } from 'playwright-core'
 import { W, H } from './lib.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
-const build = path.join(here, '_build')
+const build = process.env.SKETCH_LANG === 'es' ? path.join(here, '_build', 'es') : path.join(here, '_build')
 fs.mkdirSync(build, { recursive: true })
 const only = process.argv.slice(2).filter((a) => !a.startsWith('--'))
 const { PAGES } = await import(pathToFileURL(path.join(here, 'pages.mjs')).href + `?v=${Date.now()}`)

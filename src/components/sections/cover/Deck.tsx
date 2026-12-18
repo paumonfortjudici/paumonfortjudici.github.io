@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from
 import { motion } from 'framer-motion'
 import { ArrowIcon, Folder } from '../../primitives'
 import { COVER, pad2 } from '../../../lib/copy'
+import { t } from '../../../lib/lang'
 import { useInView, usePointerFine } from '../../../lib/hooks'
 import { folderLayoutId, openWork, workHref } from '../../../lib/router'
 import { CATEGORY_LABEL, type WorkMeta } from '../../../lib/works'
@@ -14,7 +15,7 @@ import { useArmed, useElementWidth, useLate } from './hooks'
 import { DECK_SLOTS, fitTab, peekFor, type DeckLayout } from './slots'
 
 /** accessible name of the list (not visible copy) */
-const LIST_LABEL = 'Projects: ten folders, one per project'
+const LIST_LABEL = t('Projects: ten folders, one per project', 'Proyectos: diez carpetas, una por proyecto')
 
 interface DeckFolderProps {
   work: WorkMeta
@@ -43,7 +44,7 @@ function DeckFolder({ work, index, layout, deckWidth, peek, rest, ready }: DeckF
   // read once, not twice
   const firstWord = (s: string) => s.trim().split(/\s+/)[0]?.toLowerCase() ?? ''
   const yearsRepeats = !!work.years && firstWord(work.years) === firstWord(work.kind)
-  const label = `Open folder ${pad2(work.n)}: ${work.title}, ${work.kind}${work.years && !yearsRepeats ? `, ${work.years}` : ''}`
+  const label = `${t('Open folder', 'Abrir la carpeta')} ${pad2(work.n)}: ${work.title}, ${work.kind}${work.years && !yearsRepeats ? `, ${work.years}` : ''}`
   const art = peekFor(work.slug, work.peek)
   const size = art?.size ?? null
 

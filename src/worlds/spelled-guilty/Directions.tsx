@@ -55,7 +55,7 @@ export default function Directions() {
                   <span>{SG.reader.difficulty[d.level]}</span>
                   <Stars level={d.level} />
                 </p>
-                <p className="w-sg-type w-sg-frame8__range">Cases {d.range}</p>
+                <p className="w-sg-type w-sg-frame8__range">{SG.steps.casesRange(d.range)}</p>
                 <p className="w-sg-frame8__line">{d.text}</p>
               </div>
             </li>

@@ -2,6 +2,8 @@
 
 art-src/sketchbook/_build/<id>.png (render.mjs, 1200 x 1600)  ->  public/works/procreate/book/<id>.webp
 Every page keeps its grain, so the WebP quality is a trade between weight and the paper tooth (q80 keeps both).
+
+With SKETCH_LANG=es in the environment: _build/es/<id>.png  ->  public/works/procreate/book-es/<id>.webp (the Spanish set).
 """
 import os
 import sys
@@ -9,8 +11,9 @@ import sys
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BUILD = os.path.join(HERE, '_build')
-OUT = os.path.normpath(os.path.join(HERE, '..', '..', 'public', 'works', 'procreate', 'book'))
+ES = os.environ.get('SKETCH_LANG') == 'es'
+BUILD = os.path.join(HERE, '_build', 'es') if ES else os.path.join(HERE, '_build')
+OUT = os.path.normpath(os.path.join(HERE, '..', '..', 'public', 'works', 'procreate', 'book-es' if ES else 'book'))
 os.makedirs(OUT, exist_ok=True)
 
 IDS = ['cover'] + [f'p-{n:02d}' for n in range(2, 18)] + ['back']

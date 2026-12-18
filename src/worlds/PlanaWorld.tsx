@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import './plana/plana.css' // first: the plates' own css files come after it and win on equal specificity
 import { WorldFacts } from '../components/primitives'
+import { t } from '../lib/lang'
 import { loadHandFonts } from '../styles/fonts'
 import { useWorld } from './WorldContext'
 import Colour from './plana/Colour'
@@ -40,9 +41,10 @@ export default function PlanaWorld() {
 
       <div className="w-plana-foot">
         <WorldFacts work={work} tone="paper">
-          Plana Digital is my new web studio in Cardedeu. I designed the identity, the brand manual, the logo and the website layout. Every mockup here is a
-          sample: the contact details, the bakery and the Instagram numbers inside them are placeholders, not real clients. Text inside the images is Spanish
-          and Catalan; the English captions are mine.
+          {t(
+            'Plana Digital is my new web studio in Cardedeu. I designed the identity, the brand manual, the logo and the website layout. Every mockup here is a sample: the contact details, the bakery and the Instagram numbers inside them are placeholders, not real clients. Text inside the images is Spanish and Catalan; the English captions are mine.',
+            'Plana Digital es mi nuevo estudio web en Cardedeu. Diseñé la identidad, el manual de marca, el logo y la maquetación de la web. Todos los mockups son de muestra: los datos de contacto, la panadería y las cifras de Instagram que aparecen son inventados, no clientes reales. El texto de las imágenes está en castellano y en catalán; los pies son míos.',
+          )}
         </WorldFacts>
       </div>
 

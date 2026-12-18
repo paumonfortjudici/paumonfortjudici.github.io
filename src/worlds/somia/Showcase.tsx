@@ -9,6 +9,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ArrowIcon } from '../../components/primitives'
 import { useInView } from '../../lib/hooks/useInView'
+import { t } from '../../lib/lang'
 import { TOUR, type TourPage } from './data'
 import { Laptop, Phone } from './Devices'
 import { Sections } from './Sections'
@@ -20,14 +21,14 @@ import { useWorld } from '../WorldContext'
 type Mode = 'side' | 'laptop' | 'phone'
 
 const MODES: Array<{ id: Mode; label: string }> = [
-  { id: 'laptop', label: 'Laptop' },
-  { id: 'phone', label: 'Phone' },
-  { id: 'side', label: 'Side by side' },
+  { id: 'laptop', label: t('Laptop', 'Portátil') },
+  { id: 'phone', label: t('Phone', 'Móvil') },
+  { id: 'side', label: t('Side by side', 'Los dos') },
 ]
 const SPEEDS = [
-  { value: 0.5, label: '½×', name: 'half speed' },
-  { value: 1, label: '1×', name: 'normal speed' },
-  { value: 2, label: '2×', name: 'double speed' },
+  { value: 0.5, label: '½×', name: t('half speed', 'media velocidad') },
+  { value: 1, label: '1×', name: t('normal speed', 'velocidad normal') },
+  { value: 2, label: '2×', name: t('double speed', 'doble velocidad') },
 ]
 
 // page pixels per second at 1× (the desktop page is 1440 wide, the phone page 390 wide)
@@ -135,10 +136,14 @@ export function Showcase({ ready, paused }: { ready: boolean; paused: boolean })
   const togglePlay = () => {
     const next = !playing
     setPlaying(next)
-    setStatus(next ? 'Tour playing.' : 'Tour paused.')
+    setStatus(next ? t('Tour playing.', 'Recorrido en marcha.') : t('Tour paused.', 'Recorrido en pausa.'))
   }
 
-  const labelFor = (kind: 'laptop' | 'phone') => `${kind === 'laptop' ? 'Laptop' : 'Phone'} screen showing the ${page.label.toLowerCase()} page of somia.store. Drag it, or press the arrow keys, to scroll.`
+  const labelFor = (kind: 'laptop' | 'phone') =>
+    t(
+      `${kind === 'laptop' ? 'Laptop' : 'Phone'} screen showing the ${page.label.toLowerCase()} page of somia.store. Drag it, or press the arrow keys, to scroll.`,
+      `Pantalla de ${kind === 'laptop' ? 'portátil' : 'móvil'} con la página de ${page.label.toLowerCase()} de somia.store. Arrástrala, o usa las flechas del teclado, para desplazarte.`,
+    )
 
   return (
     <div className="w-somia-showcase" data-ready={ready ? 'true' : 'false'}>
@@ -147,7 +152,7 @@ export function Showcase({ ready, paused }: { ready: boolean; paused: boolean })
           <span className="w-somia-rail" aria-hidden="true" />
           <div className="w-somia-head">
             <fieldset className="w-somia-tags">
-              <legend className="pm-sr">Show me</legend>
+              <legend className="pm-sr">{t('Show me', 'Enséñame')}</legend>
               {MODES.map((m, i) => (
                 <label key={m.id} className="w-somia-tag" data-on={shown === m.id} data-only={m.id === 'side' ? 'wide' : undefined} style={{ ['--k' as string]: i }}>
                   <input
@@ -157,7 +162,7 @@ export function Showcase({ ready, paused }: { ready: boolean; paused: boolean })
                     checked={shown === m.id}
                     onChange={() => {
                       setMode(m.id)
-                      setStatus(`Showing the ${m.label.toLowerCase()}.`)
+                      setStatus(t(`Showing the ${m.label.toLowerCase()}.`, `En el escaparate: ${m.label.toLowerCase()}.`))
                     }}
                   />
                   <span className="w-somia-tag__card">{m.label}</span>
@@ -169,20 +174,20 @@ export function Showcase({ ready, paused }: { ready: boolean; paused: boolean })
 
             <div className="w-somia-nav">
               <fieldset className="w-somia-pages">
-                <legend className="pm-sr">Page</legend>
-                {TOUR.map((t) => (
-                  <label key={t.id} className="w-somia-page" data-on={pageId === t.id}>
+                <legend className="pm-sr">{t('Page', 'Página')}</legend>
+                {TOUR.map((tp) => (
+                  <label key={tp.id} className="w-somia-page" data-on={pageId === tp.id}>
                     <input
                       type="radio"
                       name="somia-page"
                       className="pm-sr"
-                      checked={pageId === t.id}
+                      checked={pageId === tp.id}
                       onChange={() => {
-                        setPageId(t.id)
-                        setStatus(`Showing the ${t.label.toLowerCase()} page.`)
+                        setPageId(tp.id)
+                        setStatus(t(`Showing the ${tp.label.toLowerCase()} page.`, `En el escaparate: la página de ${tp.label.toLowerCase()}.`))
                       }}
                     />
-                    <span>{t.label}</span>
+                    <span>{tp.label}</span>
                   </label>
                 ))}
               </fieldset>
@@ -199,7 +204,7 @@ export function Showcase({ ready, paused }: { ready: boolean; paused: boolean })
                 <div className="w-somia-aside w-somia-aside--l">
                   <Subtitle tour={tour} chapters={variant.chapters} captions={page.captions} marks={marks} where="stage" />
                 </div>
-                <nav className="w-somia-aside w-somia-aside--r" aria-label="Sections of the page">
+                <nav className="w-somia-aside w-somia-aside--r" aria-label={t('Sections of the page', 'Secciones de la página')}>
                   <Sections tour={tour} chapters={variant.chapters} marks={marks} still={still} />
                 </nav>
               </>
@@ -211,20 +216,20 @@ export function Showcase({ ready, paused }: { ready: boolean; paused: boolean })
         </div>
 
         <div className="w-somia-sill" data-still={still ? 'true' : 'false'}>
-          <div className="w-somia-board" role="group" aria-label="Browse the site">
+          <div className="w-somia-board" role="group" aria-label={t('Browse the site', 'Recorre la web')}>
             <p className="w-somia-board__title" aria-hidden="true">
-              Browse the site
+              {t('Browse the site', 'Recorre la web')}
             </p>
             <div className="w-somia-board__row">
               {!still && (
                 <button type="button" className="w-somia-btn w-somia-btn--solid w-somia-play" onClick={togglePlay} data-cursor={playing ? undefined : 'Play'} data-playing={playing}>
                   <PlayIcon playing={playing} />
-                  <span>{playing ? 'Pause' : 'Play'}</span>
+                  <span>{playing ? t('Pause', 'Pausar') : t('Play', 'Reproducir')}</span>
                 </button>
               )}
               {!still && (
                 <fieldset className="w-somia-speeds">
-                  <legend className="pm-sr">Speed</legend>
+                  <legend className="pm-sr">{t('Speed', 'Velocidad')}</legend>
                   {SPEEDS.map((s) => (
                     <label key={s.value} className="w-somia-size" data-on={speed === s.value}>
                       <input
@@ -234,7 +239,7 @@ export function Showcase({ ready, paused }: { ready: boolean; paused: boolean })
                         checked={speed === s.value}
                         onChange={() => {
                           setSpeed(s.value)
-                          setStatus(`Tour at ${s.name}.`)
+                          setStatus(t(`Tour at ${s.name}.`, `Recorrido a ${s.name}.`))
                         }}
                       />
                       <span aria-hidden="true">{s.label}</span>
@@ -243,15 +248,15 @@ export function Showcase({ ready, paused }: { ready: boolean; paused: boolean })
                   ))}
                 </fieldset>
               )}
-              <div className="w-somia-steps" role="group" aria-label="Sections">
+              <div className="w-somia-steps" role="group" aria-label={t('Sections', 'Secciones')}>
                 <button type="button" className="w-somia-btn w-somia-btn--ghost" onClick={() => step(-1)}>
                   <ArrowIcon dir="left" className="w-somia-btn__icon" />
-                  <span>Previous</span>
-                  <span className="pm-sr"> section</span>
+                  <span>{t('Previous', 'Anterior')}</span>
+                  <span className="pm-sr">{t(' section', ': sección anterior')}</span>
                 </button>
                 <button type="button" className="w-somia-btn w-somia-btn--ghost" onClick={() => step(1)}>
-                  <span>Next</span>
-                  <span className="pm-sr"> section</span>
+                  <span>{t('Next', 'Siguiente')}</span>
+                  <span className="pm-sr">{t(' section', ': sección siguiente')}</span>
                   <ArrowIcon dir="right" className="w-somia-btn__icon" />
                 </button>
               </div>
@@ -262,7 +267,11 @@ export function Showcase({ ready, paused }: { ready: boolean; paused: boolean })
             <Tape tour={tour} chapters={variant.chapters} span={span} still={still} />
             {!wide && <Subtitle tour={tour} chapters={variant.chapters} captions={page.captions} marks={marks} where="sill" />}
           </div>
-          <p className="w-somia-hint">{still ? 'Motion is paused. Use the section buttons, the tape, or the arrow keys on a screen.' : 'Drag a screen, grab the tape, or focus a screen and use the arrow keys.'}</p>
+          <p className="w-somia-hint">
+            {still
+              ? t('Motion is paused. Use the section buttons, the tape, or the arrow keys on a screen.', 'La animación está en pausa. Usa los botones de sección, la cinta o las flechas del teclado sobre una pantalla.')
+              : t('Drag a screen, grab the tape, or focus a screen and use the arrow keys.', 'Arrastra una pantalla, coge la cinta o pon el foco en una pantalla y usa las flechas.')}
+          </p>
         </div>
       </div>
 

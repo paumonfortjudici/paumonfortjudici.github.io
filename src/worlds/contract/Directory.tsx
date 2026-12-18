@@ -1,6 +1,7 @@
 // The house directory: the sections of the issue are named like the rooms of a hotel (Hall, Sala de Visitas, Open Space, Zona VIP...),
 // so the index is drawn as the engraved sign you find in a lobby. Every row is a button that turns the book to that room.
 // The rust tab on the left is the issue's own device: a vertical section tab.
+import { IS_ES } from '../../lib/lang'
 import { DIRECTORY, ROOMS } from './copy'
 import { SPREADS } from './data'
 
@@ -28,12 +29,13 @@ export default function Directory({ onShow, onGo }: DirectoryProps) {
           {ROOMS.filter((r) => SPREADS.some((s) => s.includes(r.page))).map((r) => (
             <li key={r.id}>
               <button type="button" className="w-contract-room" aria-current={here === r.id ? 'true' : undefined} data-cursor="Flip" onClick={() => onGo(r.page)}>
-                <span className="w-contract-room-name" lang={r.es ? 'es' : undefined}>
+                {/* the room names are the magazine's own: mark the ones that are not in the language of the page */}
+                <span className="w-contract-room-name" lang={IS_ES ? (r.es ? undefined : 'en') : r.es ? 'es' : undefined}>
                   {r.name}
                 </span>
                 <span className="w-contract-room-gloss">{r.gloss}</span>
                 <span className="w-contract-room-page">
-                  <span className="pm-sr">page </span>
+                  <span className="pm-sr">{DIRECTORY.page}</span>
                   {r.page}
                 </span>
               </button>

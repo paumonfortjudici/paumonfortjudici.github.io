@@ -549,6 +549,10 @@ html.js .w-space-monkey-art:not([data-loaded]) {
 .w-space-monkey-back-fields dt {
   font-size: inherit;
 }
+/* Spanish: "GUARDADO" is a longer label than "CREATED" (docs/I18N.md) */
+html[lang='es'] .w-space-monkey-back-fields > div {
+  grid-template-columns: 8.7em 1fr;
+}
 .w-space-monkey-back-fields dd {
   margin: 0;
   font-family: var(--sm-type);

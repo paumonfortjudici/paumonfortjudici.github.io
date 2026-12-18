@@ -3,6 +3,7 @@
 // stop in the part of the wall above it.
 import { forwardRef, useEffect, useRef } from 'react'
 import { TabButton } from '../../components/primitives'
+import { t } from '../../lib/lang'
 import { TOUR, UI_TEXT } from './copy'
 
 interface TourProps {
@@ -33,7 +34,7 @@ const Tour = forwardRef<HTMLElement, TourProps>(function Tour({ step, onPrev, on
       <div className="w-concept-brand-tour-side">
         <p className="w-concept-brand-tour-count">
           <span>{UI_TEXT.tour}</span>
-          <b aria-label={`Stop ${step + 1} of ${total}`}>
+          <b aria-label={t(`Stop ${step + 1} of ${total}`, `Parada ${step + 1} de ${total}`)}>
             {step + 1}
             <i> / {total}</i>
           </b>
@@ -84,9 +85,9 @@ const Tour = forwardRef<HTMLElement, TourProps>(function Tour({ step, onPrev, on
   return (
     <>
       {slip}
-      <nav className="w-concept-brand-service" aria-label="The nine stops">
+      <nav className="w-concept-brand-service" aria-label={t('The nine stops', 'Las nueve paradas')}>
         <p className="w-concept-brand-bar">
-          <span>Today&apos;s service</span>
+          <span>{t("Today's service", 'El servicio de hoy')}</span>
         </p>
         <ol>
           {TOUR.map((t, i) => (

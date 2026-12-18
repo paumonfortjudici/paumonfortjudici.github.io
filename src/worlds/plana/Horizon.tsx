@@ -3,7 +3,12 @@
 // The sun's height is one css variable (--rise, 0 to 1) written straight to the element from the world's scroller: no React state, no
 // re-render per scroll event. Without script, or under still motion, the sun simply stands risen.
 import { useEffect, useRef } from 'react'
+import { IS_ES, t } from '../../lib/lang'
 import { useWorld } from '../WorldContext'
+
+// the manual's closing line: the English page translates it, the Spanish page prints the original (Catalan)
+const SIGN = t('See you in la Plana.', 'Ens veiem a la Plana.')
+const SIGN_LANG = IS_ES ? 'ca' : undefined
 
 export function Horizon() {
   const { scrollRef, reduced } = useWorld()
@@ -44,9 +49,13 @@ export function Horizon() {
     <div ref={ground} className="w-plana-ground">
       <div className="w-plana-ground__sky" aria-hidden="true">
         <span className="w-plana-ground__sun" />
-        <span className="w-plana-ground__sign">See you in la Plana.</span>
+        <span className="w-plana-ground__sign" lang={SIGN_LANG}>
+          {SIGN}
+        </span>
       </div>
-      <p className="pm-sr">See you in la Plana.</p>
+      <p className="pm-sr" lang={SIGN_LANG}>
+        {SIGN}
+      </p>
     </div>
   )
 }

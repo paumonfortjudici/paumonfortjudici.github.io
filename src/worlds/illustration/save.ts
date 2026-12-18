@@ -1,6 +1,7 @@
 // "Save my laptop": draws the lid and its stickers onto a canvas and hands back a PNG. Nothing leaves the browser: the visitor's
 // own click starts it, the file is made from the sticker images already on the page and downloaded through a temporary link.
 import type { BoardSnapshot } from './board'
+import { t } from '../../lib/lang'
 import { CANVAS_H, CANVAS_W, art, stickerInfo } from './data'
 import { SHAPES } from './shapes.generated'
 
@@ -146,7 +147,7 @@ export async function renderLaptopPng(snap: BoardSnapshot): Promise<Blob> {
   ctx.font = `600 ${Math.max(13, 13 * px * 0.55)}px "Karla Variable", Arial, sans-serif`
   ctx.fillStyle = 'rgba(40,28,52,0.34)'
   ctx.textBaseline = 'alphabetic'
-  ctx.fillText('Art-directed by Pau. Stickered in the browser.', 22 * px, H - 20 * px)
+  ctx.fillText(t('Art-directed by Pau. Stickered in the browser.', 'Dirección de arte de Pau. Pegatinas puestas en el navegador.'), 22 * px, H - 20 * px)
   ctx.restore()
 
   // stickers, back to front

@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from '../../lib/hooks'
 import { asset } from '../../lib/asset'
+import { t } from '../../lib/lang'
 import { useWorld } from '../WorldContext'
 import { POSTS_DIR, type Slide } from './posts'
 import { PauseIcon, PlayIcon } from './icons'
@@ -105,11 +106,11 @@ export default function Clip({ slide, active, label }: ClipProps) {
         type="button"
         className="w-fortyfour-lab-clip-tab t-label"
         onClick={toggle}
-        aria-label={`${playing ? 'Pause' : 'Play'} the clip: ${label}`}
+        aria-label={t(`${playing ? 'Pause' : 'Play'} the clip: ${label}`, `${playing ? 'Pausar' : 'Reproducir'} el clip: ${label}`)}
         data-cursor={playing ? undefined : 'Play'}
       >
         {playing ? <PauseIcon width="1em" height="1em" /> : <PlayIcon width="1em" height="1em" />}
-        <span>{playing ? 'Pause' : 'Play'}</span>
+        <span>{playing ? t('Pause', 'Pausa') : t('Play', 'Play')}</span>
       </button>
     </div>
   )

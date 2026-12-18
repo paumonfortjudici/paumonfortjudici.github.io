@@ -6,6 +6,8 @@
 // A slot counts as "at work" when its local hour is between WORK_FIRST_HOUR and WORK_LAST_HOUR (inclusive: the 19:00 slot
 // runs until 20:00). The overlap is the longest run of slots where both of us are at work.
 
+import { IS_ES, LOCALE, t } from '../../../lib/lang'
+
 export const HOUR_MS = 3_600_000
 export const WORK_FIRST_HOUR = 8
 export const WORK_LAST_HOUR = 19
@@ -24,6 +26,7 @@ const formatters = new Map<string, Intl.DateTimeFormat>()
 function formatterFor(timeZone: string): Intl.DateTimeFormat {
   let f = formatters.get(timeZone)
   if (!f) {
+    // a fixed locale on purpose: partsAt() reads the numbers back, they are never shown
     f = new Intl.DateTimeFormat('en-GB', {
       timeZone,
       hourCycle: 'h23',
@@ -156,14 +159,20 @@ export const pad2 = (n: number): string => String(n).padStart(2, '0')
 export const hourLabel = (hour: number): string => `${pad2(((hour % 24) + 24) % 24)}:00`
 
 /** the line under the strip when the two working days never meet (the normal sentence is built in TimeZones.tsx, with the hours in bold) */
-export const NO_OVERLAP = 'Our working days do not meet today, so email is the best way in.'
+export const NO_OVERLAP = t(
+  'Our working days do not meet today, so email is the best way in.',
+  'Hoy nuestras jornadas no coinciden, así que lo mejor es escribirme un email.',
+)
 
 /** "10 hours ahead" / "9.5 hours ahead" / "in step" */
 export function aheadSentence(offsetHours: number, nameB: string): string {
-  if (offsetHours === 0) return `${nameB} is on the same clock as Barcelona.`
+  if (offsetHours === 0) return t(`${nameB} is on the same clock as Barcelona.`, `${nameB} tiene la misma hora que Barcelona.`)
   const abs = Math.abs(offsetHours)
   const amount = Number.isInteger(abs) ? String(abs) : abs.toFixed(1)
-  return `${nameB} is ${amount} ${abs === 1 ? 'hour' : 'hours'} ${offsetHours > 0 ? 'ahead' : 'behind'} today.`
+  return t(
+    `${nameB} is ${amount} ${abs === 1 ? 'hour' : 'hours'} ${offsetHours > 0 ? 'ahead' : 'behind'} today.`,
+    `Hoy ${nameB} va ${amount.replace('.', ',')} ${abs === 1 ? 'hora' : 'horas'} por ${offsetHours > 0 ? 'delante' : 'detrás'}.`,
+  )
 }
 
 export type DayPart = 'morning' | 'afternoon' | 'evening' | 'night'
@@ -174,13 +183,25 @@ export function dayPart(hour: number): DayPart {
   return 'night'
 }
 
+/**
+ * The part of the day as the visitor reads it. Spanish cuts the day differently (the morning runs until lunch, the afternoon until
+ * dinner), so it has its own hours instead of a word-for-word swap.
+ */
+export function dayPartLabel(hour: number): string {
+  if (!IS_ES) return dayPart(hour)
+  if (hour >= 6 && hour < 13) return 'mañana'
+  if (hour >= 13 && hour < 15) return 'mediodía'
+  if (hour >= 15 && hour < 21) return 'tarde'
+  return hour >= 21 || hour < 1 ? 'noche' : 'madrugada'
+}
+
 const weekdayFormatters = new Map<string, Intl.DateTimeFormat>()
 /** 'Wed' or 'Wednesday' in a zone */
 export function weekdayIn(timeZone: string, ms: number, style: 'short' | 'long' = 'short'): string {
   const key = `${timeZone}|${style}`
   let f = weekdayFormatters.get(key)
   if (!f) {
-    f = new Intl.DateTimeFormat('en-GB', { timeZone, weekday: style })
+    f = new Intl.DateTimeFormat(LOCALE, { timeZone, weekday: style })
     weekdayFormatters.set(key, f)
   }
   return f.format(new Date(ms))

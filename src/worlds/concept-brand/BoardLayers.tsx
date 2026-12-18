@@ -2,6 +2,7 @@
 // hand marker around the target, the speech bubbles and the 2x detail art that fades in when you zoom.
 import { useMemo, type CSSProperties, type MouseEvent as ReactMouseEvent } from 'react'
 import { Tape } from '../../components/primitives'
+import { t } from '../../lib/lang'
 import { MASCOT_COPY } from './copy'
 import {
   BOARD_H,
@@ -142,7 +143,7 @@ export function Hotspots({ sel, speech, onSelect, onEnsureVisible, wasDrag }: Ho
         data-kind="zone"
         data-cursor="Open"
         style={rectStyle(HOT.wordmark.rect)}
-        aria-label="Wordmark and cast: the top zone of the board"
+        aria-label={t('Wordmark and cast: the top zone of the board', 'Logotipo y reparto: la zona superior del tablero')}
         aria-current={current === 'wordmark' ? 'true' : undefined}
         onFocus={(e) => focusVisible(e, HOT.wordmark.rect)}
         onClick={(e) => {
@@ -162,7 +163,7 @@ export function Hotspots({ sel, speech, onSelect, onEnsureVisible, wasDrag }: Ho
         data-kind="patch"
         data-cursor="Open"
         style={rectStyle(WALLPAPER_PATCH)}
-        aria-label="The wallpaper pattern behind the wordmark"
+        aria-label={t('The wallpaper pattern behind the wordmark', 'El patrón de papel pintado detrás del logotipo')}
         aria-current={sel.group === 'pattern' ? 'true' : undefined}
         onFocus={(e) => focusVisible(e, { x: 0, y: 0, w: 1200, h: 1200 })}
         onClick={() => {

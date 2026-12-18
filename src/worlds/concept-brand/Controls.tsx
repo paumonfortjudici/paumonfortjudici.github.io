@@ -1,6 +1,7 @@
 // Zoom controls drawn as bar objects: a crown-cap dial in the middle (it turns as you zoom, press it to fit the whole board) and two
 // coasters, one to zoom out and one to zoom in. Real buttons, 44 px or more, labelled.
 import { useMemo, useSyncExternalStore } from 'react'
+import { t } from '../../lib/lang'
 import { UI_TEXT } from './copy'
 
 /** the camera's zoom as an external store: the wall writes it, the dial reads it (the wall itself does not re-render per frame) */
@@ -62,7 +63,8 @@ export default function Controls({ store, atFit, onFit, onIn, onOut }: ControlsP
   const tenths = useSyncExternalStore(store.subscribe, store.tenths, store.tenths)
   // the readout is relative to the fit: FIT at the whole-board view, then 2.4x, 3.0x ... (the raw scale lives in the aria text)
   const atFitNow = tenths <= 10.4 * 1
-  const label = atFitNow ? 'FIT' : `${(tenths / 10).toFixed(1)}x`
+  const times = t((tenths / 10).toFixed(1), (tenths / 10).toFixed(1).replace('.', ','))
+  const label = atFitNow ? t('FIT', 'TODO') : `${times}x`
   const rim = useMemo(() => capPath(35), [])
   // the cap turns with the zoom: a quarter turn each time the board doubles in size
   const turn = Math.log2(Math.max(tenths, 10) / 10) * 90
@@ -79,7 +81,10 @@ export default function Controls({ store, atFit, onFit, onIn, onOut }: ControlsP
         type="button"
         className="w-concept-brand-cap"
         onClick={onFit}
-        aria-label={`${UI_TEXT.fit}. ${atFitNow ? 'The whole board is in view' : `Zoom is ${(tenths / 10).toFixed(1)} times the fit`} (${percent} percent of full size).`}
+        aria-label={t(
+          `${UI_TEXT.fit}. ${atFitNow ? 'The whole board is in view' : `Zoom is ${times} times the fit`} (${percent} percent of full size).`,
+          `${UI_TEXT.fit}. ${atFitNow ? 'Se ve todo el tablero' : `El zoom es ${times} veces el encaje`} (${percent} por ciento del tamaño real).`,
+        )}
         data-at-fit={atFit ? 'true' : undefined}
         data-cursor="Open"
       >

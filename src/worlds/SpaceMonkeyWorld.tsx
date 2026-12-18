@@ -6,6 +6,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { ArrowIcon, Folder, Scribble, TabButton, Tape, WorldFacts } from '@/components/primitives'
 import { pad2 } from '@/lib/copy'
+import { t } from '@/lib/lang'
 import { loadHandFonts, whenFontsLoaded } from '@/styles/fonts'
 import { useWorld } from './WorldShell'
 import { HoloPoster } from './space-monkey/HoloPoster'
@@ -24,7 +25,7 @@ function Hint() {
       <span className="w-space-monkey-hint-arrow" aria-hidden="true">
         <Scribble kind="arrow" dir="left" w="3.2rem" color="var(--sm-yellow)" stroke={3.2} draw={900} seed="brief" />
       </span>
-      <span>flip a poster: its file is on the back</span>
+      <span>{t('flip a poster: its file is on the back', 'gira un cartel: su ficha está detrás')}</span>
     </p>
   )
 }
@@ -35,7 +36,7 @@ function Seal() {
       <div className="w-space-monkey-seal-pop">
         <MissionPatch className="w-space-monkey-patch" />
       </div>
-      <figcaption className="w-space-monkey-seal-note">the room’s own patch, cut from SMITH’s sleeve</figcaption>
+      <figcaption className="w-space-monkey-seal-note">{t('the room’s own patch, cut from SMITH’s sleeve', 'el parche de la propia sala, recortado de la manga de SMITH')}</figcaption>
     </figure>
   )
 }
@@ -43,15 +44,15 @@ function Seal() {
 /** A countdown slate in the rail (wide layouts only): the one number of the story, pulled up from the log so the first screen has a reason to scroll. */
 function Gauge() {
   return (
-    <div className="w-space-monkey-gauge" role="group" aria-label="About five months from the posters to opening day">
+    <div className="w-space-monkey-gauge" role="group" aria-label={t('About five months from the posters to opening day', 'Unos cinco meses de los carteles al día de la apertura')}>
       <span className="w-space-monkey-gauge-head" aria-hidden="true">
-        T-minus
+        {t('T-minus', 'T menos')}
       </span>
       <span className="w-space-monkey-gauge-num" aria-hidden="true">
         5
       </span>
       <span className="w-space-monkey-gauge-note" aria-hidden="true">
-        months from the posters to opening day
+        {t('months from the posters to opening day', 'meses de los carteles al día de la apertura')}
       </span>
     </div>
   )
@@ -63,7 +64,7 @@ function Brief({ n }: { n: number }) {
       <Folder
         color="var(--cream-2)"
         ink="var(--ink)"
-        tab={`File ${pad2(n)}`}
+        tab={t(`File ${pad2(n)}`, `Ficha ${pad2(n)}`)}
         tabX={0.14}
         className="w-space-monkey-brief-folder"
         bodyClassName="w-space-monkey-brief-body"
@@ -71,7 +72,7 @@ function Brief({ n }: { n: number }) {
         <p className="w-space-monkey-brief-lead">{LEAD}</p>
         {/* a postscript in Pau's pen, wide layouts only (below that the page visibly goes on): the lower half is the tape and the log */}
         <p className="w-space-monkey-brief-more">
-          <span>more below: the dates and the log</span>
+          <span>{t('more below: the dates and the log', 'más abajo: las fechas y el diario')}</span>
           <Scribble kind="arrow" dir="down" w="2rem" color="var(--ultraviolet)" stroke={3} draw={1600} seed="more" />
         </p>
       </Folder>
@@ -100,7 +101,7 @@ function Return({ onBack }: { onBack: () => void }) {
         ))}
       </div>
       <TabButton tone="ultraviolet" icon={<ArrowIcon dir="up" />} iconPosition="before" onClick={onBack}>
-        Back to the posters
+        {t('Back to the posters', 'Volver a los carteles')}
       </TabButton>
     </div>
   )
@@ -181,7 +182,7 @@ export default function SpaceMonkeyWorld() {
             <MissionLog />
             <div className="w-space-monkey-end">
               <WorldFacts work={work} tone="ink" className="w-space-monkey-facts">
-                Early work, kept here as a portfolio sample.
+                {t('Early work, kept here as a portfolio sample.', 'Trabajo de mis inicios, guardado aquí como muestra de portfolio.')}
               </WorldFacts>
               <Return onBack={backToPosters} />
             </div>
